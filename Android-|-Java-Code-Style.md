@@ -121,6 +121,66 @@ Each line of text in your code should be at most 100 characters long. While much
 * One statement per line.
 * Each statement is followed by a line break.
 
+### Variable declarations
+1.One variable per declaration
+
+Every variable declaration (field or local) declares only one variable: declarations such as int a, b; are not used.
+
+2.Declared when needed
+
+Local variables are not habitually declared at the start of their containing block or block-like construct. Instead, local variables are declared close to the point they are first used (within reason), to minimize their scope. Local variable declarations typically have initializers, or are initialized immediately after declaration.
+
+### Switch statements
+1.Indentation
+
+As with any other block, the contents of a switch block are indented +4.
+
+After a switch label, there is a line break, and the indentation level is increased +4, exactly as if a block were being opened. The following switch label returns to the previous indentation level, as if a block had been closed.
+
+2.Fall-through: commented
+
+Within a switch block, each statement group either terminates abruptly (with a break, continue, return or thrown exception), or is marked with a comment to indicate that execution will or might continue into the next statement group. Any comment that communicates the idea of fall-through is sufficient (typically // fall through). This special comment is not required in the last statement group of the switch block. Example:
+```java
+switch (input) {
+    case 1:
+    case 2:
+        prepareOneOrTwo();
+        // fall through
+    case 3:
+        handleOneTwoOrThree();
+        break;
+    default:
+        handleLargeNumber(input);
+}
+```
+Notice that no comment is needed after case 1:, only at the end of the statement group.
+
+3.The default case is present
+
+Each switch statement includes a default statement group, even if it contains no code.
+
+### Arrays
+
+1.Array initializers: can be "block-like"
+
+Any array initializer may optionally be formatted as if it were a "block-like construct." For example, the following are all valid (not an exhaustive list):
+
+```java
+new int[] {           new int[] {
+    0, 1, 2, 3            0,
+}                         1,
+                          2,
+new int[] {               3,
+    0, 1,             }
+    2, 3
+}                     new int[]
+                              {0, 1, 2, 3}
+```
+
+2.No C-style array declarations
+
+The square brackets form a part of the type, not the variable: String[] args, not String args[].
+
 
 ***
 
