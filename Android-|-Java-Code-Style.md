@@ -56,7 +56,7 @@ If your TODO is of the form "At a future date do something" make sure that you e
 ## Use Spaces for Indentation
 
 ### Blocks
-1.We use four (4) space indents for blocks and never tabs. When in doubt, be consistent with the surrounding code. For example, this(Android recommend) is correct:
+1.We use four (4) space indents for blocks and never tabs. When in doubt, be consistent with the surrounding code. For example, this is correct:
 
 ```java
 class MyClass {
@@ -71,41 +71,17 @@ class MyClass {
     }
 }
 ```
-and this(Google java code style recommend) is not correct:
-
-```java
-class MyClass {
-  int func() {
-    if (something) {
-      // ...
-    } else if (somethingElse) {
-      // ...
-    } else {
-      // ...
-    }
-  }
-}
-```
-
 ### Line-wrapping
 **Terminology Note:** When code that might otherwise legally occupy a single line is divided into multiple lines, this activity is called line-wrapping.
 
 **Note:** While the typical reason for line-wrapping is to avoid overflowing the column limit, even code that would in fact fit within the column limit may be line-wrapped at the author's discretion.
 
-We use eight (8) space indents for line wraps, including function calls and assignments. For example, this(Android recommend) is correct:
+We use eight (8) space indents for line wraps, including function calls and assignments. For example, this is correct:
 
 ```java
 Instrument i =
         someLongExpression(that, wouldNotFit, on, one, line);
 ```
-
-and this(Google java code style recommend) is not correct:
-
-```java
-Instrument i =
-    someLongExpression(that, wouldNotFit, on, one, line);
-```
-
 ***
 
 ## Limit Line Length
