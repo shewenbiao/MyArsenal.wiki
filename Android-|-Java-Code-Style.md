@@ -87,8 +87,6 @@ class MyClass {
 }
 ```
 
-**Note:** Above not correct style is correct and recommended in Google java code style. But in Android, we strongly recommend the style like above correct example.
-
 ### Line-wrapping
 **Terminology Note:** When code that might otherwise legally occupy a single line is divided into multiple lines, this activity is called line-wrapping.
 
@@ -107,8 +105,6 @@ and this is not correct:
 Instrument i =
     someLongExpression(that, wouldNotFit, on, one, line);
 ```
-
-**Note:** Above not correct style is correct and recommended in Google java code style. But in Android, we strongly recommend the style like above correct example.
 
 ***
 
