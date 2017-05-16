@@ -1,8 +1,8 @@
-1. [Structure Patterns](#1-StructurePatterns)
-2. [Behavior Patterns](#2-BehaviorPatterns)
+1. [Structural Patterns](#1-StructuralPatterns)
+2. [Behavioral Patterns](#2-BehavioralPatterns)
 3. [Creational Patterns](#3-CreationalPatterns)
 
-# 1. Structure Patterns
+# 1. Structural Patterns
 ## Facade Pattern
-# 2. Behavior Patterns
+# 2. Behavioral Patterns
 # 3. Creational Patterns
