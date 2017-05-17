@@ -25,6 +25,8 @@
 3-在层次结构中，可以使用外观模式定义系统的每一层的入口。
 ### 实例
 每个Computer都有CPU、Memory、Disk。在Computer开启和关闭的时候，相应的部件也会开启和关闭，所以，使用了该外观模式后，会使用户和部件之间解耦。
+
+![](https://github.com/shewenbiao/MyArsenal/blob/master/facade2.png)
 #### 代码
 首先是子系统类：
 ```java
