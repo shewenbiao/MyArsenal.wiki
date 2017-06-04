@@ -1,0 +1,1 @@
+This was created to demonstrate some of the tips and tricks on how to speed up your Android Gradle builds.
