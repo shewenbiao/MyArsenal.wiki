@@ -13,3 +13,5 @@ This was created to demonstrate some of the tips and tricks on how to speed up y
 8. Don’t use dynamic versions
 9. Watch the memory
 10. Enable Gradle caching
+
+## Use latest Android Gradle plugin
