@@ -57,3 +57,9 @@ This dexOptions allow you to set the javaMaxHeapSize for the dex process. This m
 ## 10. Enable Gradle caching
 ![enable gradle cache](https://github.com/shewenbiao/MyArsenal/blob/master/enable%20gradle%20cache.png)
 This is a new caching mechanism from Gradle where you can cache all the task outputs from every task. Now, this is  different from the build cache that we introduced in Android Studio 2.3, which only cached pre-dexed external libraries. This cache doesn't only work for the last build, but it works for any previous build from any location. Which means it would really speed up your build when you switch branches, and it will enable distributed caching.
+## Example: Santa Tracker project
+![](https://github.com/shewenbiao/MyArsenal/blob/master/Santa%20Tracker%20detail.png)
+### Speeding up Santa Tracker project builds
+1. Use the latest gradle plugin
+
+![](https://github.com/shewenbiao/MyArsenal/blob/master/Santa%20Tracker%20use%20the%20latest%20gradle%20plugin.png)
