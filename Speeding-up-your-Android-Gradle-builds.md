@@ -63,3 +63,15 @@ This is a new caching mechanism from Gradle where you can cache all the task out
 1. Use the latest gradle plugin
 
 ![](https://github.com/shewenbiao/MyArsenal/blob/master/Santa%20Tracker%20use%20the%20latest%20gradle%20plugin.png)
+2. Avoid legacy multidex
+![](https://github.com/shewenbiao/MyArsenal/blob/master/Santa%20tracker%20avoid%20legacy%20multidex.png)
+3. Disable multi-apk
+![](https://github.com/shewenbiao/MyArsenal/blob/master/Santa%20Tracker%20disable%20multi%20apk.png)
+4. Include minimal resources
+![](https://github.com/shewenbiao/MyArsenal/blob/master/Santa%20tracker%20include%20minimal%20resources.png)
+5. Diable png crunching
+![](https://github.com/shewenbiao/MyArsenal/blob/master/Santa%20Tracker%20disable%20png%20crunching.png)
+6. Use instant run
+![](https://github.com/shewenbiao/MyArsenal/blob/master/Santa%20tracker%20use%20instant%20run.png)
+7. Use gradle caching
+![](https://github.com/shewenbiao/MyArsenal/blob/master/Santa%20tracker%20use%20gradle%20cache.png)
