@@ -19,11 +19,11 @@ With physics-based animation, the animation can track velocity, flawlessly corre
 
   Animations are more flexible and mimic real time movements. Drawing influence from physics creates motion that is easy to understand and works holistically.
 
-* **Course Correction**
+* **Course Correction（路线纠正）**
 
   Animations keep momentum when their target changes, and end with a smoother motion.
 
-* **Reduced visual janks**
+* **Reduced visual janks（减少视觉冲击）**
 
   Animations appear more responsive and smooth, and reduce overall visual disruptions.
 
