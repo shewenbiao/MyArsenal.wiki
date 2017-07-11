@@ -183,7 +183,7 @@ anim1Y.addUpdateListener(new DynamicAnimation.OnAnimationUpdateListener() {
 
 You can cancel or skip to the end of the animation. An ideal situation where you need to cancel or skip to the end of the amiation is when a user interaction demands the animation to be terminated immediately. This is mostly when a user exits an app abruptly or the view becomes invisible.
 
-There are two methods that you can use to terminate the animation. The cancel() method terminates the animation at the value where it is. Whereas, the canSkipToEnd() method skips the animation to the final value and then terminates it.
+There are two methods that you can use to terminate the animation. The cancel() method terminates the animation at the value where it is. Whereas, the skipToEnd() method skips the animation to the final value and then terminates it.
 
 Before you can terminate the animation, it is important to first check the state of the spring. If the state is undamped, the animation can never reach the rest position. To check the state of the spring, call the canSkipToEnd() method. If the spring is damped, the method returns true, otherwise false.
 
@@ -192,7 +192,7 @@ Once you know the state of the spring, you can terminate an animation by using e
 
 ### Fling Animation
 
-Fling animation, a type of physics-based animation, has an initial momentum and gradually slows down. For more information about fling-based animations, go to [Fling Animation](https://developer.android.com/topic/libraries/support-library/preview/fling-animation.html).
+Fling animation, a type of physics-based animation, has an initial momentum(动力) and gradually slows down. For more information about fling-based animations, go to [Fling Animation](https://developer.android.com/topic/libraries/support-library/preview/fling-animation.html).
 
 **Creating a fling animation:**
 ```java
