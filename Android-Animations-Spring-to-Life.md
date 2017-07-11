@@ -64,11 +64,11 @@ dependencies {
     compile "com.android.support:support-dynamic-animation:26.0.0-beta2"
 }
 ```
-**Spring Animation**
+### Spring Animation
 
 Physics-based animations are driven by force. Spring force, is one such force that guides interactivity and motion. The properties of a spring, the value, and the velocity are used in creating a spring-based animation. For more information about spring-based animations, go to [Spring Animation](https://developer.android.com/topic/libraries/support-library/preview/spring-animation.html).
 
-Creating a spring animation:
+**Creating a spring animation:**
 ```java
 ImageView img = root.findViewById(R.id.img_simple_spring);
 SpringAnimation springAnimation = new SpringAnimation(img, DynamicAnimation.X);
@@ -82,13 +82,118 @@ springAnimation.start();
 ```
 ![](https://github.com/shewenbiao/MyArsenal/blob/master/spring.gif)
 
+解释下上面的代码:
+创建完SpringAnimation后我们需要设置初速度，接着创建了一个
+SpringForce实例，并设置了DampingRatio(弹性阻尼)和Stiffness(刚度)，
+DampingRatio可以理解成反弹次数，系统中有以下几个可选，
+```java
+public static final float DAMPING_RATIO_HIGH_BOUNCY = 0.2F;
+public static final float DAMPING_RATIO_MEDIUM_BOUNCY = 0.5F;
+public static final float DAMPING_RATIO_LOW_BOUNCY = 0.75F;
+public static final float DAMPING_RATIO_NO_BOUNCY = 1.0F;
+```
+默认设置为DAMPING_RATIO_MEDIUM_BOUNCY，在官网上贴了四张很Q弹的图片，分别对应不同值的效果，该值越大，反弹次数越少，值为1时不反弹。
+Stiffness可以理解成要恢复成未拉伸状态所需的时间，系统中有以下几个可选
+```java
+public static final float STIFFNESS_HIGH = 10000.0F;
+public static final float STIFFNESS_MEDIUM = 1500.0F;
+public static final float STIFFNESS_LOW = 200.0F;
+public static final float STIFFNESS_VERY_LOW = 50.0F;
+```
+默认设置为STIFFNESS_MEDIUM，在官网同样贴了四张对应不同值得对比图，该值越大，恢复到之前状态的时间就越短。可以修改DampingRatio或Stiffness查看效果
+
+![](https://github.com/shewenbiao/MyArsenal/blob/master/physics2.gif)
+
+setFinalPosition()方法指定最后静止时的位置。
 
 
-**Fling Animation**
+**创建自定义的动画属性**
+
+SpringAniamtion和FlingAnimation的构造函数只能接收一个可动画属性参数，如ALPHA、ROTATION、SCALE等，如果要同时为多个属性生成动画，一种方法是创建多个对应类的实例，然后传入要改变的动画值，这种做法比较麻烦，我们可以创建一个新的属性，该属性封装了我们想改变的其他动画属性值，做法如下:
+```java
+FloatPropertyCompat<View> scale = 
+        new FloatPropertyCompat<View>("scale") {
+            @Override
+            public float getValue(View view) {
+                // return the value of any one property
+                return view.getScaleX();
+            }
+ 
+            @Override
+            public void setValue(View view, float value) {
+                // Apply the same value to two properties
+                view.setScaleX(value);
+                view.setScaleY(value);
+            }
+        };
+```
+创建FloatPropertyCompat实例，在setValue()方法中更新要修改的动画属性，在getValue()方法中返回当前属性值，示例代码统一改变了SCALE_X和SCALE_Y属性，自定义属性创建好之后可以像其他动画属性一样使用它，
+```java
+SpringAnimation stretchAnimation =
+            new SpringAnimation(emoji, scale);
+```
+在创建使用自定义属性的动画时，最好也调用setMinimumVisibleChange()方法并传递一个有意义的值，以确保动画不会消耗太多的CPU性能
+```java
+stretchAnimation.setMinimumVisibleChange(
+                DynamicAnimation.MIN_VISIBLE_CHANGE_SCALE);
+```
+效果如下:
+
+![](https://github.com/shewenbiao/MyArsenal/blob/master/stretch.gif)
+
+
+**动画监听**
+
+DynamicAnimation提供了两个动画监听器OnAnimationUpdateListener和 OnAnimationEndListener，从名字也可以猜到前者监听动画值改变，后者监听动画结束状态。添加动画变化监听需要调用addUpdateListener()方法，重写onAnimationUpdate()方法执行具体操作；添加动画结束监听需要调用addEndListener()方法，重写onAnimationEnd()方法执行具体操作；若要移除动画监听，则需要调用removeUpdateListener()和removeEndListener()。监听动画结束的使用场景:
+```java
+// Creating two views to demonstrate the registration of the update listener.
+final View view1 = findViewById(R.id.view1);
+final View view2 = findViewById(R.id.view2);
+// Setting up a spring animation to animate the view1 and view2 translationX and translationY properties
+final SpringAnimation anim1X = new SpringAnimation(view1,
+        DynamicAnimation.TRANSLATION_X);
+final SpringAnimation anim1Y = new SpringAnimation(view1,
+    DynamicAnimation.TRANSLATION_Y);
+final SpringAnimation anim2X = new SpringAnimation(view2,
+        DynamicAnimation.TRANSLATION_X);
+final SpringAnimation anim2Y = new SpringAnimation(view2,
+        DynamicAnimation.TRANSLATION_Y);
+// Registering the update listener
+anim1X.addUpdateListener(new DynamicAnimation.OnAnimationUpdateListener() {
+// Overriding the method to notify view2 about the change in the view1’s property.
+    @Override
+    public void onAnimationUpdate(DynamicAnimation dynamicAnimation, float value,
+                                  float velocity) {
+        anim2X.animateToFinalPosition(value);
+    }
+});
+anim1Y.addUpdateListener(new DynamicAnimation.OnAnimationUpdateListener() {
+  @Override
+    public void onAnimationUpdate(DynamicAnimation dynamicAnimation, float value,
+                                  float velocity) {
+        anim2Y.animateToFinalPosition(value);
+    }
+});
+```
+我们可以结合animateToFinalPosition()方法实现链式弹力动画效果，即一个View的动画依赖于另一个，效果如下:
+![](https://github.com/shewenbiao/MyArsenal/blob/master/spring_chain.gif)
+
+**Cancelling animation**
+
+You can cancel or skip to the end of the animation. An ideal situation where you need to cancel or skip to the end of the amiation is when a user interaction demands the animation to be terminated immediately. This is mostly when a user exits an app abruptly or the view becomes invisible.
+
+There are two methods that you can use to terminate the animation. The cancel() method terminates the animation at the value where it is. Whereas, the canSkipToEnd() method skips the animation to the final value and then terminates it.
+
+Before you can terminate the animation, it is important to first check the state of the spring. If the state is undamped, the animation can never reach the rest position. To check the state of the spring, call the canSkipToEnd() method. If the spring is damped, the method returns true, otherwise false.
+
+Once you know the state of the spring, you can terminate an animation by using either skipToEnd() method or the cancel() method.The cancel() method must be called only on the main thread.
+
+
+### Fling Animation
 
 Fling animation, a type of physics-based animation, has an initial momentum and gradually slows down. For more information about fling-based animations, go to [Fling Animation](https://developer.android.com/topic/libraries/support-library/preview/fling-animation.html).
 
-Creating a fling animation:
+**Creating a fling animation:**
 ```java
 ImageView img = root.findViewById(R.id.img_simple_fling);
 FlingAnimation flingAnimation = new FlingAnimation(img, DynamicAnimation.X);
