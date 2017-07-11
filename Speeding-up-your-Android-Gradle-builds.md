@@ -98,3 +98,6 @@ This is a new caching mechanism from Gradle where you can cache all the task out
 
 ### Santa Tracker cumulative improvement
 ![](https://github.com/shewenbiao/MyArsenal/blob/master/Santa%20tracker%20cumulative%20improvement.png)
+
+## Reference
+[Speeding up your Android Gradle builds](https://events.google.com/io/schedule/?section=may-18&sid=1912daea-0874-4133-b2c5-06aaf4d867f4&track=android)
