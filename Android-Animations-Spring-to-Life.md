@@ -68,10 +68,18 @@ dependencies {
 
 Physics-based animations are driven by force. Spring force, is one such force that guides interactivity and motion. The properties of a spring, the value, and the velocity are used in creating a spring-based animation. For more information about spring-based animations, go to [Spring Animation](https://developer.android.com/topic/libraries/support-library/preview/spring-animation.html).
 
+
+
 **Fling Animation**
 
 Fling animation, a type of physics-based animation, has an initial momentum and gradually slows down. For more information about fling-based animations, go to [Fling Animation](https://developer.android.com/topic/libraries/support-library/preview/fling-animation.html).
 
+## Reference
+
+1. [Physics-based Animations](https://developer.android.com/topic/libraries/support-library/preview/physics-based-animation.html#spring-animation)
+2. [Spring Animation](https://developer.android.com/topic/libraries/support-library/preview/spring-animation.html)
+3. [Fling Animation](https://developer.android.com/topic/libraries/support-library/preview/fling-animation.html)
+4. [2017 Google I/O Android Animation Spring to Life Topic](https://events.google.com/io/schedule/?section=may-19&sid=4179cd3a-8dc7-4266-b8ea-46486305d4c6&track=android)
 
 
 
