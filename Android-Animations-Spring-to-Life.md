@@ -68,11 +68,37 @@ dependencies {
 
 Physics-based animations are driven by force. Spring force, is one such force that guides interactivity and motion. The properties of a spring, the value, and the velocity are used in creating a spring-based animation. For more information about spring-based animations, go to [Spring Animation](https://developer.android.com/topic/libraries/support-library/preview/spring-animation.html).
 
+Creating a spring animation:
+```java
+ImageView img = root.findViewById(R.id.img_simple_spring);
+SpringAnimation springAnimation = new SpringAnimation(img, DynamicAnimation.X);
+springAnimation.setStartVelocity(2000);
+SpringForce springForce = new SpringForce();   
+springForce.setDampingRatio(SpringForce.DAMPING_RATIO_HIGH_BOUNCY);
+springForce.setStiffness(SpringForce.STIFFNESS_LOW);
+springForce.setFinalPosition(img.getX());
+springAnimation.setSpring(springForce);
+springAnimation.start();
+```
+![](https://github.com/shewenbiao/MyArsenal/blob/master/spring.gif)
+
 
 
 **Fling Animation**
 
 Fling animation, a type of physics-based animation, has an initial momentum and gradually slows down. For more information about fling-based animations, go to [Fling Animation](https://developer.android.com/topic/libraries/support-library/preview/fling-animation.html).
+
+Creating a fling animation:
+```java
+ImageView img = root.findViewById(R.id.img_simple_fling);
+FlingAnimation flingAnimation = new FlingAnimation(img, DynamicAnimation.X);
+flingAnimation.setStartVelocity(500f);
+flingAnimation.setFriction(0.5f);
+flingAnimation.start();
+```
+![](https://github.com/shewenbiao/MyArsenal/blob/master/fling.gif)
+
+创建一个FlingAnimation实例，默认情况下该实例的初速度是0pixels/s，因此我们需要调用setStartVelocity()方法给它赋予一个大于0的初速度，否则它是不会动的；另外这里介绍下Friction，翻译过来就是摩擦力的意思，在现实生活中如果一个物体保持一个速度在无摩擦力的情况下会一直运动下去，这里也是(比如这里设置Fraction为0.01f，发现小球滚到屏幕外了)，我们需要给该实例设置一个摩擦系数，设置的值越大，说明摩擦力越大，动画越快停下来，默认该值为1；最后调用start()方法开始动画。
 
 ## Reference
 
@@ -80,6 +106,8 @@ Fling animation, a type of physics-based animation, has an initial momentum and 
 2. [Spring Animation](https://developer.android.com/topic/libraries/support-library/preview/spring-animation.html)
 3. [Fling Animation](https://developer.android.com/topic/libraries/support-library/preview/fling-animation.html)
 4. [2017 Google I/O Android Animation Spring to Life Topic](https://events.google.com/io/schedule/?section=may-19&sid=4179cd3a-8dc7-4266-b8ea-46486305d4c6&track=android)
+5. [Adding Physics-Based Animations to Android Apps](https://code.tutsplus.com/zh-hans/tutorials/adding-physics-based-animations-to-android-apps--cms-29053)
+6. [PhysicsBasedAnimation学习](http://rkhcy.github.io/2017/07/07/PhysicsBasedAnimation%E5%AD%A6%E4%B9%A0/)
 
 
 
