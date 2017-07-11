@@ -176,6 +176,7 @@ anim1Y.addUpdateListener(new DynamicAnimation.OnAnimationUpdateListener() {
 });
 ```
 我们可以结合animateToFinalPosition()方法实现链式弹力动画效果，即一个View的动画依赖于另一个，效果如下:
+
 ![](https://github.com/shewenbiao/MyArsenal/blob/master/spring_chain.gif)
 
 **Cancelling animation**
