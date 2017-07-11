@@ -213,6 +213,7 @@ flingAnimation.start();
 4. [2017 Google I/O Android Animation Spring to Life Topic](https://events.google.com/io/schedule/?section=may-19&sid=4179cd3a-8dc7-4266-b8ea-46486305d4c6&track=android)
 5. [Adding Physics-Based Animations to Android Apps](https://code.tutsplus.com/zh-hans/tutorials/adding-physics-based-animations-to-android-apps--cms-29053)
 6. [PhysicsBasedAnimation学习](http://rkhcy.github.io/2017/07/07/PhysicsBasedAnimation%E5%AD%A6%E4%B9%A0/)
+7. [官方Demo](https://github.com/android/platform_frameworks_support/tree/master/samples/SupportAnimationDemos)
 
 
 
