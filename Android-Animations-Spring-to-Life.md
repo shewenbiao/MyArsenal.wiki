@@ -2,13 +2,13 @@
 Learn how to create richer, more dynamic animations for your applications. This session will cover a new physics-based animation library that provides a set of APIs for building animations that dynamically react to user input.
 
 ## Physics-based Animation
-### What
+### What?
 Physics-based Animations，翻译过来就是基于物理的动画，在日常生活中当一个事物发生变化的时候，物理性的过渡或者说符合自然性的过渡，更容易让我们感知察觉，同样，更自然、不间断、有良好发展趋势的动画会给我们带来更好的用户体验。Physics-based Animations是根据物理学的基本原理构建的动画，动画由力产生，当力趋于平衡时动画处于静止。Physics-based Animations概括起来就是下面几点：
 
-* 动画由力驱动
-* 力决定了动画的加速和减速
-* 在每一帧中动画值和速度都会更新
-* 当受力达到平衡时动画停止
+* Animation driven by force(动画由力驱动)
+* The force determines acceleration(力决定了动画的加速和减速)
+* Animation values and velocities update each frame(在每一帧中动画值和速度都会更新)
+* Animation stops when force reaches equilibrium(当受力达到平衡时动画停止)
 
 ### Benefits
 Other animations available in Android are driven by fixed durations and with the changes in animation values. To change an animation during its run without introducing any visual disruption is highly challenging.
