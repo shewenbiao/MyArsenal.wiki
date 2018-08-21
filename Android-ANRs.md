@@ -4,7 +4,7 @@
 ![Figure 1. ANR dialog displayed to the user  Figure 1. ANR dialog displayed to the user ](https://github.com/shewenbiao/MyArsenal/blob/master/anr-example-framed.png)
 ***
 # What triggers ANR?
-通常，如果应用程序无法响应用户输入，系统将显示ANR。例如，如果应用程序在UI线程上在某些I/O操作（通常是网络访问）上阻塞了，则系统无法处理用户输入事件。或许应用程序在主线程上花费太多时间构建精心设计内存结构或计算游戏中的下一步行动。
+通常，如果应用程序无法响应用户输入，系统将显示ANR。例如，如果应用程序在UI线程上在某些I/O操作（通常是网络访问）上阻塞了，则系统无法处理用户输入事件。或许应用程序在主线程上花费太多时间构建精心设计内存结构或计算游戏中的下一步移动。
 
 在任何情况下， 你的应用不应该在UI线程上执行耗时工作，而是创建worker thread并在worker thread中完成。 
 
