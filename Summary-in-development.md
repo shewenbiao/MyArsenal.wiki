@@ -46,7 +46,7 @@ config_default.xml配置如下：
 2. 另外，个人觉得第3种方法去降低版本的方式也是不可取的，除了第1种方法外，还可以将默认数据写到`strings.xml`里，
 在具体实现的时候判断如果没有获取到后台配的数据，再去获取`strings.xml`中的默认数据，当然最好的是等着google尽快解决该问题。
 
-## References
+### References
 https://stackoverflow.com/questions/47800718/android-firebase-remoteconfig-getstring-method-is-removing-quotes-from-string
 
 
