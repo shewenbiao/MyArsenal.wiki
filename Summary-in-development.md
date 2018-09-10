@@ -52,12 +52,14 @@ https://stackoverflow.com/questions/47800718/android-firebase-remoteconfig-getst
 ## 3. 使用EventBus出现NoClassDefFoundError android/os/PersistableBundle问题
 注：该问题只在Android5.0以下会出现
 ```java
-W/System.err: java.lang.NoClassDefFoundError: android/os/PersistableBundle
-W/System.err:   at java.lang.Class.getDeclaredMethods(Native Method)
-W/System.err:   at java.lang.Class.getDeclaredMethods(Class.java:656)
-W/System.err:   at de.greenrobot.event.SubscriberMethodFinder.findSubscriberMethods(SubscriberMethodFinder.java:75)
-W/System.err:   at de.greenrobot.event.EventBus.register(EventBus.java:163)
-W/System.err:   at de.greenrobot.event.EventBus.register(EventBus.java:133) 
+E/AndroidRuntime(28537): java.lang.NoClassDefFoundError: android/os/PersistableBundle
+E/AndroidRuntime(28537): 	at java.lang.Class.getDeclaredMethods(Native Method)
+E/AndroidRuntime(28537): 	at java.lang.Class.getPublicMethodsRecursive(Class.java:894)
+E/AndroidRuntime(28537): 	at java.lang.Class.getMethods(Class.java:877)
+E/AndroidRuntime(28537): 	at org.greenrobot.eventbus.SubscriberMethodFinder.findUsingReflectionInSingleClass(SubscriberMethodFinder.java:157)
+E/AndroidRuntime(28537): 	at org.greenrobot.eventbus.SubscriberMethodFinder.findUsingInfo(SubscriberMethodFinder.java:88)
+E/AndroidRuntime(28537): 	at org.greenrobot.eventbus.SubscriberMethodFinder.findSubscriberMethods(SubscriberMethodFinder.java:64)
+E/AndroidRuntime(28537): 	at org.greenrobot.eventbus.EventBus.register(EventBus.java:140)
 ```
 ### 原因： 
 在注册EventBus的Activity或Fragment里重写了带有PersistableBundle参数的方法，比如：
