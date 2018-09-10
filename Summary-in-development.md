@@ -60,7 +60,7 @@ W/System.err:   at de.greenrobot.event.EventBus.register(EventBus.java:163)
 W/System.err:   at de.greenrobot.event.EventBus.register(EventBus.java:133) 
 ```
 ### 原因： 
-在Activity或Fragment里重写了带有PersistableBundle参数的方法，比如：
+在注册EventBus的Activity或Fragment里重写了带有PersistableBundle参数的方法，比如：
 ```java
 @Override
 public void onCreate(Bundle savedInstanceState, PersistableBundle persistentState) {
