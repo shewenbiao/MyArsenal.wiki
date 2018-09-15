@@ -101,7 +101,7 @@ protected void onSaveInstanceState(Bundle outState) {
 使用aapt dump badging命令：
 `$ aapt dump badging <path_to_exported_.apk>`
 
-aapt存在于<SDK>/platform-tools/ 目录下。
+aapt存在于\<SDK\>/platform-tools/ 目录下。
 
 ### References
 https://developer.android.google.cn/guide/topics/manifest/uses-feature-element
