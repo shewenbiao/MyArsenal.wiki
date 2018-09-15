@@ -90,7 +90,7 @@ protected void onSaveInstanceState(Bundle outState) {
 1. https://github.com/greenrobot/EventBus/issues/156
 2. http://greenrobot.org/eventbus/documentation/faq/
 
-## 4. 应用添加`android.permission.PROCESS_OUTGOING_CALLS`权限导致支持的设备数减少
+## 4. 应用添加android.permission.PROCESS_OUTGOING_CALLS权限导致支持的设备数减少
 
 ### 原因：
 添加`android.permission.PROCESS_OUTGOING_CALLS`权限会默认添加`android.hardware.telephony` feature
