@@ -89,3 +89,19 @@ protected void onSaveInstanceState(Bundle outState) {
 ### References
 1. https://github.com/greenrobot/EventBus/issues/156
 2. http://greenrobot.org/eventbus/documentation/faq/
+
+## 4. 应用添加`android.permission.PROCESS_OUTGOING_CALLS`权限导致支持的设备数减少
+
+### 原因：
+添加`android.permission.PROCESS_OUTGOING_CALLS`权限会默认添加`android.hardware.telephony` feature
+（`<uses-feature android:name="android.hardware.telephony" android:required="true"/>`）, 即要求设备上具有telephony硬件功能支持， 而Google play 会利用在应用清单中声明的 <uses-feature> 元素从不符合应用的硬件和软件功能要求的设备上将应用滤除， 所以就导致了应用支持的设备数减少。
+### 解决方法：
+在AndroidManifest.xml中显示声明不需要设备具有telephony硬件功能（<`uses-feature android:name="android.hardware.telephony" android:required="false"/>`）。 当然还是视需求而定，比如我某个功能就需要设备上具有所需的硬件或软件功能，否则就不能正常工作， 这时需要根据减少的设备数，以及对应用功能的影响综合评估下是否需要设备具有相应的硬件或软件功能支持。
+### 如何查看应用所需的feature:
+使用aapt dump badging命令：
+`$ aapt dump badging <path_to_exported_.apk>`
+
+aapt存在于<SDK>/platform-tools/ 目录下。
+
+### References
+https://developer.android.google.cn/guide/topics/manifest/uses-feature-element
