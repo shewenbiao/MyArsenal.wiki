@@ -1,11 +1,19 @@
-开发中遇到的问题和总结
+**开发中遇到的问题和总结**
 
-## 1. Can NoticationManager.notify() be called from a worker thread?
+# List
+
+* <a href="#1">1. Can NoticationManager.notify() be called from a worker thread?</a>
+* <a href="#2">2. Android: Firebase remoteConfig getString() method is removing quotes from string inside default.xml</a>
+* <a href="#3">3. 使用EventBus出现NoClassDefFoundError android/os/PersistableBundle问题</a>
+* <a href="#4">4. 应用添加android.permission.PROCESS_OUTGOING_CALLS权限导致支持的设备数减少</a>
+
+# Topic
+## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
 从工作线程更新通知是可以接受的，因为通知不会存在于应用程序的进程中，因此您不会直接更新其UI。通知在系统进程中维护，通知的UI通过RemoteViews（[doc](http://developer.android.com/reference/android/widget/RemoteViews.html)）进行更新，RemoteViews允许操作由您自己以外的进程维护的视图层次结构。如果你查看Notification.Builder的[源代码](https://github.com/android/platform_frameworks_base/blob/master/core/java/android/app/Notification.java#L1420)，你会发现它最终构建了一个RemoteViews。
 
 如果您查看RemoteViews的[源代码](https://github.com/android/platform_frameworks_base/blob/master/core/java/android/widget/RemoteViews.java)，您会看到当您操作视图时，它实际上只是创建一个Action（[source](https://github.com/android/platform_frameworks_base/blob/master/core/java/android/widget/RemoteViews.java#L193)）对象并将其添加到要处理的队列中。 Action是一个Parcelable，它最终通过IPC发送到拥有Notification视图的进程，在那里它可以解压缩值并按照指示更新视图......在它自己的UI线程上。
 
-## 2. Android: Firebase remoteConfig getString() method is removing quotes from string inside default.xml
+## <a name="2">2. Android: Firebase remoteConfig getString() method is removing quotes from string inside default.xml</a>
 获取firebase后台配置的数据是没问题的，只有获取默认配置文件里的数据才有该问题。
 ### 影响：json数据格式错误，解析时出错。
 ### 原因：使用Gradle tools version 3.0以上版本, 目前google还未解决该bug。
@@ -49,7 +57,7 @@ config_default.xml配置如下：
 ### References
 https://stackoverflow.com/questions/47800718/android-firebase-remoteconfig-getstring-method-is-removing-quotes-from-string
 
-## 3. 使用EventBus出现NoClassDefFoundError android/os/PersistableBundle问题
+## <a name="3">3. 使用EventBus出现NoClassDefFoundError android/os/PersistableBundle问题</a>
 注：该问题只在Android5.0以下会出现
 ```java
 E/AndroidRuntime(28537): java.lang.NoClassDefFoundError: android/os/PersistableBundle
@@ -90,7 +98,7 @@ protected void onSaveInstanceState(Bundle outState) {
 1. https://github.com/greenrobot/EventBus/issues/156
 2. http://greenrobot.org/eventbus/documentation/faq/
 
-## 4. 应用添加android.permission.PROCESS_OUTGOING_CALLS权限导致支持的设备数减少
+## <a name="4">4. 应用添加android.permission.PROCESS_OUTGOING_CALLS权限导致支持的设备数减少</a>
 
 ### 原因：
 添加`android.permission.PROCESS_OUTGOING_CALLS`权限会默认添加`android.hardware.telephony` feature
