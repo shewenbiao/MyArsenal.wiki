@@ -6,6 +6,7 @@
 * <a href="#2">2. Android: Firebase remoteConfig getString() method is removing quotes from string inside default.xml</a>
 * <a href="#3">3. 使用EventBus出现NoClassDefFoundError android/os/PersistableBundle问题</a>
 * <a href="#4">4. 应用添加android.permission.PROCESS_OUTGOING_CALLS权限导致支持的设备数减少</a>
+* <a href="#5">5. 应用targetSdkVersion升级到26需要注意的问题</a>
 
 # Topic
 ## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
@@ -113,3 +114,11 @@ aapt存在于\<SDK\>/platform-tools/ 目录下。
 
 ### References
 https://developer.android.google.cn/guide/topics/manifest/uses-feature-element
+
+## <a name="5">5. 应用targetSdkVersion升级到26需要注意的问题</a>
+### 5.1 [android>=8.0上后台Service限制](https://developer.android.google.cn/about/versions/oreo/background#services)
+### 5.2 [android>=8.0上Broadcast限制](https://developer.android.google.cn/about/versions/oreo/background#broadcasts)
+### 5.3 [android>=8.0上System Alert Window显示](https://developer.android.google.cn/about/versions/oreo/android-8.0-changes#o-apps)
+### 5.4 [android>=8.0上Notification显示](https://developer.android.google.cn/guide/topics/ui/notifiers/notifications#ManageChannels)
+### 5.5 [android>=7.0上文件分享](https://developer.android.google.cn/about/versions/nougat/android-7.0-changes#sharing-files)
+### 5.5 [android>=6.0上Runtime Permissions](https://developer.android.google.cn/about/versions/marshmallow/android-6.0-changes#behavior-runtime-permissions)
