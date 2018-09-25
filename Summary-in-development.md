@@ -116,9 +116,33 @@ aapt存在于\<SDK\>/platform-tools/ 目录下。
 https://developer.android.google.cn/guide/topics/manifest/uses-feature-element
 
 ## <a name="5">5. 应用targetSdkVersion升级到26需要注意的问题</a>
-### 5.1 [android>=8.0上后台Service限制](https://developer.android.google.cn/about/versions/oreo/background#services)
-### 5.2 [android>=8.0上BroadcastReceiver限制](https://developer.android.google.cn/about/versions/oreo/background#broadcasts)
-### 5.3 [android>=8.0上System Alert Window显示](https://developer.android.google.cn/about/versions/oreo/android-8.0-changes#o-apps)
-### 5.4 [android>=8.0上Notification显示](https://developer.android.google.cn/guide/topics/ui/notifiers/notifications#ManageChannels)
+### 5.1 [android8.0上后台Service限制](https://developer.android.google.cn/about/versions/oreo/background#services)
+Android8.0系统不允许后台应用创建后台服务。 Android 8.0 引入了一种全新的方法，即` Context.startForegroundService()`，以在前台启动新服务。在系统创建服务后，应用有五秒的时间来调用该服务的 [startForeground()](#https://developer.android.google.cn/reference/android/app/Service#startForeground(int,%20android.app.Notification)) 方法以显示新服务的用户可见通知。
+如果应用在此时间限制内未调用 `startForeground()`，则系统将停止服务并抛出 [ANR](#https://developer.android.google.cn/training/articles/perf-anr)。
+
+### 处理方式：
+
+启动service的时候按版本判断
+```java
+if (Build.VERSION.SDK_INT >= 26) {
+    context.startForegroundService(intent);
+} else {
+    // Pre-O behavior.
+    context.startService(intent);
+}
+
+在Service的onCreate()方法或onStartCommand()方法里调用以下代码
+
+if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+    NotificationChannel channel = new NotificationChannel(channelId, channelName, NotificationManager.IMPORTANCE_HIGH);
+    NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+    notificationManager.createNotificationChannel(channel);
+    NotificationCompat.Builder builder = new NotificationCompat.Builder(this, channelId);
+    startForeground(id, builder.build());
+}
+```
+### 5.2 [android8.0上Broadcast限制](https://developer.android.google.cn/about/versions/oreo/background#broadcasts)
+### 5.3 [android8.0上System Alert Window显示](https://developer.android.google.cn/about/versions/oreo/android-8.0-changes#o-apps)
+### 5.4 [android8.0上Notification显示](https://developer.android.google.cn/guide/topics/ui/notifiers/notifications#ManageChannels)
 ### 5.5 [android>=7.0上文件分享](https://developer.android.google.cn/about/versions/nougat/android-7.0-changes#sharing-files)
 ### 5.6 [android>=6.0上Runtime Permissions](https://developer.android.google.cn/about/versions/marshmallow/android-6.0-changes#behavior-runtime-permissions)
