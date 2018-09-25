@@ -159,6 +159,24 @@ if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
 如果应用有监听`ACTION_PACKAGE_REPLACED`，`ACTION_PACKAGE_ADDED`,`ACTION_PACKAGE_REMOVED`广播，并且是在manifest中注册的话，在Android8.0上注册这些广播的receiver是监听不到这些广播的，解决方式是在应用的常驻service里去动态注册这些广播。
 
 ### 5.3 [android8.0上System Alert Window显示](https://developer.android.google.cn/about/versions/oreo/android-8.0-changes#o-apps)
+
+使用 [SYSTEM_ALERT_WINDOW](#https://developer.android.google.cn/reference/android/Manifest.permission#SYSTEM_ALERT_WINDOW) 权限的应用无法再使用以下窗口类型来在其他应用和系统窗口上方显示提醒窗口：
+
+* [TYPE_PHONE](#https://developer.android.google.cn/reference/android/view/WindowManager.LayoutParams#TYPE_PHONE)
+* [TYPE_PRIORITY_PHONE](#https://developer.android.google.cn/reference/android/view/WindowManager.LayoutParams#TYPE_PRIORITY_PHONE)
+* [TYPE_SYSTEM_ALERT](#https://developer.android.google.cn/reference/android/view/WindowManager.LayoutParams#TYPE_SYSTEM_ALERT)
+* [TYPE_SYSTEM_OVERLAY](#https://developer.android.google.cn/reference/android/view/WindowManager.LayoutParams#TYPE_SYSTEM_OVERLAY)
+* [TYPE_SYSTEM_ERROR](#https://developer.android.google.cn/reference/android/view/WindowManager.LayoutParams#TYPE_SYSTEM_ERROR)
+
+相反，应用必须使用名为 [TYPE_APPLICATION_OVERLAY](#https://developer.android.google.cn/reference/android/view/WindowManager.LayoutParams#TYPE_APPLICATION_OVERLAY) 的新窗口类型。
+
+使用 TYPE_APPLICATION_OVERLAY 窗口类型显示应用的提醒窗口时，请记住新窗口类型的以下特性：
+
+* 应用的提醒窗口始终显示在状态栏和输入法等关键系统窗口的下面。
+* 系统可以移动使用 TYPE_APPLICATION_OVERLAY 窗口类型的窗口或调整其大小，以改善屏幕显示效果。
+* 通过打开通知栏，用户可以访问设置来阻止应用显示使用 TYPE_APPLICATION_OVERLAY 窗口类型显示的提醒窗口。
+
+
 ### 5.4 [android8.0上Notification显示](https://developer.android.google.cn/guide/topics/ui/notifiers/notifications#ManageChannels)
 ### 5.5 [android>=7.0上文件分享](https://developer.android.google.cn/about/versions/nougat/android-7.0-changes#sharing-files)
 ### 5.6 [android>=6.0上Runtime Permissions](https://developer.android.google.cn/about/versions/marshmallow/android-6.0-changes#behavior-runtime-permissions)
