@@ -151,24 +151,24 @@ if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
 
 * 应用可以在运行时使用 `Context.registerReceiver()` 为任意广播（不管是隐式还是显式）注册接收器。
 
-* 需要[签名权限](#https://developer.android.google.cn/guide/topics/manifest/permission-element#plevel)的广播不受此限制所限，因为这些广播只会发送到使用相同证书签名的应用，而不是发送到设备上的所有应用。
+* 需要[签名权限](https://developer.android.google.cn/guide/topics/manifest/permission-element#plevel)的广播不受此限制所限，因为这些广播只会发送到使用相同证书签名的应用，而不是发送到设备上的所有应用。
 
-**注：** 很多隐式广播当前均已不受此限制。 应用可以继续在其清单中为这些广播注册接收器，不管应用针对哪个API级别。 有关已豁免广播的列表，请参阅[隐式广播例外](#https://developer.android.com/guide/components/broadcast-exceptions)。
+**注：** 很多隐式广播当前均已不受此限制。 应用可以继续在其清单中为这些广播注册接收器，不管应用针对哪个API级别。 有关已豁免广播的列表，请参阅[隐式广播例外](https://developer.android.com/guide/components/broadcast-exceptions)。
 
 ### 例子：
 如果应用有监听`ACTION_PACKAGE_REPLACED`，`ACTION_PACKAGE_ADDED`,`ACTION_PACKAGE_REMOVED`广播，并且是在manifest中注册的话，在Android8.0上注册这些广播的receiver是监听不到这些广播的，解决方式是在应用的常驻service里去动态注册这些广播。
 
 ### 5.3 [android8.0上System Alert Window显示](https://developer.android.google.cn/about/versions/oreo/android-8.0-changes#o-apps)
 
-使用 [SYSTEM_ALERT_WINDOW](#https://developer.android.google.cn/reference/android/Manifest.permission#SYSTEM_ALERT_WINDOW) 权限的应用无法再使用以下窗口类型来在其他应用和系统窗口上方显示提醒窗口：
+使用 [SYSTEM_ALERT_WINDOW](https://developer.android.google.cn/reference/android/Manifest.permission#SYSTEM_ALERT_WINDOW) 权限的应用无法再使用以下窗口类型来在其他应用和系统窗口上方显示提醒窗口：
 
-* [TYPE_PHONE](#https://developer.android.google.cn/reference/android/view/WindowManager.LayoutParams#TYPE_PHONE)
-* [TYPE_PRIORITY_PHONE](#https://developer.android.google.cn/reference/android/view/WindowManager.LayoutParams#TYPE_PRIORITY_PHONE)
-* [TYPE_SYSTEM_ALERT](#https://developer.android.google.cn/reference/android/view/WindowManager.LayoutParams#TYPE_SYSTEM_ALERT)
-* [TYPE_SYSTEM_OVERLAY](#https://developer.android.google.cn/reference/android/view/WindowManager.LayoutParams#TYPE_SYSTEM_OVERLAY)
-* [TYPE_SYSTEM_ERROR](#https://developer.android.google.cn/reference/android/view/WindowManager.LayoutParams#TYPE_SYSTEM_ERROR)
+* [TYPE_PHONE](https://developer.android.google.cn/reference/android/view/WindowManager.LayoutParams#TYPE_PHONE)
+* [TYPE_PRIORITY_PHONE](https://developer.android.google.cn/reference/android/view/WindowManager.LayoutParams#TYPE_PRIORITY_PHONE)
+* [TYPE_SYSTEM_ALERT](https://developer.android.google.cn/reference/android/view/WindowManager.LayoutParams#TYPE_SYSTEM_ALERT)
+* [TYPE_SYSTEM_OVERLAY](https://developer.android.google.cn/reference/android/view/WindowManager.LayoutParams#TYPE_SYSTEM_OVERLAY)
+* [TYPE_SYSTEM_ERROR](https://developer.android.google.cn/reference/android/view/WindowManager.LayoutParams#TYPE_SYSTEM_ERROR)
 
-相反，应用必须使用名为 [TYPE_APPLICATION_OVERLAY](#https://developer.android.google.cn/reference/android/view/WindowManager.LayoutParams#TYPE_APPLICATION_OVERLAY) 的新窗口类型。
+相反，应用必须使用名为 [TYPE_APPLICATION_OVERLAY](https://developer.android.google.cn/reference/android/view/WindowManager.LayoutParams#TYPE_APPLICATION_OVERLAY) 的新窗口类型。
 
 使用 TYPE_APPLICATION_OVERLAY 窗口类型显示应用的提醒窗口时，请记住新窗口类型的以下特性：
 
@@ -176,7 +176,18 @@ if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
 * 系统可以移动使用 TYPE_APPLICATION_OVERLAY 窗口类型的窗口或调整其大小，以改善屏幕显示效果。
 * 通过打开通知栏，用户可以访问设置来阻止应用显示使用 TYPE_APPLICATION_OVERLAY 窗口类型显示的提醒窗口。
 
+### 5.4 [android8.0上Notification显示](https://developer.android.com/training/notify-user/channels)
+Android8.0上notification必须设置channel，否则不会显示。
 
-### 5.4 [android8.0上Notification显示](https://developer.android.google.cn/guide/topics/ui/notifiers/notifications#ManageChannels)
+**创建notification示例：**
+```java
+NotificationManager notificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+    NotificationChannel channel = new NotificationChannel(channelId, channelName, NotificationManager.IMPORTANCE_HIGH);
+    notificationManager.createNotificationChannel(channel);
+}
+NotificationCompat.Builder builder = new NotificationCompat.Builder(this, channelId);
+notificationManager.notify(notificationId, builder.build());
+```
 ### 5.5 [android>=7.0上文件分享](https://developer.android.google.cn/about/versions/nougat/android-7.0-changes#sharing-files)
 ### 5.6 [android>=6.0上Runtime Permissions](https://developer.android.google.cn/about/versions/marshmallow/android-6.0-changes#behavior-runtime-permissions)
