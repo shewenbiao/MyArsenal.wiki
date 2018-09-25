@@ -190,4 +190,65 @@ NotificationCompat.Builder builder = new NotificationCompat.Builder(this, channe
 notificationManager.notify(notificationId, builder.build());
 ```
 ### 5.5 [android>=7.0上文件分享](https://developer.android.google.cn/about/versions/nougat/android-7.0-changes#sharing-files)
+Android7.0不识别uri以`file://`开头,要将其转换为`content://`才能识别uri,否则会报`FileUriExposedException`错误。
+
+要在应用间共享文件，您应发送一项 `content://` URI，并授予URI临时访问权限。进行此授权的最简单方式是使用 [FileProvider](https://developer.android.google.cn/reference/android/support/v4/content/FileProvider) 类。如需了解有关权限和共享文件的详细信息，请参阅[共享文件](https://developer.android.google.cn/training/secure-file-sharing/)。 
+
+**例子：**
+
+**1. xml的创建：**
+```java
+file_paths.xml中编写该Provider对外提供文件的目录：文件放置在res/xml/下。 
+
+文件内容：
+
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-path path="." name="external_storage_root" />
+</paths>
+```
+内部的element可以是files-path，cache-path，external-path，external-files-path，external-cache-path，分别对应Context.getFilesDir()，Context.getCacheDir()，Environment.getExternalStorageDirectory()，Context.getExternalFilesDir()，Context.getExternalCacheDir()等几个方法。后来翻看源码发现还有一个没有写进文档的，但是也可以使用的element，是root-path，直接对应文件系统根目录。不过既然没有写进文档中，其实还是有将来移除的可能的。使用的话需要注意一下风险。
+
+**2. Manifests.xml中配置**
+```java
+<manifest>
+
+　　 ...
+
+　　<application>
+
+　　　　 ...
+
+　　　　<provider
+    　　　　android:name="android.support.v4.content.FileProvider"
+    　　　　android:authorities="${applicationId}.fileprovider"
+    　　　　android:exported="false"
+    　　　　android:grantUriPermissions="true">
+    　　　　　　<meta-data
+        　　　　　　android:name="android.support.FILE_PROVIDER_PATHS"
+        　　　　　　android:resource="@xml/file_paths"/>
+　　　　</provider>
+
+　　　　...
+
+　　</application>
+
+</manifest>
+```
+为了避免和其它app冲突，authorities最好带上自己app的包名。
+
+**3. Uri使用**
+```java
+1)getUriForFile方法转换：
+
+public static Uri getUriForFile(Context context, File file) {
+return FileProvider.getUriForFile(context, BuildConfig.APPLICATION_ID + ".fileprovider", file);
+}
+
+//第二个参数是manifest中定义的`authorities`
+
+2）intent加Flags
+
+intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+```
 ### 5.6 [android>=6.0上Runtime Permissions](https://developer.android.google.cn/about/versions/marshmallow/android-6.0-changes#behavior-runtime-permissions)
