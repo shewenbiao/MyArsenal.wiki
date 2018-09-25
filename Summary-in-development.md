@@ -142,6 +142,22 @@ if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
 }
 ```
 ### 5.2 [android8.0上Broadcast限制](https://developer.android.google.cn/about/versions/oreo/background#broadcasts)
+
+
+* 针对Android 8.0 的应用无法继续在AndroidManifest中为隐式广播注册广播接收器。 隐式广播是一种不专门针对该应用的广播。 例如，`ACTION_PACKAGE_REPLACED` 就是一种隐式广播，因为它将发送到所有注册该广播的监听者，让后者知道设备上的某些软件包已被替换。
+不过，`ACTION_MY_PACKAGE_REPLACED` 不是隐式广播，因为不管已为该广播注册侦听器的其他应用有多少，它都会只发送到软件包已被替换的应用。
+
+* 应用可以继续在它们的manifest中注册显式广播。
+
+* 应用可以在运行时使用 `Context.registerReceiver()` 为任意广播（不管是隐式还是显式）注册接收器。
+
+* 需要[签名权限](#https://developer.android.google.cn/guide/topics/manifest/permission-element#plevel)的广播不受此限制所限，因为这些广播只会发送到使用相同证书签名的应用，而不是发送到设备上的所有应用。
+
+**注：** 很多隐式广播当前均已不受此限制。 应用可以继续在其清单中为这些广播注册接收器，不管应用针对哪个API级别。 有关已豁免广播的列表，请参阅[隐式广播例外](#https://developer.android.com/guide/components/broadcast-exceptions)。
+
+### 例子：
+如果应用有监听`ACTION_PACKAGE_REPLACED`，`ACTION_PACKAGE_ADDED`,`ACTION_PACKAGE_REMOVED`广播，并且是在manifest中注册的话，在Android8.0上注册这些广播的receiver是监听不到这些广播的，解决方式是在应用的常驻service里去动态注册这些广播。
+
 ### 5.3 [android8.0上System Alert Window显示](https://developer.android.google.cn/about/versions/oreo/android-8.0-changes#o-apps)
 ### 5.4 [android8.0上Notification显示](https://developer.android.google.cn/guide/topics/ui/notifiers/notifications#ManageChannels)
 ### 5.5 [android>=7.0上文件分享](https://developer.android.google.cn/about/versions/nougat/android-7.0-changes#sharing-files)
