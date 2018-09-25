@@ -252,3 +252,140 @@ return FileProvider.getUriForFile(context, BuildConfig.APPLICATION_ID + ".filepr
 intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
 ```
 ### 5.6 [android>=6.0上Runtime Permissions](https://developer.android.google.cn/about/versions/marshmallow/android-6.0-changes#behavior-runtime-permissions)
+**运行时权限**
+
+在旧的权限管理系统中，权限仅仅在App安装时询问用户一次，用户同意了这些权限App才能被安装（某些深度定制系统另说）。
+
+以 Android 6.0（API 级别 23）或更高版本为目标平台的应用可以直接安装， 但是在运行时需要检查和请求权限，系统会弹出一个对话框让用户选择是否授权某个权限给App（这个Dialog不能由开发者定制），当App需要用户授予不恰当的权限的时候，用户可以拒绝，用户也可以在设置页面对每个App的权限进行管理。
+
+**哪些权限需要动态申请**
+
+新的权限策略讲权限分为两类，第一类是不涉及用户隐私的，只需要在Manifest中声明即可，比如网络、蓝牙、NFC等；第二类是涉及到用户隐私信息的，需要用户授权后才可使用，比如SD卡读写、联系人、短信读写等。
+
+[不需要运行时申请的权限](https://developer.android.google.cn/guide/topics/permissions/overview#normal_permissions)
+
+此类权限都是正常保护的权限，只需要在AndroidManifest.xml中简单声明这些权限即可，安装即授权，不需要每次使用时都检查权限，而且用户不能取消以上授权，除非用户卸载App。
+```java
+        ACCESS_LOCATION_EXTRA_COMMANDS
+        ACCESS_NETWORK_STATE
+        ACCESS_NOTIFICATION_POLICY
+        ACCESS_WIFI_STATE
+        BLUETOOTH
+        BLUETOOTH_ADMIN
+        BROADCAST_STICKY
+        CHANGE_NETWORK_STATE
+        CHANGE_WIFI_MULTICAST_STATE
+        CHANGE_WIFI_STATE
+        DISABLE_KEYGUARD
+        EXPAND_STATUS_BAR
+        GET_PACKAGE_SIZE
+        INSTALL_SHORTCUT
+        INTERNET
+        KILL_BACKGROUND_PROCESSES
+        MODIFY_AUDIO_SETTINGS
+        NFC
+        READ_SYNC_SETTINGS
+        READ_SYNC_STATS
+        RECEIVE_BOOT_COMPLETED
+        REORDER_TASKS
+        REQUEST_IGNORE_BATTERY_OPTIMIZATIONS
+        REQUEST_INSTALL_PACKAGES
+        SET_ALARM
+        SET_TIME_ZONE
+        SET_WALLPAPER
+        SET_WALLPAPER_HINTS
+        TRANSMIT_IR
+        UNINSTALL_SHORTCUT
+        USE_FINGERPRINT
+        VIBRATE
+        WAKE_LOCK
+        WRITE_SYNC_SETTINGS
+```
+
+[需要运行时申请的权限](https://developer.android.google.cn/guide/topics/permissions/overview#dangerous_permissions)
+
+所有危险的Android系统权限属于权限组，如果APP运行在Android 6.0 (API level 23)或者更高级别的设备中，而且targetSdkVersion>=23时，系统将会自动采用动态权限管理策略，如果你在涉及到特殊权限操作时没有申请权限权限而直接调用了相关代码，你的App可能就崩溃了，综上所述你需要注意：
+
+* 此类权限也必须在Manifest中申明，否则申请时不提示用户，直接回调开发者权限被拒绝。
+
+* 同一个权限组的任何一个权限被授权了，这个权限组的其他权限也自动被授权。例如一旦WRITE_CONTACTS被授权了，App也有READ_CONTACTS和GET_ACCOUNTS了。
+
+* 申请某一个权限的时候系统弹出的Dialog是对整个权限组的说明，而不是单个权限。例如我申请READ_EXTERNAL_STORAGE，系统会提示"允许xxx访问设备上的照片、媒体内容和文件吗？"。
+
+如果App运行在Android 5.1 (API level 22)或者更低级别的设备中，或者targetSdkVersion<=22时（此时设备可以是Android 6.0 (API level 23)或者更高），在所有系统中仍将采用旧的权限管理策略，系统会要求用户在安装的时候授予权限。其次，系统就告诉用户App需要什么权限组，而不是个别的某个权限。
+```java
+        CALENDAR（日历）
+            READ_CALENDAR
+            WRITE_CALENDAR
+        CAMERA（相机）
+            CAMERA
+        CONTACTS（联系人）
+            READ_CONTACTS
+            WRITE_CONTACTS
+            GET_ACCOUNTS
+        LOCATION（位置）
+            ACCESS_FINE_LOCATION
+            ACCESS_COARSE_LOCATION
+        MICROPHONE（麦克风）
+            RECORD_AUDIO
+        PHONE（手机）
+            READ_PHONE_STATE
+            CALL_PHONE
+            READ_CALL_LOG
+            WRITE_CALL_LOG
+            ADD_VOICEMAIL
+            USE_SIP
+            PROCESS_OUTGOING_CALLS
+        SENSORS（传感器）
+            BODY_SENSORS
+        SMS（短信）
+            SEND_SMS
+            RECEIVE_SMS
+            READ_SMS
+            RECEIVE_WAP_PUSH
+            RECEIVE_MMS
+        STORAGE（存储卡）
+            READ_EXTERNAL_STORAGE
+            WRITE_EXTERNAL_STORAGE
+```
+使用adb命令可以查看这些需要授权的权限组：
+
+`adb shell pm list permissions -d -g`
+
+使用adb命令同样可以授权/撤销某个权限：
+
+`adb shell pm [grant|revoke] <permission-name>...`
+
+**关于运行时权限的一些建议**
+
+1. 只请求你需要的权限，减少请求的次数，或用隐式Intent来让其他的应用来处理。
+   1.1 如果你使用Intent，你不需要设计界面，由第三方的应用来完成所有操作。比如打电话、选择图片等。
+   1.2 如果你请求权限，你可以完全控制用户体验，自己定义UI。但是用户也可以拒绝权限，就意味着你的应用不能执行这个特殊操作。
+
+2. 防止一次请求太多的权限或请求次数太多，用户可能对你的应用感到厌烦，在应用启动的时候，最好先请求应用必须的一些权限，非必须权限在使用的时候才请求，建议整理并按照上述分类管理自己的权限：
+
+   2.1 普通权限（Normal PNermissions）：只需要在Androidmanifest.xml中声明相应的权限，安装即许可。
+
+   2.2 需要运行时申请的权限（Dangerous Permissions）：
+
+      *  必要权限：最好在应用启动的时候，进行请求许可的一些权限（主要是应用中主要功能需要的权限）。
+      *  附带权限：不是应用主要功能需要的权限(如：选择图片时，需要读取SD卡权限)。
+
+3. 解释你的应用为什么需要这些权限：在你调用requestPermissions()之前，你为什么需要这个权限。
+
+   例如，一个摄影的App可能需要使用定位服务，因为它需要用位置标记照片。一般的用户可能会不理解，他们会困惑为什么他们的App想要知道他的位置。所以在这种情况下，所以你需要在requestpermissions()之前告诉用户你为什么需要这个权限。
+
+4. 使用兼容库support-v4中的方法
+```java
+ContextCompat.checkSelfPermission()
+ActivityCompat.requestPermissions()
+ActivityCompat.shouldShowRequestPermissionRationale()
+```
+**References**
+1. https://blog.csdn.net/yanzhenjie1003/article/details/52503533
+2. https://github.com/permissions-dispatcher/PermissionsDispatcher
+3. https://github.com/tbruyelle/RxPermissions
+4. https://github.com/googlesamples/easypermissions
+5. https://github.com/yanzhenjie/AndPermission
+ 
+ 
