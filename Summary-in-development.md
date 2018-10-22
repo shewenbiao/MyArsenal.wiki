@@ -389,5 +389,8 @@ ActivityCompat.shouldShowRequestPermissionRationale()
 3. https://github.com/tbruyelle/RxPermissions
 4. https://github.com/googlesamples/easypermissions
 5. https://github.com/yanzhenjie/AndPermission
- 
+
+### 5.7 [设置静音模式](https://blog.csdn.net/sugesi/article/details/79382078)
+### 5.8 安装apk文件
+    7.0 以下，7.0～8.0(不包括8.0)，8.0以上（包括8.0）的区分
  
