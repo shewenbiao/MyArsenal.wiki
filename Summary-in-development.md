@@ -392,5 +392,66 @@ ActivityCompat.shouldShowRequestPermissionRationale()
 
 ### 5.7 [设置静音模式](https://blog.csdn.net/sugesi/article/details/79382078)
 ### 5.8 安装apk文件
-    7.0 以下，7.0～8.0(不包括8.0)，8.0以上（包括8.0）的区分
+
+注意7.0 以下，7.0～8.0(不包括8.0)，8.0以上（包括8.0）的区分
+
+1. [Android8.0安装apk文件](https://blog.csdn.net/github_2011/article/details/78589514)
+
+2. [Android7.0安装apk文件](https://blog.csdn.net/xiaoshaxiaohuo/article/details/78477590)
  
+完整方案：
+```java
+    try {
+            Intent intent = new Intent(Intent.ACTION_VIEW);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            File apkFile = new File(filePath);
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N) {
+                intent.setDataAndType(Uri.fromFile(apkFile), "application/vnd.android.package-archive");
+                startActivity(intent);
+            } else {
+                boolean canRequest = true;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    canRequest = activity.getPackageManager().canRequestPackageInstalls();
+                }
+                if (canRequest) {
+                    Uri apkUri = FileProvider.getUriForFile(CleanApplication.getApp(), BuildConfig.APPLICATION_ID + ".fileprovider", apkFile);
+                    //Granting Temporary Permissions to a URI
+                    intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    intent.setDataAndType(apkUri, "application/vnd.android.package-archive");
+                    startActivity(intent);
+                } else {
+                    //请求安装未知应用来源的权限
+                    ActivityCompat.requestPermissions(activity, new String[]{Manifest.permission.REQUEST_INSTALL_PACKAGES}, INSTALL_PACKAGES_REQUESTCODE);
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == INSTALL_PACKAGES_REQUESTCODE) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                installApk();
+            } else {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    Intent intent = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES);
+                    startActivityForResult(intent, GET_UNKNOWN_APP_SOURCES);
+                }
+            }
+        }
+    }
+
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == GET_UNKNOWN_APP_SOURCES) {
+            installApk();
+        }
+    }
+
+在Manifest文件里添加权限：
+
+<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+```
