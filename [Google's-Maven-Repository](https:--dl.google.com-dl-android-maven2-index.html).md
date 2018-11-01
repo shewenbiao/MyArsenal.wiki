@@ -1,0 +1,1 @@
+https://dl.google.com/dl/android/maven2/index.html
