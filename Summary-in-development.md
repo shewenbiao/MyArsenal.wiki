@@ -120,6 +120,16 @@ https://developer.android.google.cn/guide/topics/manifest/uses-feature-element
 Android8.0系统不允许后台应用创建后台服务。 Android 8.0 引入了一种全新的方法，即` Context.startForegroundService()`，以在前台启动新服务。在系统创建服务后，应用有五秒的时间来调用该服务的 [startForeground()](#https://developer.android.google.cn/reference/android/app/Service#startForeground(int,%20android.app.Notification)) 方法以显示新服务的用户可见通知。
 如果应用在此时间限制内未调用 `startForeground()`，则系统将停止服务并抛出 [ANR](#https://developer.android.google.cn/training/articles/perf-anr)。
 
+**什么是后台应用？**
+
+满足以下任意条件的应用被视为处于前台：
+
+    1. 具有可见的Activity
+    2. 具有前台服务
+    3. 另一个前台应用关联到该应用，如输入法、壁纸服务、语音服务等
+
+如果以上条件均不满足，应用将被视为后台应用。
+
 ### 处理方式：
 
 启动service的时候按版本判断
@@ -308,7 +318,7 @@ intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
 
 * 此类权限也必须在Manifest中申明，否则申请时不提示用户，直接回调开发者权限被拒绝。
 
-* 同一个权限组的任何一个权限被授权了，这个权限组的其他权限也自动被授权。例如一旦WRITE_CONTACTS被授权了，App也有READ_CONTACTS和GET_ACCOUNTS了。
+* 同一个权限组的任何一个权限被授权了，这个权限组的其他权限也自动被授权(**注意：** 在>=Android O设备上，申请一个子权限，组内其他子权限不会自动获取）。例如一旦WRITE_CONTACTS被授权了，App也有READ_CONTACTS和GET_ACCOUNTS了。
 
 * 申请某一个权限的时候系统弹出的Dialog是对整个权限组的说明，而不是单个权限。例如我申请READ_EXTERNAL_STORAGE，系统会提示"允许xxx访问设备上的照片、媒体内容和文件吗？"。
 
