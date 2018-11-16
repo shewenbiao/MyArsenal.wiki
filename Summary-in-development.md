@@ -467,6 +467,11 @@ ActivityCompat.shouldShowRequestPermissionRationale()
 <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
 ```
 
+### 5.9 获取来电号码
+
+监听PhoneStateListener必须在注册了android.intent.action.PHONE_STATE的BroadcastReceiver里。
+具体实现见： <a href="6.2">6.2 获取来电号码</a>
+
 ## <a name="6">6. 获取去电号码和来电号码</a>
 ### 6.1 获取去电号码
 
@@ -505,15 +510,17 @@ private class MyPhoneStateReceiver extends BroadcastReceiver {
         }
 }
 ```
-### 6.2 获取来电号码
+### <a name="6.2">6.2 获取来电号码</a>
 
 **添加权限：**
 
 `<uses-permission android:name="android.permission.READ_PHONE_STATE"/>`
 
-如果target是>=23的，还需要添加CALL_PHONE权限， 否则获取不到来电号码
+**如果target是>=23的，还需要添加CALL_PHONE权限， 否则获取不到来电号码**
 
 `<uses-permission android:name="android.permission.CALL_PHONE"/>`
+
+**如果应用target是>=23的， 必须在注册了android.intent.action.PHONE_STATE的BroadcastReceiver里监听PhoneStateListener， 否则获取不到来电号码.**
 
 **监听android.intent.action.PHONE_STATE**
 
