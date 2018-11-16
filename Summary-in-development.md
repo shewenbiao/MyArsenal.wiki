@@ -469,8 +469,11 @@ ActivityCompat.shouldShowRequestPermissionRationale()
 
 ### 5.9 获取来电号码
 
-监听PhoneStateListener必须在注册了android.intent.action.PHONE_STATE的BroadcastReceiver里。
-具体实现见： <a href="6.2">6.2 获取来电号码</a>
+监听PhoneStateListener必须在注册了android.intent.action.PHONE_STATE的BroadcastReceiver里以及添加call phone权限
+
+`<uses-permission android:name="android.permission.CALL_PHONE"/>`，否则获取不到来电号码。
+
+具体实现见： <a href="#6.2">6.2 获取来电号码</a>
 
 ## <a name="6">6. 获取去电号码和来电号码</a>
 ### 6.1 获取去电号码
