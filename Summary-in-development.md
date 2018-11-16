@@ -7,6 +7,7 @@
 * <a href="#3">3. 使用EventBus出现NoClassDefFoundError android/os/PersistableBundle问题</a>
 * <a href="#4">4. 应用添加android.permission.PROCESS_OUTGOING_CALLS权限导致支持的设备数减少</a>
 * <a href="#5">5. 应用targetSdkVersion升级到26需要注意的问题</a>
+* <a href="#6">6. 获取去电号码和来电号码</a>
 
 # Topic
 ## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
@@ -465,3 +466,96 @@ ActivityCompat.shouldShowRequestPermissionRationale()
 
 <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
 ```
+
+## <a name="6">6. 获取去电号码和来电号码</a>
+### 6.1 获取去电号码
+
+**添加权限,在AndroidManifest文件里加上：**
+
+`<uses-permission android:name="android.permission.PROCESS_OUTGOING_CALLS"/>`
+
+**监听Intent.ACTION_NEW_OUTGOING_CALL:**
+
+```java
+private void registerPhoneStateReceiver() {
+    IntentFilter intentFilter = new IntentFilter();
+    // 监听去电广播
+    intentFilter.addAction(Intent.ACTION_NEW_OUTGOING_CALL);
+    mPhoneStateReceiver = new MyPhoneStateReceiver();
+    registerReceiver(mPhoneStateReceiver, intentFilter);
+}
+
+private void unregisterPhoneStateReceiver() {
+    if (mPhoneStateReceiver != null) {
+        unregisterReceiver(mPhoneStateReceiver);
+    }
+}
+
+private class MyPhoneStateReceiver extends BroadcastReceiver {
+
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            if (intent != null) {
+                // 获取去电号码
+                String action = intent.getAction();
+                if (Intent.ACTION_NEW_OUTGOING_CALL.equals(action)) {
+                    mOutgoingNumber = intent.getStringExtra(Intent.EXTRA_PHONE_NUMBER);
+                }
+            }
+        }
+}
+```
+### 6.2 获取来电号码
+
+**添加权限：**
+
+`<uses-permission android:name="android.permission.READ_PHONE_STATE"/>`
+
+如果target是>=23的，还需要添加CALL_PHONE权限， 否则获取不到来电号码
+
+`<uses-permission android:name="android.permission.CALL_PHONE"/>`
+
+**监听android.intent.action.PHONE_STATE**
+
+```java
+private void registerPhoneStateReceiver() {
+    IntentFilter intentFilter = new IntentFilter();
+    // 监听去电广播
+    intentFilter.addAction("android.intent.action.PHONE_STATE");
+    mPhoneStateReceiver = new MyPhoneStateReceiver();
+    registerReceiver(mPhoneStateReceiver, intentFilter);
+}
+
+private void unregisterPhoneStateReceiver() {
+    if (mPhoneStateReceiver != null) {
+        unregisterReceiver(mPhoneStateReceiver);
+    }
+}
+
+private class MyPhoneStateReceiver extends BroadcastReceiver {
+
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            if (intent != null) {
+                if ("android.intent.action.PHONE_STATE".equals(intent.getAction())) {
+                    TelephonyManager tm = (TelephonyManager) getSystemService(Service.TELEPHONY_SERVICE);
+                    if (tm != null) {
+                        tm.listen(mMyPhoneState, PhoneStateListener.LISTEN_CALL_STATE);
+                    }
+                }
+            }
+        }
+}
+
+private class MyPhoneState extends PhoneStateListener {
+        @Override
+        public void onCallStateChanged(int state, String incomingNumber) {
+            super.onCallStateChanged(state, incomingNumber);
+        }
+}
+```
+
+### 如果应用target是>=23的， 在android>=6.0设备上还需要动态请求所需权限。
+
+
+    
