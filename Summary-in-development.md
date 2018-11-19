@@ -480,6 +480,20 @@ ActivityCompat.shouldShowRequestPermissionRationale()
 
 **监听Intent.ACTION_NEW_OUTGOING_CALL广播,可以动态注册也可以静态注册**
 
+动态注册:
+
+在Activity或Service的onCreate()方法里
+
+```java
+registerPhoneStateReceiver()
+```
+
+在Activity或Service的onDestroy()方法里
+
+```java
+unregisterPhoneStateReceiver()
+```
+
 ```java
 private void registerPhoneStateReceiver() {
     IntentFilter intentFilter = new IntentFilter();
@@ -494,15 +508,31 @@ private void unregisterPhoneStateReceiver() {
         unregisterReceiver(mPhoneStateReceiver);
     }
 }
+```
 
+静态注册
+
+在AndroidManifest里添加
+
+```java
+<receiver android:name=".MyPhoneStateReceiver">
+    <intent-filter>
+        <action android:name="android.intent.action.NEW_OUTGOING_CALL" />
+    </intent-filter>
+</receiver>
+```
+
+MyPhoneStateReceiver实现：
+
+```java
 private class MyPhoneStateReceiver extends BroadcastReceiver {
 
         @Override
         public void onReceive(Context context, Intent intent) {
             if (intent != null) {
-                // 获取去电号码
                 String action = intent.getAction();
                 if (Intent.ACTION_NEW_OUTGOING_CALL.equals(action)) {
+                    // 获取去电号码
                     mOutgoingNumber = intent.getStringExtra(Intent.EXTRA_PHONE_NUMBER);
                 }
             }
@@ -521,7 +551,7 @@ private class MyPhoneStateReceiver extends BroadcastReceiver {
 
 ```java
 TelephonyManager tm = (TelephonyManager) getSystemService(Service.TELEPHONY_SERVICE);
-    if (tm != null) {
+if (tm != null) {
     tm.listen(mMyPhoneState, PhoneStateListener.LISTEN_CALL_STATE);
 }
 ```
@@ -537,7 +567,7 @@ private class MyPhoneState extends PhoneStateListener {
 }
 ```
  
-**如果target>=23， 则不能采取以上方式， 否则获取不到来电号码， 具体实现如下：**
+**如果target>=23， 则不能采取以上方式， 否则大部分设备上获取不到来电号码， 具体实现如下：**
 
 1. 在AndroidManifest里添加CALL_PHONE权限， 否则获取不到来电号码
 
@@ -576,7 +606,7 @@ private void unregisterPhoneStateReceiver() {
 
 静态注册:
 
-在AndroidManifest里注册
+在AndroidManifest里添加
 
 ```java
 <receiver android:name=".MyPhoneStateReceiver">
@@ -597,8 +627,8 @@ private class MyPhoneStateReceiver extends BroadcastReceiver {
                 if (TelephonyManager.ACTION_PHONE_STATE_CHANGED.equals(intent.getAction())) {
  // 在此处不能监听PhoneStateListener, 有两个原因： 
  // 1. 不管是动态注册还是静态注册， 同一个状态会监听到多次， 而且随着打电话次数或来电次数增多而增多，容易造成难以预估的问题。
- // 2. 如果是动态注册， 还会在某些设备上导致状态不对， 比如在有的设备上拨打电话会先回调OFFHOOK状态又紧接着回调IDLE状态但是设备并没有
- // 挂断电话
+ // 2. 如果是动态注册， 还会在某些设备上导致状态不对， 比如有的设备上在拨号过程中会回调OFFHOOK状态又会回调IDLE状态，正常情况是
+ // 拨号过程只应该回调OFFHOOK状态， 在挂断电话后才会回调IDLE状态
  //                   TelephonyManager tm = (TelephonyManager) getSystemService(Service.TELEPHONY_SERVICE);
  //                   if (tm != null) {
  //                       tm.listen(mMyPhoneState, PhoneStateListener.LISTEN_CALL_STATE);
