@@ -469,10 +469,6 @@ ActivityCompat.shouldShowRequestPermissionRationale()
 
 ### 5.9 获取来电号码
 
-监听PhoneStateListener必须在注册了android.intent.action.PHONE_STATE的BroadcastReceiver里以及添加call phone权限
-
-`<uses-permission android:name="android.permission.CALL_PHONE"/>`，否则获取不到来电号码。
-
 具体实现见： <a href="#6.2">6.2 获取来电号码</a>
 
 ## <a name="6">6. 获取去电号码和来电号码</a>
@@ -482,7 +478,7 @@ ActivityCompat.shouldShowRequestPermissionRationale()
 
 `<uses-permission android:name="android.permission.PROCESS_OUTGOING_CALLS"/>`
 
-**监听Intent.ACTION_NEW_OUTGOING_CALL:**
+**监听Intent.ACTION_NEW_OUTGOING_CALL广播,可以动态注册也可以静态注册**
 
 ```java
 private void registerPhoneStateReceiver() {
@@ -519,19 +515,54 @@ private class MyPhoneStateReceiver extends BroadcastReceiver {
 
 `<uses-permission android:name="android.permission.READ_PHONE_STATE"/>`
 
-**如果target是>=23的，还需要添加CALL_PHONE权限， 否则获取不到来电号码**
+**如果target<23：**
+
+1. 在Service或Activity的onCreate()方法里监听PhoneStateListener
+
+```java
+TelephonyManager tm = (TelephonyManager) getSystemService(Service.TELEPHONY_SERVICE);
+    if (tm != null) {
+    tm.listen(mMyPhoneState, PhoneStateListener.LISTEN_CALL_STATE);
+}
+```
+
+2. MyPhoneState实现：
+
+```java
+private class MyPhoneState extends PhoneStateListener {
+        @Override
+        public void onCallStateChanged(int state, String incomingNumber) {
+            super.onCallStateChanged(state, incomingNumber);
+        }
+}
+```
+ 
+**如果target>=23， 则不能采取以上方式， 否则获取不到来电号码， 具体实现如下：**
+
+1. 在AndroidManifest里添加CALL_PHONE权限， 否则获取不到来电号码
 
 `<uses-permission android:name="android.permission.CALL_PHONE"/>`
 
-**如果应用target是>=23的， 必须在注册了android.intent.action.PHONE_STATE的BroadcastReceiver里监听PhoneStateListener， 否则获取不到来电号码.**
+2. 监听TelephonyManager.ACTION_PHONE_STATE_CHANGED广播， 可以静态注册也可以动态注册
 
-**监听android.intent.action.PHONE_STATE**
+动态注册：
+
+在Activity或Service的onCreate()方法里
+
+```java
+registerPhoneStateReceiver()
+```
+
+在Activity或Service的onDestroy()方法里
+
+```java
+unregisterPhoneStateReceiver()
+```
 
 ```java
 private void registerPhoneStateReceiver() {
     IntentFilter intentFilter = new IntentFilter();
-    // 监听去电广播
-    intentFilter.addAction("android.intent.action.PHONE_STATE");
+    intentFilter.addAction(TelephonyManager.ACTION_PHONE_STATE_CHANGED）;
     mPhoneStateReceiver = new MyPhoneStateReceiver();
     registerReceiver(mPhoneStateReceiver, intentFilter);
 }
@@ -541,31 +572,50 @@ private void unregisterPhoneStateReceiver() {
         unregisterReceiver(mPhoneStateReceiver);
     }
 }
+```
 
+静态注册:
+
+在AndroidManifest里注册
+
+```java
+<receiver android:name=".MyPhoneStateReceiver">
+    <intent-filter>
+        <action android:name="android.intent.action.PHONE_STATE" />
+    </intent-filter>
+</receiver>
+```
+
+MyPhoneStateReceiver实现：
+
+```java
 private class MyPhoneStateReceiver extends BroadcastReceiver {
 
         @Override
         public void onReceive(Context context, Intent intent) {
             if (intent != null) {
-                if ("android.intent.action.PHONE_STATE".equals(intent.getAction())) {
-                    TelephonyManager tm = (TelephonyManager) getSystemService(Service.TELEPHONY_SERVICE);
-                    if (tm != null) {
-                        tm.listen(mMyPhoneState, PhoneStateListener.LISTEN_CALL_STATE);
+                if (TelephonyManager.ACTION_PHONE_STATE_CHANGED.equals(intent.getAction())) {
+ // 在此处不能监听PhoneStateListener, 有两个原因： 
+ // 1. 不管是动态注册还是静态注册， 同一个状态会监听到多次， 而且随着打电话次数或来电次数增多而增多，容易造成难以预估的问题。
+ // 2. 如果是动态注册， 还会在某些设备上导致状态不对， 比如在有的设备上拨打电话会先回调OFFHOOK状态又紧接着回调IDLE状态但是设备并没有
+ // 挂断电话
+ //                   TelephonyManager tm = (TelephonyManager) getSystemService(Service.TELEPHONY_SERVICE);
+ //                   if (tm != null) {
+ //                       tm.listen(mMyPhoneState, PhoneStateListener.LISTEN_CALL_STATE);
+ //                   }
+
+                    String state = intent.getStringExtra(TelephonyManager.EXTRA_STATE);
+                    String incomingNumber = intent.getStringExtra(TelephonyManager.EXTRA_INCOMING_NUMBER);
+                    if (TelephonyManager.EXTRA_STATE_IDLE.equals(state)) {
+                    } else if (TelephonyManager.EXTRA_STATE_OFFHOOK.equals(state)) {
+                    } else if (TelephonyManager.EXTRA_STATE_RINGING.equals(state)) {
                     }
                 }
             }
         }
 }
-
-private class MyPhoneState extends PhoneStateListener {
-        @Override
-        public void onCallStateChanged(int state, String incomingNumber) {
-            super.onCallStateChanged(state, incomingNumber);
-        }
-}
 ```
 
-### 如果应用target是>=23的， 在android>=6.0设备上还需要动态请求所需权限。
-
+3. 在android>=6.0上运行时请求所需权限
 
     
