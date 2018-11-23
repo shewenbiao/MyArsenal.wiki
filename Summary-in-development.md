@@ -8,6 +8,7 @@
 * <a href="#4">4. 应用添加android.permission.PROCESS_OUTGOING_CALLS权限导致支持的设备数减少</a>
 * <a href="#5">5. 应用targetSdkVersion升级到26需要注意的问题</a>
 * <a href="#6">6. 获取去电号码和来电号码</a>
+* <a href="#7">7. Notification布局设置高度问题</a>
 
 # Topic
 ## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
@@ -648,4 +649,16 @@ private class MyPhoneStateReceiver extends BroadcastReceiver {
 
 3. 在android>=6.0上运行时请求所需权限
 
+## <a name="7">7. Notification布局设置高度问题</a>
+
+**7.1** 如果不给notification布局设置固定高度，会出现适配问题，比如在s4上显示的高度是刚好包裹内容的高度
+
+**7.2** 在Notification自定义布局里，如果给根布局设置高度是引用dimens(比如android:layout_height="@dimen/notification_height_that_64")，会报Exception:
+
+```java
+android.app.RemoteServiceException: Bad notification posted from package antivirus.anti.virus.cleaner.security.booster: Couldn't expand RemoteViews for: StatusBarNotification
+```
+解决方式： 直接将高度值hard code写死在根布局，比如android:layout_height="64dp" 
+
+https://stackoverflow.com/questions/6209631/android-bad-notification-posted-couldnt-expand-remoteviews-for-statusbarno
     
