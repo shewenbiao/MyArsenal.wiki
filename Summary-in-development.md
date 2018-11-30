@@ -652,7 +652,7 @@ private class MyPhoneStateReceiver extends BroadcastReceiver {
 
 ## <a name="7">7. Notification布局设置高度问题</a>
 
-**7.1** 如果不给notification布局设置固定高度，会出现适配问题，比如在s4上显示的高度是刚好包裹内容的高度
+**7.1** 如果不给notification布局设置固定高度，会出现适配问题，比如在s4上显示的高度是刚好包裹内容的高度，另外根部局是LinearLayout的话，就算设置了固定高度也有适配问题，有的设备上也是刚好包裹内容的高度（比如Nexus6上）， 改成RelativeLayout就没问题了。
 
 **7.2** 在Notification自定义布局里，如果给根布局设置高度是引用dimens(比如android:layout_height="@dimen/notification_height_that_64")，会报Exception:
 
