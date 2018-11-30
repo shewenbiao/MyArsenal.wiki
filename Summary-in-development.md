@@ -9,6 +9,7 @@
 * <a href="#5">5. 应用targetSdkVersion升级到26需要注意的问题</a>
 * <a href="#6">6. 获取去电号码和来电号码</a>
 * <a href="#7">7. Notification布局设置高度问题</a>
+* <a href="#8">8. Android java.lang.VerifyError</a>
 
 # Topic
 ## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
@@ -662,3 +663,16 @@ android.app.RemoteServiceException: Bad notification posted from package antivir
 
 https://stackoverflow.com/questions/6209631/android-bad-notification-posted-couldnt-expand-remoteviews-for-statusbarno
     
+## <a name="8">8. Android java.lang.VerifyError</a>
+
+**VerifyError**
+
+官方定义：
+
+Thrown when the "verifier" detects that a class file, though well formed, contains some sort of internal inconsistency or security problem.
+
+大概的意思就是说如果某个类文件里包含某种内部不一致或安全问题就会抛出VerifyError。
+
+这解释还是很模糊，stackoverflow有比较好的解释： 在类文件里有使用到受系统版本限制的方法， 如果在低于某个系统版本上调用了该系统开始才有的方法就会抛出VerifyError异常。 解决方式是加系统版本判断。（https://stackoverflow.com/questions/668788/android-java-lang-verifyerror）
+
+我遇到的VerifyError问题只有在android4.1和android4.2的设备上出现（应用最低支持android4.1），检查抛出VerifyError的类文件，里面用到了android4.3才开始加入的方法，并且已经加了系统版本判断，然后只能一个个排查，最终查到问题所在，原来是NotificationListenerService对象转成Context对象的问题，NotificationListenerService是android4.3开始加入的，所以只能在>=android4.3上才能转成Context,但是这个地方也是加了版本判断的，在低于4.3的设备上根本调用不到，也不知道为啥，最后还是在NotificationListenerService对象转成Context对象的地方改用service.getApplicationContext()就没问题了。
