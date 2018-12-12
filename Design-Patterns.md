@@ -47,3 +47,6 @@
 6、合成复用原则（Composite Reuse Principle）
 
 原则是尽量首先使用合成/聚合的方式，而不是使用继承。
+
+## 三、推荐
+https://github.com/iluwatar/java-design-patterns
