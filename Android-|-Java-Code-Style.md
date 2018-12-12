@@ -700,11 +700,16 @@ Each line of text in your code should be at most 100 characters long. While much
 ***
 
 # Reference
-https://source.android.com/source/code-style.html
-https://google.github.io/styleguide/javaguide.html#s5.2.2-class-names
-https://github.com/ribot/android-guidelines/blob/master/project_and_code_guidelines.md
-https://github.com/ribot/android-guidelines/blob/master/architecture_guidelines/android_architecture.md
-https://github.com/futurice/android-best-practices
+1.https://source.android.com/source/code-style.html
+
+2.https://google.github.io/styleguide/javaguide.html#s5.2.2-class-names
+
+3.https://github.com/ribot/android-guidelines/blob/master/project_and_code_guidelines.md
+
+4.https://github.com/ribot/android-guidelines/blob/master/architecture_guidelines/android_architecture.md
+
+5.https://github.com/futurice/android-best-practices
 
 Java doc:
+
 http://www.oracle.com/technetwork/java/codeconventions-150003.pdf
