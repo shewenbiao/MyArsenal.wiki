@@ -1,8 +1,8 @@
 ## 一、设计模式的分类
 总体来说设计模式分为三大类：
-* <a href="#1">[1. Structural Patterns（结构型模式）](https://github.com/shewenbiao/MyArsenal/wiki/Creational-Patterns)</a>
+* <a href="#1">[1. Structural Patterns（结构型模式）](https://github.com/shewenbiao/MyArsenal/wiki/Structural-Patterns)</a>
 * <a href="#2">[2. Behavioral Patterns（行为型模式）](https://github.com/shewenbiao/MyArsenal/wiki/Behavioral-Patterns)</a>
-* <a href="#3">[3. Creational Patterns（创建型模式）](https://github.com/shewenbiao/MyArsenal/wiki/Structural-Patterns)</a>
+* <a href="#3">[3. Creational Patterns（创建型模式）](https://github.com/shewenbiao/MyArsenal/wiki/Creational-Patterns)</a>
 
 创建型模式，共五种：工厂方法模式、抽象工厂模式、单例模式、建造者模式、原型模式。
 
