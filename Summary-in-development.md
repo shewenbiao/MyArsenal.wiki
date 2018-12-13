@@ -121,8 +121,8 @@ https://developer.android.google.cn/guide/topics/manifest/uses-feature-element
 
 ## <a name="5">5. 应用targetSdkVersion升级到26需要注意的问题</a>
 ### 5.1 [android8.0上后台Service限制](https://developer.android.google.cn/about/versions/oreo/background#services)
-Android8.0系统不允许后台应用创建后台服务。 Android 8.0 引入了一种全新的方法，即` Context.startForegroundService()`，以在前台启动新服务。在系统创建服务后，应用有五秒的时间来调用该服务的 [startForeground()](#https://developer.android.google.cn/reference/android/app/Service#startForeground(int,%20android.app.Notification)) 方法以显示新服务的用户可见通知。
-如果应用在此时间限制内未调用 `startForeground()`，则系统将停止服务并抛出 [ANR](#https://developer.android.google.cn/training/articles/perf-anr)。
+Android8.0系统不允许后台应用创建后台服务。 Android 8.0 引入了一种全新的方法，即` Context.startForegroundService()`， 启动前台服务。在系统创建服务后，应用有五秒的时间来调用该服务的 [startForeground()](https://developer.android.google.cn/reference/android/app/Service#startForeground(int,%20android.app.Notification)) 方法以显示新服务的用户可见通知。
+如果应用在此时间限制内未调用 `startForeground()`，则系统将停止服务并抛出 [ANR](https://developer.android.google.cn/training/articles/perf-anr)。
 
 **什么是后台应用？**
 
@@ -130,9 +130,30 @@ Android8.0系统不允许后台应用创建后台服务。 Android 8.0 引入了
 
     1. 具有可见的Activity
     2. 具有前台服务
-    3. 另一个前台应用关联到该应用，如输入法、壁纸服务、语音服务等
+    3. 另一个前台应用关联到该应用，如:  
+
+* [IME](https://developer.android.google.cn/guide/topics/text/creating-input-method)
+* Wallpaper service
+* Notification listener
+* Voice or text service
 
 如果以上条件均不满足，应用将被视为后台应用。
+
+当应用程序位于前台时，它可以自由地创建和运行前台和后台服务。 当应用程序进入后台时，它有一个几分钟时间仍然可以创建和使用服务。 过了这段时间，该应用程序被视为空闲。 此时，系统会停止应用程序的后台服务，就像应用程序已调用服务的`Service.stopSelf（）`方法一样。
+
+在某些情况下，后台应用程序会被放置在临时白名单上几分钟。 当应用程序位于白名单中，它可以无限制地启动服务，并允许其后台服务运行。 当应用程序处理用户可见的任务时，应用程序将放置在白名单中，例如：
+
+* Handling a high-priority [Firebase Cloud Messaging (FCM)](https://firebase.google.cn/docs/cloud-messaging/) message.
+* Receiving a broadcast, such as an SMS/MMS message.
+* Executing a [PendingIntent](https://developer.android.google.cn/reference/android/app/PendingIntent) from a notification.
+* Starting a [VpnService](https://developer.android.google.cn/reference/android/net/VpnService) before the VPN app promotes itself to the foreground.
+
+**注意:** IntentService是Service，因此受到后台Service的新限制。 因此，许多依赖IntentService的应用在Android 8.0或更高版本时无法正
+
+常运行。 出于这个原因，Android支持库26.0.0引入了一个新的JobIntentService类，它提供与IntentService相同的功能，但在Android 8.0或更高
+
+版本上运行时使用jobs而不是services。
+
 
 ### 处理方式：
 
