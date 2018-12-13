@@ -149,9 +149,7 @@ Android8.0系统不允许后台应用创建后台服务。 Android 8.0 引入了
 * Starting a [VpnService](https://developer.android.google.cn/reference/android/net/VpnService) before the VPN app promotes itself to the foreground.
 
 **注意:** IntentService是Service，因此受到后台Service的新限制。 因此，许多依赖IntentService的应用在Android 8.0或更高版本时无法正
-
 常运行。 出于这个原因，Android支持库26.0.0引入了一个新的JobIntentService类，它提供与IntentService相同的功能，但在Android 8.0或更高
-
 版本上运行时使用jobs而不是services。
 
 
