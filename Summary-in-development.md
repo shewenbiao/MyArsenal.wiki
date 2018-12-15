@@ -725,6 +725,29 @@ public class Singleton {
 
 ## <a name="10">10. Android7.1机型上由Toast引起的BadTokenException错误</a>
 
+**错误**
+```java
+android.view.WindowManager$BadTokenException: Unable to add window -- token android.os.BinderProxy@c17c6b8 is not valid; is your activity running?
+	at android.view.ViewRootImpl.setView(ViewRootImpl.java:679)
+	at android.view.WindowManagerGlobal.addView(WindowManagerGlobal.java:342)
+	at android.view.WindowManagerImpl.addView(WindowManagerImpl.java:94)
+	at android.widget.Toast$TN.handleShow(Toast.java:434)
+	at android.widget.Toast$TN$2.handleMessage(Toast.java:345)
+	at android.os.Handler.dispatchMessage(Handler.java:102)
+	at android.os.Looper.loop(Looper.java:154)
+	at android.app.ActivityThread.main(ActivityThread.java:6119)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.ZygoteInit$MethodAndArgsCaller.run(ZygoteInit.java:886)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:776)
+```
+**原因**
+
+这个问题由于targetSDKVersion升到26之后，在7.1.1机型上概率性出现。稳定复现的步骤是，在Toast.show()之后，UI线程做了耗时的操作阻塞了Handler message的处理，如使用Thread.sleep(5000)，然后这个崩溃就出现了。原因是7.1.1系统对TYPE_TOAST的Window类型做了超时限制，绑定了Window Token，最长超时时间是3.5s，如果UI在这段时间内没有执行完，Toast.show()内部的handler message得不到执行，NotificationManageService那端会把这个Toast取消掉，同时把Toast对于的window token置为无效。等App端真正需要显示Toast时，因为window token已经失效，ViewRootImpl就抛出了上面的异常。Android 8.0上面，google意识到这个bug，在Toast的内部加了try-catch保护。目前只有7.1.1上面的Toast存在这个问题，崩溃在系统源码里。
+
+**推荐解决方案**
+
+APP层可以通过自定义Toast类，反射替换TN的内部成员变量mHandler，从而添加try-catch做到workaround，所有使用Toast的地方都使用这个自定义的，不要直接使用系统原生的。推荐github上一开源项目：https://github.com/drakeet/ToastCompat
+
 **参考**
 
 1. https://segmentfault.com/q/1010000012340763
@@ -733,4 +756,3 @@ public class Singleton {
 
 3. https://tech.meituan.com/toast_snackbar_replace.html
 
-4. https://github.com/drakeet/ToastCompat
