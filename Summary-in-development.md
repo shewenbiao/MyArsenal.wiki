@@ -11,6 +11,7 @@
 * <a href="#7">7. Notification布局设置高度问题</a>
 * <a href="#8">8. Android java.lang.VerifyError</a>
 * <a href="#9">9. 双重校验单例需注意的问题</a>
+* <a href="#10">10. Android7.1机型上由Toast引起的BadTokenException错误</a>
 
 # Topic
 ## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
@@ -721,3 +722,14 @@ public class Singleton {
 1. https://blog.csdn.net/zcl_love_wx/article/details/80758162
 
 2. https://github.com/shewenbiao/MyArsenal/wiki/Singleton-Pattern
+
+## <a name="10">10. Android7.1机型上由Toast引起的BadTokenException错误</a>
+
+**参考**
+
+1. https://segmentfault.com/q/1010000012340763
+
+2. https://blog.csdn.net/joye123/article/details/80738113
+
+3. https://tech.meituan.com/toast_snackbar_replace.html
+
