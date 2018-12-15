@@ -733,3 +733,4 @@ public class Singleton {
 
 3. https://tech.meituan.com/toast_snackbar_replace.html
 
+4. https://github.com/drakeet/ToastCompat
