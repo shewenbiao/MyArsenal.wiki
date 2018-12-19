@@ -649,8 +649,8 @@ private class MyPhoneStateReceiver extends BroadcastReceiver {
             if (intent != null) {
                 if (TelephonyManager.ACTION_PHONE_STATE_CHANGED.equals(intent.getAction())) {
  // 在此处不能监听PhoneStateListener, 有两个原因： 
- // 1. 不管是动态注册还是静态注册， 同一个状态会监听到多次， 而且随着打电话次数或来电次数增多而增多，容易造成难以预估的问题。
- // 2. 如果是动态注册， 还会在某些设备上导致状态不对， 比如有的设备上在拨号过程中会回调OFFHOOK状态又会回调IDLE状态，正常情况是
+ // 1. 不管MyPhoneStateReceiver是动态注册还是静态注册， 同一个状态会监听到多次， 而且随着打电话次数或来电次数增多而增多，容易造成难以//预估的问题。
+ // 2. 如果MyPhoneStateReceiver是动态注册， 还会在某些设备上导致状态不对， 比如有的设备上在拨号过程中会回调OFFHOOK状态又会回调IDLE状态，正常情况是
  // 拨号过程只应该回调OFFHOOK状态， 在挂断电话后才会回调IDLE状态
  //                   TelephonyManager tm = (TelephonyManager) getSystemService(Service.TELEPHONY_SERVICE);
  //                   if (tm != null) {
