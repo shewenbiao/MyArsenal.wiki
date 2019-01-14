@@ -102,4 +102,4 @@ This is a new caching mechanism from Gradle where you can cache all the task out
 ## Reference
 [2017 Google I/O Speeding up your Android Gradle builds Topic](https://events.google.com/io/schedule/?section=may-18&sid=1912daea-0874-4133-b2c5-06aaf4d867f4&track=android)
 
-https://juejin.im/post/5be105fde51d455bad089fed（写的还不错的一篇中文文章）
+https://juejin.im/post/5be105fde51d455bad089fed  （写的还不错的一篇中文文章）
