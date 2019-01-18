@@ -39,7 +39,7 @@ https://developer.android.com/google/play/billing/billing_testing
 
 出现该问题的时候， 首先猜想可能是后台订阅配置的问题， 因为提示我从服务端获取信息错误，为了验证猜想，调用订阅api去获取商品详情信息，给我返回的商品的详情信息是空的， 进一步验证了我的猜想; 于是让运营人员查看一下后台订阅配置是不是哪里配置不对或者有什么开关没开， 就看到了上面说到的商品id激活的提示。 然后又google查了下错误原因以及查看[官方测试文档](https://developer.android.com/google/play/billing/billing_testing)，还真是必须在测试渠道发布测试应用。
 
-**参考链接**
+**参考**
 
 https://stackoverflow.com/questions/47768655/error-while-retrieving-information-from-server-df-aa-20
 
