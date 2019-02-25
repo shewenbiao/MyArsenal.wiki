@@ -71,6 +71,10 @@ https://stackoverflow.com/questions/47777955/in-app-purchase-error-while-retriev
 
 3. 突然就能用了， 很蒙圈
 
+**需要注意的是**：
+
+如果运营把你的账号加到了测试渠道的测试群组里， 也需要让运营把应用在测试渠道的链接发你，打开链接会让你确认是否成为测试人员，只有确认成为测试人员后才可以成功测试，否则也是一直失败。
+
 **参考**
 
 https://stackoverflow.com/questions/13117081/the-item-you-requested-is-not-available-for-purchase
