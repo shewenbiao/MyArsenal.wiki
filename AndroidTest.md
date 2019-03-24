@@ -20,4 +20,4 @@
 * <a href="https://github.com/shewenbiao/MyArsenal/wiki/AndroidJUnitRunner">AndroidJUnitRunner</a>
 * <a href="https://github.com/shewenbiao/MyArsenal/wiki/Robolectric">Robolectric</a>
 * <a href="https://github.com/shewenbiao/MyArsenal/wiki/Espresso">Espresso</a>
-* <a href="https://github.com/shewenbiao/MyArsenal/wiki/Powermockito">Espresso</a>
+* <a href="https://github.com/shewenbiao/MyArsenal/wiki/Powermockito">Powermockito</a>
