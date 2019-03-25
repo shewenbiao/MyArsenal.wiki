@@ -58,7 +58,7 @@ dependencies {
 ```
 ## <a name="3">3. Enable SDK</a>
 
-It's easy to use, only called MavlScreenManager.getInstance().enableScreen(Context, MavlScreenConfig) in your splash activity or main activity 
+It's easy to use, only called MavlScreenManager.getInstance().enableScreen(Context, MavlScreenConfig) in your main activity(launcher activity) 
     
 3.1 Using default screen
 ```java
