@@ -1,6 +1,6 @@
 * <a href="#1">1. Add aar file</a>
 * <a href="#2">2. Add dependencies in app/build.grade</a>
-* <a href="#3">3. Enable SDK</a>
+* <a href="#3">3. Init SDK</a>
 * <a href="#4">4. Note</a>
 
 ## <a name="1">1. Add aar file</a>
@@ -56,13 +56,13 @@ dependencies {
     annotationProcessor 'com.github.bumptech.glide:compiler:4.7.1'
 }
 ```
-## <a name="3">3. Enable SDK</a>
+## <a name="3">3. Init SDK</a>
 
-It's easy to use, only called MavlScreenManager.getInstance().enableScreen(Context, MavlScreenConfig) in your main activity(launcher activity) 
+It's easy to use, only called MavlScreenManager.getInstance().init(Context, MavlScreenConfig) in your Application's onCreate().
     
 3.1 Using default screen
 ```java
-MavlScreenManager.getInstance().enableScreen(this, new MavlScreenConfig.Builder()
+MavlScreenManager.getInstance().init(this, new MavlScreenConfig.Builder()
         .setAddedTime(addedTime)
         .setBackgroundId(R.drawable.bg_screen)
         .setAdId(Constants.MOPUB_ID_SCREEN)  
@@ -95,18 +95,20 @@ public class ScreenFragment extends ScreenBaseFragment {
 }
 ```
 
-3.2.2 Enable
+3.2.2 Init
 
 ```java
-MavlScreenManager.getInstance().enableScreen(this, new MavlScreenConfig.Builder()
+MavlScreenManager.getInstance().init(this, new MavlScreenConfig.Builder()
         .withFragment(ScreenFragment.class.getName())
         .setAddedTime(addedTime)
         .setBackgroundId(R.drawable.bg_screen)
         .build());
 ```
 ## <a name="4">4. Note</a>
-4.1 在满足不去广告的条件下再去调用MavlScreenManager.getInstance().enableScreen(Context, MavlScreenConfig)
+4.1 在满足不去广告的条件下再去调用MavlScreenManager.getInstance().init(Context, MavlScreenConfig)
 
 4.2 应用内付费购买后注意调用MavlScreenManager.getInstance().disableScreen(Context)去关闭锁屏功能。
 
-4.3 在有关闭锁屏功能的点击事件里调用MavlScreenManager.getInstance().disableScreen(Context)去关闭锁屏功能
+4.3 在关闭锁屏功能的点击事件里调用MavlScreenManager.getInstance().disableScreen(Context)去关闭锁屏功能
+
+4.4 在打开锁屏功能的点击事件里调用MavlScreenManager.getInstance().enableScreen(Context)去打开锁屏功能
