@@ -1,6 +1,7 @@
 * <a href="#1">1. Add aar file</a>
 * <a href="#2">2. Add dependencies in app/build.grade</a>
 * <a href="#3">3. Enable SDK</a>
+* <a href="#4">4. Note</a>
 
 ## <a name="1">1. Add aar file</a>
 
@@ -103,3 +104,9 @@ MavlScreenManager.getInstance().enableScreen(this, new MavlScreenConfig.Builder(
         .setBackgroundId(R.drawable.bg_screen)
         .build());
 ```
+## <a name="4">4. Note</a>
+4.1 在满足不去广告的条件下再去调用MavlScreenManager.getInstance().enableScreen(Context, MavlScreenConfig)
+
+4.2 应用内付费购买后注意调用MavlScreenManager.getInstance().disableScreen(Context)去关闭锁屏功能。
+
+4.3 在有关闭锁屏功能的点击事件里调用MavlScreenManager.getInstance().disableScreen(Context)去关闭锁屏功能
