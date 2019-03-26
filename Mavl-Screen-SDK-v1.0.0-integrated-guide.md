@@ -94,10 +94,10 @@ MavlScreenManager.getInstance().init(this, new MavlScreenConfig.Builder()
         .build());
 ```
 ## <a name="5">5. Note</a>
-5.1 在满足不去广告(比如大部分应用里用到的!PrimeManager.isAdsRemove(this)）的条件下再去调用MavlScreenManager.getInstance().init(Context, MavlScreenConfig)
+5.1 我们应用里锁屏launch的第一个前提条件是在不去广告的前提下，因此，init mavl screen sdk的时候仍要加此判断。
 
 5.2 应用内付费购买后注意调用MavlScreenManager.getInstance().disableScreen(Context)去关闭锁屏功能。
 
-5.3 在关闭锁屏功能的点击事件里调用MavlScreenManager.getInstance().disableScreen(Context)去关闭锁屏功能
+5.3 在关闭锁屏功能的点击事件里调用MavlScreenManager.getInstance().disableScreen(Context)去关闭锁屏功能。
 
-5.4 在打开锁屏功能的点击事件里调用MavlScreenManager.getInstance().enableScreen(Context)去打开锁屏功能
+5.4 在打开锁屏功能的点击事件里调用MavlScreenManager.getInstance().enableScreen(Context)去打开锁屏功能。
