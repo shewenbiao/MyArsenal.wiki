@@ -94,7 +94,7 @@ MavlScreenManager.getInstance().init(this, new MavlScreenConfig.Builder()
         .build());
 ```
 ## <a name="5">5. Note</a>
-5.1 我们应用里锁屏launch的第一个前提条件是在不去广告的前提下，因此，init mavl screen sdk的时候仍要加此判断。
+5.1 我们应用里锁屏launch的第一个前提条件是在不去广告的前提下，因此，init mavl screen sdk的时候仍要加此判断。 至于其他launch条件已经在sdk里处理了。
 
 5.2 应用内付费购买后注意调用MavlScreenManager.getInstance().disableScreen(Context)去关闭锁屏功能。
 
