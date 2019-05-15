@@ -167,4 +167,4 @@ MavlScreenManager.getInstance().init(this, new MavlScreenConfig.Builder()
 
 5.5 如果各应用在原有的ScreenFragment基础上去实现ScreenBaseFragment，记得删掉广告相关的代码，因为和广告有关的逻辑已经全部封装在module里了。
 
-5.6 如果是已有锁屏功能的应用集成mavl screen sdk, 需要注意以下几点： 如果是使用默认的screen, 就把原有和锁屏相关的全部删掉（比如service, activity, fragment， view, util, firebase remote config等等）； 如果是使用自定义的方式， 注意(6.5)这一点，然后也是把其他的都删掉; 有用ShimmerTextView的话改用sdk里的ShimmerTextView。
+5.6 如果是已有锁屏功能的应用集成mavl screen sdk, 需要注意以下几点： 如果是使用默认的screen, 就把原有和锁屏相关的全部删掉（比如service, activity, fragment， view, util, firebase remote config等等）； 如果是使用自定义的方式， 注意(5.5)这一点，然后也是把其他的都删掉; 有用ShimmerTextView的话改用sdk里的ShimmerTextView。
