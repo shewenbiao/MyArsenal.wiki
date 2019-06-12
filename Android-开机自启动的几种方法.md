@@ -5,12 +5,14 @@
 监控sd卡mount事件． 开机总会扫描sd卡吧？ 监控sd卡事件也有类似开机启动效果。特别app安装在sd卡的情况下有些os是抓取不到RECEIVE_BOOT_COMPLETED
 
 ### 第三种： 
-在application标签处加上android:installLocation="internalOnly"． 默认就是internalOnly，所以可不加．限制app的安装位置，使其能抓取到RECEIVE_BOOT_COMPLETED
+在application标签处加上android:installLocation="internalOnly"． 默认值就是internalOnly，所以可不加．限制app的安装位置，使其能抓取到RECEIVE_BOOT_COMPLETED
 
 ### 第四种： 
 监听电话或者短信事件。 手机总得打电话收发短信吧？ 万一实在不行。退而求其次。这样的方式还是可行的。
 
 ### 等等其他方式
+
+这些方式也是进程保活的一种方法
 
 ### 参考代码
 
