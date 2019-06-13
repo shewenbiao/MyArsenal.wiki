@@ -8,11 +8,28 @@
 在application标签处加上android:installLocation="internalOnly"． 默认值就是internalOnly，所以可不加．限制app的安装位置，使其能抓取到RECEIVE_BOOT_COMPLETED
 
 ### 第四种： 
-监听电话或者短信事件。 手机总得打电话收发短信吧？ 万一实在不行。退而求其次。这样的方式还是可行的。
+监听电话（`android.intent.action.NEW_OUTGOING_CALL`）或者短信事件。 手机总得打电话收发短信吧？ 万一实在不行。退而求其次。这样的方式还是可行的。
+
+### 第五种：
+暗码启动（https://www.jianshu.com/p/fa1143cf1b0f）
+
+监听`android.provider.Telephony.SECRET_CODE`
+
+### 第六种：
+监听应用安装，卸载，替换
+
+### 第七种：
+监听网络连接变化，　WIFI状态变化，　蓝牙状态变化
+
+### 第八种：
+监听手机解锁（`android.intent.action.USER_PRESENT`）
+
+### 第九种：
+监听壁纸变化（`android.intent.action.WALLPAPER_CHANGED`）
 
 ### 等等其他方式
 
-这些方式也是进程保活的一种方法
+**这些方式也是进程保活的一种方法**
 
 ### 参考代码
 
