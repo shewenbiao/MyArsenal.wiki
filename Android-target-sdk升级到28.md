@@ -52,7 +52,7 @@
 
 **解决办法：**　需要的话透明activity不设置屏幕方向，或者参照[Only fullscreen activities can request orientation终极解决方法](https://blog.csdn.net/starry_eve/article/details/82777160)中建议的方法
 
-### 1.3 隐私政策和服务条款页面打不开
+### 1.3 隐私政策和服务条款页面打不开(java.io.IOException: Cleartext HTTP traffic to xxxxx not permitted)
 
 **原因：**
 
