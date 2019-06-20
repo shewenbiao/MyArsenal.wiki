@@ -1,4 +1,4 @@
-## 1.项目target从26升级到28遇到的问题
+## 1.Cleaner项目target从26升级到28遇到的问题
 ### 1.1 在９．０上出现`java.lang.SecurityException: Permission Denial: startForeground from pid=32221, uid=10642 requires android.permission.FOREGROUND_SERVICE`
 
 **原因：**
