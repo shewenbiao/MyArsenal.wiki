@@ -12,6 +12,7 @@
 * <a href="#8">8. Android java.lang.VerifyError</a>
 * <a href="#9">9. 双重校验单例需注意的问题</a>
 * <a href="#10">10. Android7.1机型上由Toast引起的BadTokenException错误</a>
+* <a href="#11">11. Manifest merger failed with multiple errors, see logs问题处理</a>
 
 # Topic
 ## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
@@ -755,4 +756,10 @@ APP层可以通过自定义Toast类，反射替换TN的内部成员变量mHandle
 2. https://blog.csdn.net/joye123/article/details/80738113
 
 3. https://tech.meituan.com/toast_snackbar_replace.html
+
+## <a name="11">11. Manifest merger failed with multiple errors, see logs问题处理</a>
+
+有时候在运行的时候会出现`Manifest merger failed with multiple errors,see logs`的错误,但是除了这个log,没有什么其他的有用信息．
+
+处理方式:进入命令行,输入命令`./gradlew processDebugManifest --stacktrace`, 回车后就能看到更多详细信息了（包含具体的错误原因）
 
