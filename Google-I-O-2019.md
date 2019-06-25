@@ -213,3 +213,17 @@ Android Q让用户可以更好地控制应用何时可以访问设备位置。 �
 
 ## <a name="2">2. What's New in Android Development Tools</a>
 ## <a name="3">3. What's New in the Android Studio Build System</a>
+### 3.1 Workers
+首先看下Android Gradle Plugin的多线程模式
+* 子模块可以并行构建
+* 一些任务通过JDK的executor service来分配工作量
+* 单个模块的多个任务只能按顺序运行
+
+从第三点就能看出来单个模块多个任务不能并行运行，这样明显影响build的效率。因此引入了Workers. Workers能够使单个模块的多个任务并行运行，提高build的效率
+
+![workers1](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-24%20%E4%B8%8B%E5%8D%889.44.07.png)
+上图中分别为TaskB和TaskC创建了一个worker, 两个任务可并行运行，TaskC无需等待TaskB运行完成
+
+**使能workers**
+![workers2](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-24%20%E4%B8%8B%E5%8D%889.45.15.png)
+
