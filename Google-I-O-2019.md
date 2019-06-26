@@ -212,6 +212,116 @@ Android Q让用户可以更好地控制应用何时可以访问设备位置。 �
 更多详情见：https://developer.android.com/preview/privacy/device-location
 
 ## <a name="2">2. What's New in Android Development Tools</a>
+### 2.1 System Health
+
+**2.1.1 Beef up analytics(加强分析）**
+![Data Sharing](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8B%E5%8D%889.34.04.png)
+
+**Exception Dashboard**
+
+![Exception Dashboard](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8B%E5%8D%889.51.42.png)
+
+如果打开了Data Sharing, 当Android Studio抛出异常时，会自动将异常上传到AndroidStudio官方Server, 在Exception Dashboard上可以看到具体信息, 这有助于他们解决Bug, 改善Android Studio.
+
+**UI Freezes Dashboard**
+
+如果Android Studio UI线程在几秒钟无响应，则会自动抓取整个线程dump信息，并传到Server, 在UI Freezes Dashboard上可以看到具体信息.
+
+![UI Freezes Dashboard](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8B%E5%8D%8810.20.45.png)
+
+**Regression infrastructure**
+
+![Regression infrastructure](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8B%E5%8D%8810.18.41.png)
+
+**OutOfMemoryException Dashboard**
+
+当IDE发生OOM的时候，会自动将信息同步到Server，并在OutOfMemoryException Dashboard上可以看到具体信息
+
+![OOM Dashboard](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8B%E5%8D%8810.22.43.png)
+
+**2.1.2 Memory Settings**
+
+Android Studio 3.5会自动检测系统可用RAM以及项目Size, 并会提示建议，如下图所示
+
+![MemorySettings](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8B%E5%8D%8810.26.59.png)
+
+还可以直接到设置里面去设置
+
+![MemorySettings2](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8B%E5%8D%8810.30.55.png)
+
+**2.1.3 Capturing Android Studio heap dump**
+
+如果Android Studio耗尽内存或几乎内存不足,会自动抓取堆存储信息并生成文件，存放在你的机子上。
+
+![Capturing heap dump](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8B%E5%8D%8810.35.41.png)
+
+然后在下次启动Android Studio的时候，会生成Memory Use Report并删除存储在本地的文件，并会有一个弹框提醒(如下图所示），用户可以点击查看Report详情，并可以选择发送给Server
+
+![Memory use report](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8B%E5%8D%8810.39.58.png)
+
+![Memory Use Report detail](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8B%E5%8D%8810.45.12.png)
+
+**2.1.4 New test runner**
+
+![New test runner](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8B%E5%8D%8810.52.07.png)
+
+**2.1.5 Performance impact of Virus Checker**
+
+![Performance impact of virus checker](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8B%E5%8D%8810.56.24.png)
+
+![Performance impact of virus checker2](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8B%E5%8D%8810.59.26.png)
+
+**2.1.6 优化模拟器的CPU使用**
+
+### 2.2 Feature Polish
+
+**2.2.1 Apply Change**
+![Apply Chage](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8B%E5%8D%8811.32.45.png)
+
+AndroidStudio 3.5预览版推出了一个新功能——ApplyChange，替换原来的InstantRun功能。ApplyChange采用了跟InstantRun不一样的原理来加快AndroidStudio的部署安装apk的流程。和InstantRun不同的是，它不会在构建过程中去修改apk。它依赖的是安卓8.0开始虚拟机支持的特殊指令来进行类的替换。
+
+当连接上安卓8.0及以上的设备时，as将会多出两个按钮
+* ApplyChanges部署资源和代码改动到手机，重启activity，但是无需重启应用。
+* 仅部署代码改动到手机，不需要重启activity和应用。
+
+ApplyChanges的核心是要找出AndroidStudio构建出来的apk和已经安装到手机设备apk的差异。找出差异后，然后将差异发送到手机上执行差异合并。
+
+[参考链接](https://blog.csdn.net/android_t34/article/details/88367097)
+
+**2.2.2 Gradle Sync**
+![Gradle Sync](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8B%E5%8D%8811.52.18.png)
+
+使用Gradle构建，会在home目录下缓存项目所有相关的jar文件, 在Gralde 4.10版本上新增了一个自动清除缓存的功能（如下图所示），如果一个library在7天到30天内没有被gradle使用到那么其缓存就会被自动清除。但是为了性能，在重启studio的时候并不会进行真实的Gradle构建，而是加载上次cache的同步状态，如果缓存被清除了，就会出现上图所示的各种报红的情况。这种情况下，只要rebuild就行了。
+
+![Gradle4.10](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8B%E5%8D%8811.55.21.png)
+
+**2.2.3 Offline components**
+
+![Offline components](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-27%20%E4%B8%8A%E5%8D%8812.11.28.png)
+
+Android Studio3.5支持在官网直接下载Android Gradle Plugin和Google Maven dependencies，下载完后直接在home目录下解压，然后将下图中显示的脚本放到gradle的初始化文件夹里.
+
+![offline.gradle](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-27%20%E4%B8%8A%E5%8D%8812.17.06.png)
+
+**2.2.4 Project Upgrades**
+
+如果你是在android studio3.1上创建的项目，然后在android studio3.3上打开，就会出现如图所示的警告信息，为了良好的体验，在3.5版本上不再显示这些警告信息。
+
+![Project Upgrades](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-27%20%E4%B8%8A%E5%8D%8812.20.26.png)
+
+**2.2.5 Data Binding**
+
+在Android Studio3.5上解决了一些关于Data Binding已知的一些问题，为了更好的使用Data Bing,建议使用Android Studio3.5版本。
+
+### 2.3 Bug Backlog
+![Bug backlog](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-27%20%E4%B8%8A%E5%8D%8812.53.12.png)
+
+### 2.4 Resource Manager
+
+
+### 2.5 MotionLayout
+
+
 ## <a name="3">3. What's New in the Android Studio Build System</a>
 ### 3.1 Workers
 首先看下Android Gradle Plugin的多线程模式
