@@ -342,7 +342,7 @@ dependencies面板中最关键的一个地方就是**依赖库的查找**
 
 ![dependencies_search](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/dependencies_2.png)
 
-但是也有一个需要注意的地方，如下图中search框上方提到的，查找的第三方库都是根据我们projects项目的build.gradle中的repositories中配置的仓库控制。例如google，jcenter，Maven那些。
+但是也有一个需要注意的地方，如上图中search框上方提到的，查找的第三方库都是根据我们projects项目的build.gradle中的repositories中配置的仓库控制。例如google，jcenter，Maven那些。
 
 **2.5.２ Suggestions**
 
@@ -355,7 +355,7 @@ Resource Manager(资源管理器）是AndroidStudio3.4引入的，默认会在�
 
 **ResourceManager有哪些优势：**
 
-1. 可以直观得查看图片，布局，颜色．以前看具体图片以及布局都需要一个个点进去看，非常麻烦.如下图所示
+1. 可以直观得查看图片，布局，颜色．以前看具体图片以及布局都需要一个个点进去看，非常麻烦. 打开Resource Manager后如下图所示
 
 ![ResourceManager1](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/resource_manager3.png)
 
@@ -377,7 +377,11 @@ MotionLayout是ConstraintLayout的子类，它作为**连接布局过度和复�
 
 ![MotionLayout](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-27%20%E4%B8%8A%E5%8D%881.39.20.png)
 
-关于MotionLayout的使用，可以参考https://www.jianshu.com/p/5203cf11d943
+关于MotionLayout的使用，可以参考
+1. https://blog.csdn.net/u013762572/article/details/90288716
+1. https://www.jianshu.com/p/5203cf11d943
+1. https://github.com/googlesamples/android-ConstraintLayoutExamples
+
 
 ## <a name="3">3. What's New in the Android Studio Build System</a>
 
