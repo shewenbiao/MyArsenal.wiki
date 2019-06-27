@@ -316,11 +316,65 @@ Android Studio3.5支持在官网直接下载Android Gradle Plugin和Google Maven
 ### 2.3 Bug Backlog
 ![Bug backlog](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-27%20%E4%B8%8A%E5%8D%8812.53.12.png)
 
-### 2.4 Resource Manager
+
+### 2.4 AndroidStudio更新与Gradle更新可各自独立更新
+
+以前伴随着AndroidStudio的更新，gradle版本也需要更新，但是gradle版本一更新，旧项目就开始不适应了，编译上出现一堆问题（尤其是以前AS2.0时代），从AS3.5版本开始，AS的更新与gradle的更新独立开来，不会出现伴随着AS的更新，gralde也需要更新的问题．
+
+### 2.5 Project Structure
+以下几个都是在AndroidStudio3.4上新增的功能
+
+**2.5.1 Dependencies**
+
+dependencies面板（下图中所示），列出了当前模块依赖的第三方库．
+
+![dependencies_1](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/dependencies_1.png)
+
+dependencies面板中最关键的一个地方就是**依赖库的查找**
+
+通过dependencies里面的+按钮，再选中Library Dependency就可以打开搜索页面了，可以搜Maven，JCenter等远程的仓库，也可以搜索本地的，大大减少了添加依赖时找包的问题．
+
+![dependencies2](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/dependencies3.png)
 
 
-### 2.5 MotionLayout
+![dependencies_search](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/dependencies_2.png)
 
+但是也有一个需要注意的地方，如下图中search框上方提到的，查找的第三方库都是根据我们projects项目的build.gradle中的repositories中配置的仓库控制。例如google，jcenter，Maven那些。
+
+**2.5.２ Suggestions**
+
+对当前项目模块构建的信息做一个提示建议，最直观的就是依赖的升级
+
+![suggestions](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/suggestions.png)
+
+### 2.6 Resource Manager
+Resource Manager(资源管理器）是AndroidStudio3.4引入的，默认会在左边的侧边栏找到，或者通过View->Tool Windows->Resource Manager找到.
+
+**ResourceManager有哪些优势：**
+
+1. 可以直观得查看图片，布局，颜色．以前看具体图片以及布局都需要一个个点进去看，非常麻烦.如下图所示
+
+![ResourceManager1](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/resource_manager3.png)
+
+![ResourceManager2](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/resource_manager2.png)
+
+2. 导入图片的时候还能提醒图片命名错误
+
+![syntax error](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-27%20%E4%B8%8A%E5%8D%881.29.17.png)
+
+３． 可直接从Resource Manger里将图片拖到布局里，如果拖到的地方是一个空白的地方，就会自动生成一个ImageView,如果拖到布局里已有的ImageView地方，就会自动替换该ImageView引用的图片
+
+### 2.7 MotionLayout
+
+MotionLayout是ConstraintLayout的子类，它作为**连接布局过度和复杂的手势操作之间的桥梁**而生。 可以把它当做介于属性动画框架、TransitionManager 和 CoordinatorLayout 之间的功能集合。
+
+与通常的布局不同，MotionLayout所做的约束保存在一个单独的XML文件**MotionScene**中，该文件存储在您的res/xml目录中。MotionScene文件可以包含指定动画所需的全部内容.
+
+![MotionScene](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-27%20%E4%B8%8A%E5%8D%881.39.56.png)
+
+![MotionLayout](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-27%20%E4%B8%8A%E5%8D%881.39.20.png)
+
+关于MotionLayout的使用，可以参考https://www.jianshu.com/p/5203cf11d943
 
 ## <a name="3">3. What's New in the Android Studio Build System</a>
 ### 3.1 Workers
