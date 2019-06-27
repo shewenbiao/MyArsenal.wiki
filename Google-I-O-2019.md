@@ -1,14 +1,66 @@
 ## List
-* <a href="#1">1. What's New in Android</a>
-* <a href="#2">2. What's New in Android Development Tools</a>
-* <a href="#3">3. What's New in the Android Studio Build System</a>
+   * ### <a href="#1">1. What's New in Android</a>
+      * <a href="#1.1">1.1 Bubbles</a>
+      * <a href="#1.2">1.2 Sharing improvements</a>
+      * <a href="#1.3">1.3 Dark theme</a>
+      * <a href="#1.4">1.4 Notification actions</a>
+      * <a href="#1.5">1.5 Gesture navigation</a>
+      * <a href="#1.6">1.6 Playback capture</a>
+      * <a href="#1.7">1.7 ANGLE</a>
+      * <a href="#1.8">1.8 CameraX</a>
+      * <a href="#1.9">1.9 ViewBindings</a>
+      * <a href="#1.10">1.10 External Storage</a>
+      * <a href="#1.11">1.11 Background Activity Starts</a>
+      * <a href="#1.12">1.12 Camera & Connectivity</a>
+      * <a href="#1.13">1.13 Settings Panel</a>
+      * <a href="#1.14">1.14 Architecture Components</a>
+      * <a href="#1.15">1.15 ViewPager2</a>
+      * <a href="#1.16">1.16 App access to device location</a>
+
+   * ### <a href="#2">2. What's New in Android Development Tools</a>
+      * <a href="#2.1">2.1 System Health</a>
+          * <a href="#2.1.1">2.1.1 Beef up analytics(加强分析）</a>
+          * <a href="#2.1.2">2.1.2 Memory Settings</a>
+          * <a href="#2.1.3">2.1.3 Capturing Android Studio heap dump</a>
+          * <a href="#2.1.4">2.1.4 New test runner</a>
+          * <a href="#2.1.5">2.1.5 Performance impact of Virus Checker</a>
+          * <a href="#2.1.6">2.1.6 优化模拟器的CPU使用</a>
+      * <a href="#2.2">2.2 Feature Polish</a>
+          * <a href="#2.2.1">2.2.1 Apply Change</a>
+          * <a href="#2.2.2">2.2.2 Gradle Sync </a>
+          * <a href="#2.2.3">2.2.3 Offline components</a>
+          * <a href="#2.2.4">2.2.4 Project Upgrades</a>
+          * <a href="#2.2.5">2.2.5 Data Binding</a>
+      * <a href="#2.3">2.3 Bug Backlog</a>
+      * <a href="#2.4">2.4 AndroidStudio更新与Gradle更新可各自独立更新</a>
+      * <a href="#2.5">2.5 Project Structure</a>
+          * <a href="#2.5.1">2.5.1 Dependencies</a>
+          * <a href="#2.5.2">2.5.2 Suggestions</a>
+      * <a href="#2.6">2.6 Resource Manager</a>
+      * <a href="#2.7">2.7 MotionLayout</a>
+   * ### <a href="#3">3. What's New in the Android Studio Build System</a>
+      * <a href="#3.1">3.1 Workers</a>
+      * <a href="#3.2">3.2 Artifact Transforms</a>
+      * <a href="#3.3">3.3 Lazy Task Configuration</a>
+      * <a href="#3.4">3.4 Incremental annotation processor</a>
+      * <a href="#3.5">3.5 Kotlin annotation processor</a>
+      * <a href="#3.6">3.6 Improve Sync</a>
+      * <a href="#3.7">3.7 Apply Change</a>
+      * <a href="#3.8">3.8 Improved build output</a>
+      * <a href="#3.9">3.9 Build Speed</a>
+          * <a href="#3.9.1">3.9.1 Internal benchmarks</a>
+          * <a href="#3.9.2">3.9.2 Example: Spotify</a>
+          * <a href="#3.9.3">3.9.3 Continued improvements</a>
+          * <a href="#3.9.4">3.9.4 Speed attribution</a>
+          * <a href="#3.9.5">3.9.5 Free tools</a>
+          * <a href="#3.9.6">3.9.6 Chrome trace</a>
 
 
 ## <a name="1">1. What's New in Android</a>
 
 [视频链接](https://youtu.be/td3Kd7fOROw)
 
-### 1.1 Bubbles
+### <a name="1.1">1.1 Bubbles</a>
 气泡是 Android Q 中的一项新功能。借助气泡，用户可以轻松地在设备上的任何位置进行多任务处理。气泡内置于“通知”系统中。它们会浮动在其他应用内容上层，并会跟随用户转到任意位置。气泡可以展开以显示应用功能和信息，并可在不使用时折叠起来。
 
 当设备处于已锁定状态或“显示屏始终保持开启状态”处于活动状态时，气泡就会像往常的通知那样显示。
@@ -27,7 +79,7 @@
 
 [气泡的使用](https://developer.android.com/preview/features/bubbles)
 
-### 1.2 Sharing improvements
+### <a name="1.2">1.2 Sharing improvements</a>
 在Android Q 中将 [Direct Share API](https://developer.android.com/about/versions/marshmallow/android-6.0#direct-share) 替换为新的 [Sharing Shortcuts API](https://developer.android.com/preview/features/sharing)。现有的“直接共享”机制将继续有效，但优先级低于所有使用新版 API 的应用。
 
 Sharing Shortcuts API 允许应用提前发布直接共享目标，而不是被动地按需检索结果。这就是 [ShortcutManager](https://developer.android.com/guide/topics/ui/shortcuts/managing-shortcuts) 的工作原理。由于这两个 API 类似，因此我们扩展了 [ShortcutInfo API](https://developer.android.com/reference/android/content/pm/ShortcutInfo) 以让这两个功能更易于使用。借助新版 API，您可以直接将类别或人员分配到共享目标。在同一应用更新共享目标或此应用被卸载之前，这些共享目标会一直保留在系统中
@@ -37,7 +89,7 @@ Sharing Shortcuts API 允许应用提前发布直接共享目标，而不是被�
 
 ![Share Sheet](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-22%20%E4%B8%8B%E5%8D%888.19.32.png)
 
-### 1.3 Dark theme
+### <a name="1.3">1.3 Dark theme</a>
 
 原文链接（https://developer.android.com/preview/features/darktheme）
 
@@ -97,10 +149,10 @@ Force Dark分析以Light theme为主题的应用程序的每个View，并在绘�
 
 Force Dark can be controlled on specific views with the android:forceDarkAllowed layout attribute or with `setForceDarkAllowed()`.
 
-### 1.4 Notification actions
+### <a name="1.4">1.4 Notification actions</a>
 ![notifications_action](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-22%20%E4%B8%8B%E5%8D%888.23.17.png)
 
-### 1.5 Gesture navigation
+### <a name="1.5">1.5 Gesture navigation</a>
 
 Android Q引入了完全手势系统导航的选项。 应用开发者应该为准备此功能做两件事：
 
@@ -109,14 +161,14 @@ Android Q引入了完全手势系统导航的选项。 应用开发者应该为�
 
 ![gesture_navigation](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-23%20%E4%B8%8B%E5%8D%882.54.17.png)
 
-### 1.6 Playback capture
+### <a name="1.6">1.6 Playback capture</a>
 Android Q 包含一个新的 AudioPlaybackCapture API。应用可以借助此 API 复制其他应用正在播放的音频。该功能类似于屏幕采集，但针对的是音频。主要用例是影音在线播放应用，这些应用希望捕获游戏当前播放的音频。
 
 ![playback_capture](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-23%20%E4%B8%8B%E5%8D%884.30.33.png)
 
 关于捕获音频的具体使用，见https://developer.android.com/preview/features/playback-capture
 
-### 1.7 ANGLE
+### <a name="1.7">1.7 ANGLE</a>
 Android设备上的不同硬件供应商提供了许多OpenGL ES驱动程序。这会导致这些驱动程序的行为不一致。这也意味着错误修复通常不会传播到所有设备，并有助于导致OpenGL ES生态系统的碎片化。
 
 随着Android Q的发布，Android开发人员和合作伙伴可以选择使用ANGLE运行，这是Chrome组织中的一个项目，它将ES层叠在Vulkan之上，而不是使用供应商提供的ES驱动程序。
@@ -129,17 +181,20 @@ Android设备上的不同硬件供应商提供了许多OpenGL ES驱动程序。�
 
 [How to select ANGLE](https://developer.android.com/preview/features/angle#select-angle)
 
-### 1.8 CameraX
+### <a name="1.8">1.8 CameraX</a>
 ![CameraX](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-22%20%E4%B8%8B%E5%8D%889.04.55.png)
-### 1.9 ViewBindings
+
+### <a name="1.9">1.9 ViewBindings</a>
 ![ViewBindings_1](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-22%20%E4%B8%8B%E5%8D%889.19.44.png)
 
 ![ViewBindings_2](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-22%20%E4%B8%8B%E5%8D%889.23.30.png)
-### 1.10 External Storage
+
+### <a name="1.10">1.10 External Storage</a>
 ![External Storage](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-23%20%E4%B8%8B%E5%8D%885.23.24.png)
 
 更多详情见：https://developer.android.com/preview/privacy/scoped-storage
-### 1.11 Background Activity Starts
+
+### <a name="1.11">1.11 Background Activity Starts</a>
 Android Q限制了应用何时可以start activities。 此行为更改有助于最大限度地减少用户的中断，并使用户更好地控制屏幕上显示的内容。
 
 此行为更改适用于在Android Q上运行的所有应用，甚至是针对Android 9（API级别28）或更低级别的应用。 此外，即使您的应用面向Android 9或更低版本且最初安装在运行Android 9或更低版本的设备上，在设备升级到Android Q后，行为更改仍会生效。
@@ -150,7 +205,7 @@ Android Q限制了应用何时可以start activities。 此行为更改有助于
 
 更多详情见：https://developer.android.com/preview/privacy/background-activity-starts
 
-### 1.12 Camera & Connectivity
+### <a name="1.12">1.12 Camera & Connectivity</a>
 
 Changes affecting all apps
 ***
@@ -195,14 +250,16 @@ The following changes affect apps only if they target Android Q.
 
 更多详情见：https://developer.android.com/preview/privacy/camera-connectivity
 
-### 1.13 Settings Panel
+### <a name="1.13">1.13 Settings Panel</a>
 ![Settings Panel](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-23%20%E4%B8%8B%E5%8D%885.20.49.png)
-### 1.14 Architecture Components
+
+### <a name="1.14">1.14 Architecture Components</a>
 ![Architecture_Component](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-22%20%E4%B8%8B%E5%8D%889.03.12.png)
-### 1.15 ViewPager2
+
+### <a name="1.15">1.15 ViewPager2</a>
 ![ViewPager2](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-22%20%E4%B8%8B%E5%8D%889.18.57.png)
 
-### 1.16 App access to device location
+### <a name="1.16">1.16 App access to device location</a>
 Android Q让用户可以更好地控制应用何时可以访问设备位置。 当在Android Q上运行的应用程序请求位置访问时，用户会看到如下图所示的对话框。此对话框允许用户授予对两个不同范围的位置访问权限：使用应用期间（仅限前台）或任何时候（前台和后台）。
 
 ![Request Location](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-23%20%E4%B8%8B%E5%8D%886.18.41.png)
@@ -215,9 +272,9 @@ Android Q让用户可以更好地控制应用何时可以访问设备位置。 �
 
 [视频链接](https://www.youtube.com/watch?v=8rfvfojtRss)
 
-### 2.1 System Health
+### <a name="2.1">2.1 System Health<a>
 
-**2.1.1 Beef up analytics(加强分析）**
+**<a name="2.1.1">2.1.1 Beef up analytics(加强分析）<a>**
 ![Data Sharing](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8B%E5%8D%889.34.04.png)
 
 **Exception Dashboard**
@@ -242,7 +299,7 @@ Android Q让用户可以更好地控制应用何时可以访问设备位置。 �
 
 ![OOM Dashboard](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8B%E5%8D%8810.22.43.png)
 
-**2.1.2 Memory Settings**
+**<a name="2.1.2">2.1.2 Memory Settings<a>**
 
 Android Studio 3.5会自动检测系统可用RAM以及项目Size, 并会提示建议，如下图所示
 
@@ -252,7 +309,7 @@ Android Studio 3.5会自动检测系统可用RAM以及项目Size, 并会提示�
 
 ![MemorySettings2](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8B%E5%8D%8810.30.55.png)
 
-**2.1.3 Capturing Android Studio heap dump**
+**<a name="2.1.3">2.1.3 Capturing Android Studio heap dump<a>**
 
 如果Android Studio耗尽内存或几乎内存不足,会自动抓取堆存储信息并生成文件，存放在你的机子上。
 
@@ -264,21 +321,21 @@ Android Studio 3.5会自动检测系统可用RAM以及项目Size, 并会提示�
 
 ![Memory Use Report detail](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8B%E5%8D%8810.45.12.png)
 
-**2.1.4 New test runner**
+**<a name="2.1.4">2.1.4 New test runner<a>**
 
 ![New test runner](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8B%E5%8D%8810.52.07.png)
 
-**2.1.5 Performance impact of Virus Checker**
+**<a name="2.1.5">2.1.5 Performance impact of Virus Checker<a>**
 
 ![Performance impact of virus checker](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8B%E5%8D%8810.56.24.png)
 
 ![Performance impact of virus checker2](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8B%E5%8D%8810.59.26.png)
 
-**2.1.6 优化模拟器的CPU使用**
+**<a name="2.1.6">2.1.6 优化模拟器的CPU使用<a>**
 
-### 2.2 Feature Polish
+### <a name="2.2">2.2 Feature Polish<a>
 
-**2.2.1 Apply Change**
+**<a name="2.2.1">2.2.1 Apply Change<a>**
 ![Apply Chage](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8B%E5%8D%8811.32.45.png)
 
 AndroidStudio 3.5预览版推出了一个新功能——ApplyChange，替换原来的InstantRun功能。ApplyChange采用了跟InstantRun不一样的原理来加快AndroidStudio的部署安装apk的流程。和InstantRun不同的是，它不会在构建过程中去修改apk。它依赖的是安卓8.0开始虚拟机支持的特殊指令来进行类的替换。
@@ -291,14 +348,14 @@ ApplyChanges的核心是要找出AndroidStudio构建出来的apk和已经安装�
 
 [参考链接](https://blog.csdn.net/android_t34/article/details/88367097)
 
-**2.2.2 Gradle Sync**
+**<a name="2.2.2">2.2.2 Gradle Sync<a>**
 ![Gradle Sync](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8B%E5%8D%8811.52.18.png)
 
 使用Gradle构建，会在home目录下缓存项目所有相关的jar文件, 在Gralde 4.10版本上新增了一个自动清除缓存的功能（如下图所示），如果一个library在7天到30天内没有被gradle使用到那么其缓存就会被自动清除。但是为了性能，在重启studio的时候并不会进行真实的Gradle构建，而是加载上次cache的同步状态，如果缓存被清除了，就会出现上图所示的各种报红的情况。这种情况下，只要rebuild就行了。
 
 ![Gradle4.10](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8B%E5%8D%8811.55.21.png)
 
-**2.2.3 Offline components**
+**<a name="2.2.3">2.2.3 Offline components<a>**
 
 ![Offline components](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-27%20%E4%B8%8A%E5%8D%8812.11.28.png)
 
@@ -306,28 +363,28 @@ Android Studio3.5支持在官网直接下载Android Gradle Plugin和Google Maven
 
 ![offline.gradle](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-27%20%E4%B8%8A%E5%8D%8812.17.06.png)
 
-**2.2.4 Project Upgrades**
+**<a name="2.2.4">2.2.4 Project Upgrades<a>**
 
 如果你是在android studio3.1上创建的项目，然后在android studio3.3上打开，就会出现如图所示的警告信息，为了良好的体验，在3.5版本上不再显示这些警告信息。
 
 ![Project Upgrades](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-27%20%E4%B8%8A%E5%8D%8812.20.26.png)
 
-**2.2.5 Data Binding**
+**<a name="2.2.5">2.2.5 Data Binding<a>**
 
 在Android Studio3.5上解决了一些关于Data Binding已知的一些问题，为了更好的使用Data Bing,建议使用Android Studio3.5版本。
 
-### 2.3 Bug Backlog
+### <a name="2.3">2.3 Bug Backlog<a>
 ![Bug backlog](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-27%20%E4%B8%8A%E5%8D%8812.53.12.png)
 
 
-### 2.4 AndroidStudio更新与Gradle更新可各自独立更新
+### <a name="2.4">2.4 AndroidStudio更新与Gradle更新可各自独立更新<a>
 
 以前伴随着AndroidStudio的更新，gradle版本也需要更新，但是gradle版本一更新，旧项目就开始不适应了，编译上出现一堆问题（尤其是以前AS2.0时代），从AS3.5版本开始，AS的更新与gradle的更新独立开来，不会出现伴随着AS的更新，gralde也需要更新的问题．
 
-### 2.5 Project Structure
+### <a name="2.5">2.5 Project Structure<a>
 以下几个都是在AndroidStudio3.4上新增的功能
 
-**2.5.1 Dependencies**
+**<a name="2.5.1">2.5.1 Dependencies<a>**
 
 dependencies面板（下图中所示），列出了当前模块依赖的第三方库．
 
@@ -344,13 +401,13 @@ dependencies面板中最关键的一个地方就是**依赖库的查找**
 
 但是也有一个需要注意的地方，如上图中search框上方提到的，查找的第三方库都是根据我们projects项目的build.gradle中的repositories中配置的仓库控制。例如google，jcenter，Maven那些。
 
-**2.5.２ Suggestions**
+**<a name="2.5.2">2.5.2 Suggestions<a>**
 
 对当前项目模块构建的信息做一个提示建议，最直观的就是依赖的升级
 
 ![suggestions](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/suggestions.png)
 
-### 2.6 Resource Manager
+### <a name="2.6">2.6 Resource Manager<a>
 Resource Manager(资源管理器）是AndroidStudio3.4引入的，默认会在左边的侧边栏找到，或者通过View->Tool Windows->Resource Manager找到.
 
 **ResourceManager有哪些优势：**
@@ -367,7 +424,7 @@ Resource Manager(资源管理器）是AndroidStudio3.4引入的，默认会在�
 
 ３． 可直接从Resource Manger里将图片拖到布局里，如果拖到的地方是一个空白的地方，就会自动生成一个ImageView,如果拖到布局里已有的ImageView地方，就会自动替换该ImageView引用的图片
 
-### 2.7 MotionLayout
+### <a name="2.7">2.7 MotionLayout<a>
 
 MotionLayout是ConstraintLayout的子类，它作为**连接布局过度和复杂的手势操作之间的桥梁**而生。 可以把它当做介于属性动画框架、TransitionManager 和 CoordinatorLayout 之间的功能集合。
 
@@ -387,7 +444,7 @@ MotionLayout是ConstraintLayout的子类，它作为**连接布局过度和复�
 
 [视频链接](https://www.youtube.com/watch?v=LFRCzsD7UhY)
 
-### 3.1 Workers
+### <a name="3.1">3.1 Workers</a>
 首先看下Android Gradle Plugin的多线程模式
 * 子模块可以并行构建
 * 一些任务通过JDK的executor service来分配工作量
@@ -401,7 +458,7 @@ MotionLayout是ConstraintLayout的子类，它作为**连接布局过度和复�
 **使能workers**
 ![workers2](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-24%20%E4%B8%8B%E5%8D%889.45.15.png)
 
-### 3.2 Artifact Transforms
+### <a name="3.2">3.2 Artifact Transforms</a>
 
 * 与Gradle合作以获得更快的transform APIs
 * 通过更好的调度改进并行化
@@ -416,32 +473,32 @@ MotionLayout是ConstraintLayout的子类，它作为**连接布局过度和复�
 ![Artifact Transforms3]
 (https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8A%E5%8D%882.37.33.png)
 
-### 3.3 Lazy Task Configuration
+### <a name="3.3">3.3 Lazy Task Configuration</a>
 ![Lazy Task Configuration](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-24%20%E4%B8%8B%E5%8D%8810.56.21.png)
 
 ![Lazy Task Configuration2](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-24%20%E4%B8%8B%E5%8D%8810.56.41.png)
 
-### 3.4 Incremental annotation processor
+### <a name="3.4">3.4 Incremental annotation processor</a>
 ![incremental annotations](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-24%20%E4%B8%8B%E5%8D%889.52.16.png)
 
-### 3.5 Kotlin annotation processor
+### <a name="3.5">3.5 Kotlin annotation processor</a>
 
 ![Kotlin annotation](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-24%20%E4%B8%8B%E5%8D%8810.16.13.png)
 
-### 3.6 Improve Sync
+### <a name="3.6">3.6 Improve Sync</a>
 ![improve sync](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-24%20%E4%B8%8B%E5%8D%8810.17.31.png)
 
-### 3.7 Apply Change
+### <a name="3.7">3.7 Apply Change</a>
 ![Apply Change](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-24%20%E4%B8%8B%E5%8D%8811.28.51.png)
 
-### 3.8 Improved build output
+### <a name="3.8">3.8 Improved build output</a>
 ![improved build output](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-24%20%E4%B8%8B%E5%8D%8811.29.42.png)
 
 ![improved build output2](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-24%20%E4%B8%8B%E5%8D%8811.30.54.png)
 
-### 3.9 Build Speed
+### <a name="3.9">3.9 Build Speed</a>
 
-**3.9.1 Internal benchmarks**
+**<a name="3.9.1">3.9.1 Internal benchmarks</a>**
 
 为了在内部测量构建速度，使用一组基准测试，如下图所示
 
@@ -461,7 +518,7 @@ Resource Change
 
 ![Resource Change2](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8A%E5%8D%881.45.36.png)
 
-**3.9.2 Example: Spotify**
+**<a name="3.9.2">3.9.2 Example: Spotify</a>**
 
 ![Spotify](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-24%20%E4%B8%8B%E5%8D%8811.44.11.png)
 
@@ -473,15 +530,15 @@ Spotify(cached)
 
 ![Spotify Cached](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-24%20%E4%B8%8B%E5%8D%8811.47.06.png)
 
-**3.9.3 Continued improvements**
+**<a name="3.9.3">3.9.3 Continued improvements</a>**
 
 ![Continued improvements](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-24%20%E4%B8%8B%E5%8D%8810.27.52.png)
 
-**3.9.4 Speed attribution**
+**<a name="3.9.4">3.9.4 Speed attribution</a>**
 
 ![Speed attribution](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-24%20%E4%B8%8B%E5%8D%8810.28.47.png)
 
-**3.9.5 Free tools**
+**<a name="3.9.5">3.9.5 Free tools</a>**
 
 ![Free tools](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-24%20%E4%B8%8B%E5%8D%8810.36.58.png)
 
@@ -489,7 +546,7 @@ Gradle Scan: It will give you information about why the tasks run, what were the
 
 Gradle Profiler: It will give you information about why your task ran and all that kind of stuff.(它将为您提供有关您的任务运行原因和所有类型的信息。)
 
-**3.9.6 Chrome trace**
+**<a name="3.9.6">3.9.6 Chrome trace</a>**
 
 ![Chrome trace](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-26%20%E4%B8%8A%E5%8D%882.24.49.png)
 
