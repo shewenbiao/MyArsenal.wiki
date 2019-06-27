@@ -212,6 +212,9 @@ Android Q让用户可以更好地控制应用何时可以访问设备位置。 �
 更多详情见：https://developer.android.com/preview/privacy/device-location
 
 ## <a name="2">2. What's New in Android Development Tools</a>
+
+[视频链接](https://www.youtube.com/watch?v=8rfvfojtRss)
+
 ### 2.1 System Health
 
 **2.1.1 Beef up analytics(加强分析）**
@@ -377,6 +380,9 @@ MotionLayout是ConstraintLayout的子类，它作为**连接布局过度和复�
 关于MotionLayout的使用，可以参考https://www.jianshu.com/p/5203cf11d943
 
 ## <a name="3">3. What's New in the Android Studio Build System</a>
+
+[视频链接](https://www.youtube.com/watch?v=LFRCzsD7UhY)
+
 ### 3.1 Workers
 首先看下Android Gradle Plugin的多线程模式
 * 子模块可以并行构建
