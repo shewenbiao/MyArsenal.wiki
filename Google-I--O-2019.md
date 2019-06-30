@@ -89,6 +89,8 @@ Sharing Shortcuts API 允许应用提前发布直接共享目标，而不是被�
 
 ![Share Sheet](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-22%20%E4%B8%8B%E5%8D%888.19.32.png)
 
+[Sharing Improvement的具体使用以及常见的问题解答](https://developer.android.google.cn/preview/features/sharing)
+
 ### <a name="1.3">1.3 Dark theme</a>
 
 原文链接（https://developer.android.com/preview/features/darktheme）
@@ -160,6 +162,8 @@ Android Q引入了完全手势系统导航的选项。 应用开发者应该为�
 * [处理冲突的app手势](https://developer.android.com/preview/features/gesturalnav#conflicting-gestures)。
 
 ![gesture_navigation](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-23%20%E4%B8%8B%E5%8D%882.54.17.png)
+
+[Gesture Navigation的具体使用](https://developer.android.google.cn/preview/features/gesturalnav)
 
 ### <a name="1.6">1.6 Playback capture</a>
 Android Q 包含一个新的 AudioPlaybackCapture API。应用可以借助此 API 复制其他应用正在播放的音频。该功能类似于屏幕采集，但针对的是音频。主要用例是影音在线播放应用，这些应用希望捕获游戏当前播放的音频。
