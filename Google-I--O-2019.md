@@ -265,6 +265,8 @@ The following changes affect apps only if they target Android Q.
 ### <a name="1.15">1.15 ViewPager2</a>
 ![ViewPager2](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-22%20%E4%B8%8B%E5%8D%889.18.57.png)
 
+[ViewPager2的简单使用](https://developer.android.google.cn/training/animation/screen-slide-2)
+
 ### <a name="1.16">1.16 App access to device location</a>
 Android Q让用户可以更好地控制应用何时可以访问设备位置。 当在Android Q上运行的应用程序请求位置访问时，用户会看到如下图所示的对话框。此对话框允许用户授予对两个不同范围的位置访问权限：使用应用期间（仅限前台）或任何时候（前台和后台）。
 
