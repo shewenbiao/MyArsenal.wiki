@@ -188,6 +188,8 @@ Android设备上的不同硬件供应商提供了许多OpenGL ES驱动程序。�
 ### <a name="1.8">1.8 CameraX</a>
 ![CameraX](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-22%20%E4%B8%8B%E5%8D%889.04.55.png)
 
+[使用链接](https://developer.android.google.cn/training/camerax)
+
 ### <a name="1.9">1.9 ViewBindings</a>
 ![ViewBindings_1](https://github.com/shewenbiao/MyArsenal/blob/master/google_io_2019_img/%E5%B1%8F%E5%B9%95%E5%BF%AB%E7%85%A7%202019-06-22%20%E4%B8%8B%E5%8D%889.19.44.png)
 
