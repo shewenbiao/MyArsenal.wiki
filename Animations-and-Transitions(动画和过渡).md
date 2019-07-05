@@ -1,18 +1,146 @@
-动画可以添加视觉提示，通知用户您的应用中发生了什么。 当UI更改状态时，例如新内容加载或新操作可用时，它们尤其有用。　简单来说，动画对应用的作用就好比＂人靠衣装，马靠鞍＂，一个应用里如果用到了各种各样好看的动画，会提高应用的外观品质，在视觉上就会给以用户一种善心悦目的感觉．
+动画可以添加视觉提示， 通知用户您的应用中发生了什么。 当UI更改状态时， 例如新内容加载或新操作可用时，它们尤其有用. 简单来说， 动画对应用的作用就好比＂人靠衣装，马靠鞍＂， 一个应用里如果用到了各种各样好看流畅的动画， 会提高应用的外观品质以及用户使用体验.
 
 Android包含不同的动画API，具体取决于您想要的动画类型.
 
 ## List
-### <a href="#1">1.Property Animation</a>
-### <a href="#2">2.Animate Drawable Graphics</a>
-### <a href="#3">3.Reveal or hide a view using animation</a>
-### <a href="#4">4.Move a View with Animation</a>
-### <a href="#5">5.Move views using a fling animation</a>
-### <a href="#6">6.Enlarge a view using a zoom animation</a>
-### <a href="#7">7.Animate movement using spring physics</a>
-### <a href="#8">8.Auto animate layout updates</a>
-### <a href="#9">9.Animate layout changes using a transition</a>
-### <a href="#10">10.Create a custom transition animation</a>
-### <a href="#11">11.Start an activity using an animation</a>
-### <a href="#12">12.Slide between fragments using ViewPager</a>
-### <a href="#13">13.Slide between fragments using ViewPager2</a>
+* ### <a href="#1">1.Property Animation</a>
+* ### <a href="#2">2.Animate Drawable Graphics</a>
+    * <a href="#2.1">2.1 Use AnimationDrawable（帧动画）</a>
+    * <a href="#2.2">2.2 Use AnimatedVectorDrawable</a>
+* ### <a href="#3">3.Reveal or hide a view using animation</a>
+* ### <a href="#4">4.Move a View with Animation</a>
+* ### <a href="#5">5.Move views using a fling animation</a>
+* ### <a href="#6">6.Enlarge a view using a zoom animation</a>
+* ### <a href="#7">7.Animate movement using spring physics</a>
+* ### <a href="#8">8.Auto animate layout updates</a>
+* ### <a href="#9">9.Animate layout changes using a transition</a>
+* ### <a href="#10">10.Create a custom transition animation</a>
+* ### <a href="#11">11.Start an activity using an animation</a>
+* ### <a href="#12">12.Slide between fragments using ViewPager</a>
+* ### <a href="#13">13.Slide between fragments using ViewPager2</a>
+
+## <a name="1">1.Property Animation</a>
+## <a name="2">2.Animate Drawable Graphics</a>
+
+[原文链接](https://developer.android.google.cn/guide/topics/graphics/drawable-animation)
+
+### <a name="2.1">2.1 Use AnimationDrawable（帧动画）</a>
+
+**实现原理：**　通过加载一系列Drawable资源来创建动画。 这是一种传统的动画，它是用一系列不同的图像创建的，按顺序播放，就像一卷电影。 
+
+虽然您可以使用AnimationDrawable类API在代码中定义动画的帧，但使用单个XML文件可以更简单地完成，该文件列出了组成动画的帧。 这种动画的XML文件属于Android项目的res / drawable /目录。 在这种情况下，指令是动画的每个帧的顺序和持续时间。
+
+XML文件由作为根节点的<animation-list>元素和每个定义帧的一系列子<item>节点组成：帧的可绘制资源和帧持续时间。 示例XML文件：
+
+```java
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android"
+    android:oneshot="true">
+    <item android:drawable="@drawable/rocket_thrust1" android:duration="200" />
+    <item android:drawable="@drawable/rocket_thrust2" android:duration="200" />
+    <item android:drawable="@drawable/rocket_thrust3" android:duration="200" />
+</animation-list>
+```
+此动画仅运行三帧。 通过将列表的android：oneshot属性设置为true，它将仅循环一次然后停止并保持最后一帧。 如果设置为false，则动画将循环播放。 将此XML保存为项目的res / drawable /目录中的rocket_thrust.xml，可将其作为背景图像添加到View中，然后调用以进行播放。 这是一个示例Activity，其中动画被添加到ImageView，然后在触摸屏幕时进行动画处理：
+
+```java
+AnimationDrawable rocketAnimation;
+
+public void onCreate(Bundle savedInstanceState) {
+  super.onCreate(savedInstanceState);
+  setContentView(R.layout.main);
+
+  ImageView rocketImage = (ImageView) findViewById(R.id.rocket_image);
+  rocketImage.setBackgroundResource(R.drawable.rocket_thrust);
+  rocketAnimation = (AnimationDrawable) rocketImage.getBackground();
+
+  rocketImage.setOnClickListener(new View.OnClickListener() {
+      @Override
+      public void onClick(View view) {
+        rocketAnimation.start();
+      }
+  });
+}
+```
+**重要的是要注意**，AnimationDrawable的start（）方法不能在Activity的onCreate（）方法中调用，因为AnimationDrawable尚未完全添加到窗口。 如果您想立即播放动画而不需要交互，那么您可以在Activity中的onStart（）方法中（Android使视图在屏幕上可见时）调用它。
+
+### <a name="2.2">2.2 Use AnimatedVectorDrawable</a>
+
+矢量drawable是一种可绘制的drawable，不会出现像素化或模糊。 AnimatedVectorDrawable类（以及用于向后兼容的AnimatedVectorDrawableCompat）允许您为矢量drawable的属性设置动画，例如旋转它或更改路径数据以将其变为不同的图像。
+
+ You normally define animated vector drawables in three XML files:
+
+*  A vector drawable with the `<vector>` element in `res/drawable/`
+*  An animated vector drawable with the `<animated-vector>` element in `res/drawable/`
+*  One or more object animators with the `<objectAnimator>` element in `res/animator/`
+
+Animated vector drawables可以为`<group>`和`<path>`元素的属性设置动画。 `<group>`元素定义一组路径或subgroups，`<path>`元素定义要绘制的路径。
+
+当您定义要添加动画的vector drawable时，要使用android：name属性为`<group>`和`<path>`指定唯一名称，以便您可以从动画定义中引用它们。例如：
+```java
+<!-- res/drawable/vectordrawable.xml -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:height="64dp"
+    android:width="64dp"
+    android:viewportHeight="600"
+    android:viewportWidth="600">
+    <group
+        android:name="rotationGroup"
+        android:pivotX="300.0"
+        android:pivotY="300.0"
+        android:rotation="45.0" >
+        <path
+            android:name="v"
+            android:fillColor="#000000"
+            android:pathData="M300,70 l 0,-70 70,70 0,0 -70,70z" />
+    </group>
+</vector>
+```
+The animated vector drawable definition refers to the groups and paths in the vector drawable by their names: 
+```java
+<!-- res/drawable/animvectordrawable.xml -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+  android:drawable="@drawable/vectordrawable" >
+    <target
+        android:name="rotationGroup"
+        android:animation="@anim/rotation" />
+    <target
+        android:name="v"
+        android:animation="@anim/path_morph" />
+</animated-vector>
+```
+ The animation definitions represent `ObjectAnimator` or `AnimatorSet` objects. The first animator in this example rotates the target group 360 degrees:
+
+```java
+<!-- res/animator/rotation.xml -->
+<objectAnimator
+    android:duration="6000"
+    android:propertyName="rotation"
+    android:valueFrom="0"
+    android:valueTo="360" />
+```
+The second animator in this example morphs the vector drawable's path from one shape to another. Both paths must be compatible for morphing: they must have the same number of commands and the same number of parameters for each command.
+
+```java
+<!-- res/animator/path_morph.xml -->
+<set xmlns:android="http://schemas.android.com/apk/res/android">
+    <objectAnimator
+        android:duration="3000"
+        android:propertyName="pathData"
+        android:valueFrom="M300,70 l 0,-70 70,70 0,0   -70,70z"
+        android:valueTo="M300,70 l 0,-70 70,0  0,140 -70,0 z"
+        android:valueType="pathType" />
+</set>
+```
+For more information, see the API reference for [AnimatedVectorDrawable](https://developer.android.google.cn/reference/android/graphics/drawable/AnimatedVectorDrawable.html). 
+
+## <a name="3">3.Reveal or hide a view using animation</a>
+## <a name="4">4.Move a View with Animation</a>
+## <a name="5">5.Move views using a fling animation</a>
+## <a name="6">6.Enlarge a view using a zoom animation</a>
+## <a name="7">7.Animate movement using spring physics</a>
+## <a name="8">8.Auto animate layout updates</a>
+## <a name="9">9.Animate layout changes using a transition</a>
+## <a name="10">10.Create a custom transition animation</a>
+## <a name="11">11.Start an activity using an animation</a>
+## <a name="12">12.Slide between fragments using ViewPager</a>
+## <a name="13">13.Slide between fragments using ViewPager2</a>
