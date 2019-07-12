@@ -13,6 +13,7 @@
 * <a href="#9">9. 双重校验单例需注意的问题</a>
 * <a href="#10">10. Android7.1机型上由Toast引起的BadTokenException错误</a>
 * <a href="#11">11. Manifest merger failed with multiple errors, see logs问题处理</a>
+* <a href="#12">12. Lottie(版本v2.5.4) animation在s8(7.0),LG(7.0)上不工作的问题</a>
 
 # Topic
 ## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
@@ -762,4 +763,13 @@ APP层可以通过自定义Toast类，反射替换TN的内部成员变量mHandle
 有时候在运行的时候会出现`Manifest merger failed with multiple errors,see logs`的错误,但是除了这个log,没有什么其他的有用信息．
 
 处理方式:进入命令行,输入命令`./gradlew processDebugManifest --stacktrace`, 回车后就能看到更多详细信息了（包含具体的错误原因）
+
+## <a name="12">12. Lottie(版本v2.5.4) animation在s8(7.0),LG(7.0)上不工作的问题</a>
+Lottie版本：v2.5.4
+
+**原因：** 经排查发现该问题产生的原因是将facebook-android-sdk版本升级到>=v5.0.0，具体为什么会影响到Lottie animation还没搞清楚．
+
+**解决办法：**
+1. 将facebook-android-sdk版本降回到v5.0.0以下
+1. 如果不降级facebook-android-sdk版本的话，将Lottie版本升级到v2.7.0
 
