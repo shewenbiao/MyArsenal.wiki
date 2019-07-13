@@ -14,7 +14,6 @@
 * <a href="#10">10. Android7.1机型上由Toast引起的BadTokenException错误</a>
 * <a href="#11">11. Manifest merger failed with multiple errors, see logs问题处理</a>
 * <a href="#12">12. Lottie(版本v2.5.4) animation在s8(7.0),LG(7.0)上不工作的问题</a>
-* <a href="#13">13. facebook-android-sdk v5.1.0会出现大量InAppPurchaseActivityLifecycleTracker问题</a>
 
 # Topic
 ## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
@@ -774,16 +773,3 @@ Lottie版本：v2.5.4
 1. 将facebook-android-sdk版本降回到v5.0.0以下
 1. 如果不降级facebook-android-sdk版本的话，将Lottie版本升级到v2.7.0
 
-## <a name="13">13. facebook-android-sdk v5.1.0会出现大量InAppPurchaseActivityLifecycleTracker问题</a>
-**具体错误如下：**
-```java
-java.util.concurrent.RejectedExecutionException: Task com.facebook.appevents.internal.InAppPurchaseActivityLifecycleTracker$2$1@5c6d725 rejected from java.util.concurrent.ThreadPoolExecutor@1063ea2[Running, pool size = 9, active threads = 9, queued tasks = 128, completed tasks = 13]
-    at java.util.concurrent.ThreadPoolExecutor$AbortPolicy.rejectedExecution(ThreadPoolExecutor.java:2014)
-    at java.util.concurrent.ThreadPoolExecutor.reject(ThreadPoolExecutor.java:794)
-    at java.util.concurrent.ThreadPoolExecutor.execute(ThreadPoolExecutor.java:1340)
-    at com.facebook.appevents.internal.InAppPurchaseActivityLifecycleTracker$2.onActivityResumed(Unknown Source)
-    at android.app.Application.dispatchActivityResumed(Application.java:238)
-    at android.app.Activity.onResume(Activity.java:1385)
-    at android.support.v4.app.f.onResume(Unknown Source)
-```
-**目前解决的方案：**　将facebook-android-sdk降到v5.0.0,就没有出现该错误
