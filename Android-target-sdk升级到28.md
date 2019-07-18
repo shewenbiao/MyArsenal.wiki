@@ -64,6 +64,9 @@
 
 **解决办法：**　将Lottie版本升级到2.7.0
 
+### 1.5 在９．０上调用系统intent去卸载应用不起作用
+**解决办法：**　在AndroidManifest里添加权限`<uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />`
+
 ## 2.References
 １.[行为变更：以 API 级别 28+ 为目标的应用](https://developer.android.google.cn/about/versions/pie/android-9.0-changes-28)
 
