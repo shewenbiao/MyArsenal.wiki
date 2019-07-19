@@ -1,0 +1,2 @@
+1. [官方文档](https://developer.android.google.cn/distribute/best-practices/develop/64-bit)
+1. [在64位硬件上测试应用](https://developer.android.google.cn/distribute/best-practices/develop/64-bit#test_your_app_on_64-bit_hardware)
