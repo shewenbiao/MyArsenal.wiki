@@ -14,6 +14,7 @@
 * <a href="#10">10. Android7.1机型上由Toast引起的BadTokenException错误</a>
 * <a href="#11">11. Manifest merger failed with multiple errors, see logs问题处理</a>
 * <a href="#12">12. Lottie(版本v2.5.4) animation在s8(7.0),LG(7.0)上不工作的问题</a>
+* <a href="#13">13. 小米手机上应用在后台启动不了页面的问题</a>
 
 # Topic
 ## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
@@ -772,4 +773,14 @@ Lottie版本：v2.5.4
 **解决办法：**
 1. 将facebook-android-sdk版本降回到v5.0.0以下
 1. 如果不降级facebook-android-sdk版本的话，将Lottie版本升级到v2.7.0
+
+## <a name="13">13. 小米手机上应用在后台启动不了页面的问题</a>
+**原因:** 小米手机上增加了“后台弹出界面”权限，该权限可以控制应用是否可以在后台启动页面。该权限开关在应用详情页的权限页面里，默认为拒绝的，既为应用默认不允许在后台弹出页面，针对特殊应用会提供白名单，例如音乐（歌词显示）、运动、VOIP（来电）等．
+[原文链接](http://embed.bbs.miui.com/thread-24191279-1-1.html)
+
+可恨的是完全没有进行对用户通知，默默得就给小米手机系统增加了这么一个权限，而且居然不升级系统情况下也加了这么个权限
+
+最可恨的是开发者没有办法检查到这个权限从而建议用户手动打开．可恨可恨呐!!!
+
+看着好多人在MIUI论坛上吐槽也算是一种安慰吧
 
