@@ -15,6 +15,7 @@
 * <a href="#11">11. Manifest merger failed with multiple errors, see logs问题处理</a>
 * <a href="#12">12. Lottie(版本v2.5.4) animation在s8(7.0),LG(7.0)上不工作的问题</a>
 * <a href="#13">13. 小米手机上应用在后台启动不了页面的问题</a>
+* <a href="#14">14. 在CoordinatorLayout中AppBarLayout不会随ExpandableListView滑动的问题</a>
 
 # Topic
 ## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
@@ -783,4 +784,32 @@ Lottie版本：v2.5.4
 最可恨的是开发者没有办法检查到这个权限从而建议用户手动打开．可恨可恨呐!!!
 
 看着好多人在MIUI论坛上吐槽也算是一种安慰吧
+
+## <a name="14">14. 在CoordinatorLayout中AppBarLayout不会随ExpandableListView滑动的问题</a>
+**原因：** CoordinatorLayout only works with RecyclerView or NestedScrollView．
+
+**解决方法：**
+
+```java
+if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            mExpandableListView.setNestedScrollingEnabled(true);
+        } else {
+            mExpandableListView.setOnScrollListener(new AbsListView.OnScrollListener() {
+
+                @Override
+                public void onScrollStateChanged(AbsListView view, int scrollState) {
+                }
+
+                @Override
+                public void onScroll(AbsListView view, int firstVisibleItem, int visibleItemCount, int totalItemCount) {
+                    if (firstVisibleItem > mPreviousVisibleItem) {
+                        mAppBarLayout.setExpanded(false, true);
+                    } else if (firstVisibleItem < mPreviousVisibleItem) {
+                        mAppBarLayout.setExpanded(true, true);
+                    }
+                    mPreviousVisibleItem = firstVisibleItem;
+                }
+            });
+        }
+```
 
