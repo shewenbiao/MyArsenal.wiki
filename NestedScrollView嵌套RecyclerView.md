@@ -1,6 +1,6 @@
 NestedScrollView嵌套RecyclerView时会出现以下几个问题
 
-### 问题一: 滑动lRecyclerView列表会出现强烈的卡顿感.
+### 问题一: 滑动RecyclerView列表会出现强烈的卡顿感.
 
 解决办法:
 
