@@ -25,7 +25,7 @@
 * <a href="https://github.com/shewenbiao/MyArsenal/wiki/Android-target-sdk%E5%8D%87%E7%BA%A7%E5%88%B028">20. Android target sdk升级到28</a>
 * <a href="https://github.com/shwenzhang/AndResGuard">21. Android resource混淆</a>
 * <a href="https://github.com/shewenbiao/MyArsenal/wiki/Google-I--O-2019">22. Google I/O 2019</a>
-* <a href="#23">23. CoordinatorLayout配合AppBarLayout和RecyclerView使用时遇到RecylerView　item显示不全的问题</a>
+* <a href="#23">23. CoordinatorLayout配合AppBarLayout和RecyclerView使用时遇到RecylerView item显示不全的问题</a>
 
 # Topic
 ## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
@@ -822,5 +822,5 @@ if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             });
         }
 ```
-## <a name="23">23. CoordinatorLayout配合AppBarLayout和RecyclerView使用时遇到RecylerView　item显示不全的问题</a>
+## <a name="23">23. CoordinatorLayout配合AppBarLayout和RecyclerView使用时遇到RecylerView item显示不全的问题</a>
 **解决方法：**　给RecyclerView设置marginBottom,值为AppBarLayout的高度:　`android:layout_marginBottom="@dimen/height_of_app_bar"`
