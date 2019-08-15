@@ -16,6 +16,15 @@
 * <a href="#12">12. Lottie(版本v2.5.4) animation在s8(7.0),LG(7.0)上不工作的问题</a>
 * <a href="#13">13. 小米手机上应用在后台启动不了页面的问题</a>
 * <a href="#14">14. 在CoordinatorLayout中AppBarLayout不会随ExpandableListView滑动的问题</a>
+* <a href="https://github.com/shewenbiao/MyArsenal/wiki/Android-Subscription#4">15. 测试订阅遇到的问题</a>
+* <a href="https://github.com/shewenbiao/MyArsenal/wiki/Android%E5%B1%9E%E6%80%A7%E5%8A%A8%E7%94%BB%E4%BC%98%E5%8C%96%EF%BC%88%E6%9B%B4%E9%AB%98%E6%95%88%E7%9A%84%E4%BD%BF%E7%94%A8%E5%B1%9E%E6%80%A7%E5%8A%A8%E7%94%BB%EF%BC%89">16. 更高效的使用属性动画</a>
+* <a href="https://github.com/shewenbiao/MyArsenal/wiki/NestedScrollView%E5%B5%8C%E5%A5%97RecyclerView">17. NestedScrollView嵌套RecyclerView</a>
+* <a href="https://github.com/shewenbiao/MyArsenal/wiki/ViewGroup%E4%B8%ADclipChildren%E5%B1%9E%E6%80%A7%E7%9A%84%E7%94%A8%E6%B3%95">18. ViewGroup中clipChildren属性的用法</a>
+* <a href="https://github.com/shewenbiao/MyArsenal/wiki/Android-%E5%BC%80%E6%9C%BA%E8%87%AA%E5%90%AF%E5%8A%A8%E7%9A%84%E5%87%A0%E7%A7%8D%E6%96%B9%E6%B3%95">19. Android 开机自启动方式</a>
+* <a href="https://github.com/shewenbiao/MyArsenal/wiki/%E8%A7%A3%E5%86%B3android-9.0%E8%8E%B7%E5%8F%96%E4%B8%8D%E5%88%B0wifi-ssid%E7%9A%84%E9%97%AE%E9%A2%98%EF%BC%88%E9%99%84%E4%B8%8A%E5%AE%8C%E6%95%B4%E4%BB%A3%E7%A0%81%EF%BC%89">20. 解决android 9.0获取不到wifi名称的问题（附上完整代码）</a>
+* <a href="https://github.com/shewenbiao/MyArsenal/wiki/Android-target-sdk%E5%8D%87%E7%BA%A7%E5%88%B028">20. Android target sdk升级到28</a>
+* <a href="https://github.com/shwenzhang/AndResGuard">21. Android resource混淆</a>
+* <a href="https://github.com/shewenbiao/MyArsenal/wiki/Google-I--O-2019">22. Google I/O 2019</a>
 
 # Topic
 ## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
