@@ -1,5 +1,13 @@
 ## 1.Cleaner项目target从26升级到28遇到的问题
-### 1.1 在９．０上出现`java.lang.SecurityException: Permission Denial: startForeground from pid=32221, uid=10642 requires android.permission.FOREGROUND_SERVICE`
+### List
+* <a href="#1.1">1.1 在９．０上出现`java.lang.SecurityException: Permission Denial: startForeground from pid=32221, uid=10642 requires android.permission.FOREGROUND_SERVICE`</a>
+* <a href="#1.2">1.2 在android 8.0上会出现java.lang.IllegalStateException: Only fullscreen opaque activities can request orientation</a>
+* <a href="#1.3">1.3 在Android 9.0上，隐私政策和服务条款页面打不开(webview显示的错误是net::ERR_CLEARTEXT_NOT_PERMITTED)</a>
+* <a href="#1.4">1.４ 有的Lottie动画出现java.lang.IllegalArgumentException: Invalid Layer Save Flag - only ALL_SAVE_FLAGS is allowed,该错误在Lottie github项目的issue上有（https://github.com/airbnb/lottie-android/issues/802）</a>
+* <a href="#1.5">1.5 在９．０上调用系统intent去卸载应用不起作用</a>
+* <a href="#1.6">1.6 Android 9.0上出现java.lang.NoClassDefFoundError: Failed resolution of: Lorg/apache/http/ProtocolVersion问题</a>
+
+### <a name="1.1">1.1 在９．０上出现`java.lang.SecurityException: Permission Denial: startForeground from pid=32221, uid=10642 requires android.permission.FOREGROUND_SERVICE`</a>
 
 **原因：**
 
@@ -8,7 +16,7 @@
 **解决办法：** 在AndroidManifest里添加权限 `<uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>`
 
 
-### １．２ 在android 8.0上会出现java.lang.IllegalStateException: Only fullscreen opaque activities can request orientation
+### <a name="1.2">1.2 在android 8.0上会出现java.lang.IllegalStateException: Only fullscreen opaque activities can request orientation</a>
 
 **原因：**
 
@@ -62,7 +70,7 @@
 * 解锁应用解锁页面后的Intruder提醒弹框
 
 
-### 1.3 在Android 9.0上，隐私政策和服务条款页面打不开(webview显示的错误是net::ERR_CLEARTEXT_NOT_PERMITTED)
+### <a name="1.3">1.3 在Android 9.0上，隐私政策和服务条款页面打不开(webview显示的错误是net::ERR_CLEARTEXT_NOT_PERMITTED)</a>
 
 **原因：**
 
@@ -70,16 +78,46 @@
 
 **解决办法：**　在AnroidManifest.xml中的application显示设置`<application android:usesCleartextTraffic="true">`
 
-### １．４ 有的Lottie动画出现java.lang.IllegalArgumentException: Invalid Layer Save Flag - only ALL_SAVE_FLAGS is allowed,该错误在Lottie github项目的issue上有（https://github.com/airbnb/lottie-android/issues/802）
-
+### <a name="1.4">1.4 有的Lottie动画出现java.lang.IllegalArgumentException: Invalid Layer Save Flag - only ALL_SAVE_FLAGS is allowed,该错误在Lottie github项目的issue上有（https://github.com/airbnb/lottie-android/issues/802）</a>
 **解决办法：**　将Lottie版本升级到2.7.0
 
 **项目中受到影响的地方：**　激活applocker权限后返回到列表页面后的弹框
 
-### 1.5 在９．０上调用系统intent去卸载应用不起作用
+### <a name="1.5">1.5 在９．０上调用系统intent去卸载应用不起作用</a>
 **解决办法：**　在AndroidManifest里添加权限`<uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />`
 
 **项目中受到影响的地方：**　应用管理页面的应用卸载
+
+### <a name="1.6">1.6 Android 9.0上出现java.lang.NoClassDefFoundError: Failed resolution of: Lorg/apache/http/ProtocolVersion问题</a>
+具体log:
+```java
+java.lang.NoClassDefFoundError: Failed resolution of: Lorg/apache/http/ProtocolVersion;
+    at gm.b(:com.google.android.gms.dynamite_adsdynamite@17785077@17.7.85 (100300-253824076):3)
+    at gn.a(:com.google.android.gms.dynamite_adsdynamite@17785077@17.7.85 (100300-253824076):3)
+    at gp.a(:com.google.android.gms.dynamite_adsdynamite@17785077@17.7.85 (100300-253824076):18)
+    at com.google.android.gms.ads.internal.util.aq.a(:com.google.android.gms.dynamite_adsdynamite@17785077@17.7.85 (100300-253824076):5)
+    at fq.a(:com.google.android.gms.dynamite_adsdynamite@17785077@17.7.85 (100300-253824076):19)
+    at fq.run(:com.google.android.gms.dynamite_adsdynamite@17785077@17.7.85 (100300-253824076):8)
+Caused by: java.lang.ClassNotFoundException: Didn't find class "org.apache.http.ProtocolVersion" on path: DexPathList[[zip file "/data/user_de/0/com.google.android.gms/app_chimera/m/00000008/AdsDynamite.apk"],nativeLibraryDirectories=[/data/user_de/0/com.google.android.gms/app_chimera/m/00000008/AdsDynamite.apk!/lib/armeabi-v7a, /data/user_de/0/com.google.android.gms/app_chimera/m/00000008/AdsDynamite.apk!/lib/armeabi, /system/lib, /vendor/lib]]
+    at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:134)
+    at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+    at ab.loadClass(:com.google.android.gms.dynamite_dynamiteloader@17785077@17.7.85 (100300-253824076):4)
+    at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+    ... 6 more
+java.lang.ClassNotFoundException: Didn't find class "org.apache.http.ProtocolVersion" on path: DexPathList[[zip file "/data/user_de/0/com.google.android.gms/app_chimera/m/00000008/AdsDynamite.apk"],nativeLibraryDirectories=[/data/user_de/0/com.google.android.gms/app_chimera/m/00000008/AdsDynamite.apk!/lib/armeabi-v7a, /data/user_de/0/com.google.android.gms/app_chimera/m/00000008/AdsDynamite.apk!/lib/armeabi, /system/lib, /vendor/lib]]
+    at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:134)
+    at java.lang.ClassLoader.loadClass(ClassLoader.java:379)
+    at ab.loadClass(:com.google.android.gms.dynamite_dynamiteloader@17785077@17.7.85 (100300-253824076):4)
+    at java.lang.ClassLoader.loadClass(ClassLoader.java:312)
+    at gm.b(:com.google.android.gms.dynamite_adsdynamite@17785077@17.7.85 (100300-253824076):3)
+    at gn.a(:com.google.android.gms.dynamite_adsdynamite@17785077@17.7.85 (100300-253824076):3)
+    at gp.a(:com.google.android.gms.dynamite_adsdynamite@17785077@17.7.85 (100300-253824076):18)
+    at com.google.android.gms.ads.internal.util.aq.a(:com.google.android.gms.dynamite_adsdynamite@17785077@17.7.85 (100300-253824076):5)
+```
+看log是和gms ads相关的，然后在[googleads-mobile-android-examples wiki](https://github.com/googleads/googleads-mobile-android-examples/issues/182)上提问，得到的回复是：
+> This has been fixed in the most recent Google play services update.
+
+> To resolve for apps that aren't up to date, add **`<uses-library android:name="org.apache.http.legacy" android:required="false" />`** to your AndroidManifest.xml.
 ## 2.References
 １.[行为变更：以 API 级别 28+ 为目标的应用](https://developer.android.google.cn/about/versions/pie/android-9.0-changes-28)
 
