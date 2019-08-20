@@ -26,6 +26,7 @@
 * <a href="https://github.com/shwenzhang/AndResGuard">21. Android resource混淆</a>
 * <a href="https://github.com/shewenbiao/MyArsenal/wiki/Google-I--O-2019">22. Google I/O 2019</a>
 * <a href="#23">23. CoordinatorLayout配合AppBarLayout和RecyclerView使用时遇到RecylerView item显示不全的问题</a>
+* <a href="#24">24. 优化android.app.RemoteServiceException: Context.startForegroundService() did not then call Service.startForeground()问题</a>
 
 # Topic
 ## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
@@ -824,3 +825,20 @@ if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
 ```
 ## <a name="23">23. CoordinatorLayout配合AppBarLayout和RecyclerView使用时遇到RecylerView item显示不全的问题</a>
 **解决方法：**　给RecyclerView设置marginBottom,值为AppBarLayout的高度:　`android:layout_marginBottom="@dimen/height_of_app_bar"`
+
+## <a name="24">24. 优化android.app.RemoteServiceException: Context.startForegroundService() did not then call Service.startForeground()问题</a>
+
+　　Android8.0开始不允许后台应用创建后台服务。 Android 8.0 引入了一种全新的方法，即 Context.startForegroundService()， 启动前台服务。在系统创建服务后，应用有五秒的时间来调用该服务的 startForeground() 方法以显示新服务的用户可见通知。 如果应用在此时间限制内未调用 startForeground()，则系统将停止服务并抛出ANR。
+
+　　事实上即使通过Context.startForegroundService()去启动一个前台service,并且调用了startForeground（）方法，而且代码也没有什么耗时操作，按道理不应该在五秒内没有调用到该服务的startForeground()方法, 但是仍然出现很多`android.app.RemoteServiceException: Context.startForegroundService() did not then call Service.startForeground()`问题．有一种比较好的方式去减少该问题，如果应用处于前台，是可以直接调用startService()方法去启动后台服务，这样做的话，就会减少在前台因使用Context.startForegroundService()去启动前台服务引起的该问题，所以**解决方法**如下：
+```java
+Intent intent = new Intent(context, ExampleService.class);
+try {
+    context.startService(intent);
+} catch (Exception e) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        context.startForegroundService(intent);
+    }
+}
+            
+```
