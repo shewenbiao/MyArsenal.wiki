@@ -796,6 +796,29 @@ Lottie版本：v2.5.4
 
 看着好多人在MIUI论坛上吐槽也算是一种安慰吧
 
+**最近更新(2019-08-29):** 在小米手机上可以通过以下方法来检测是否开启了后台启动页面权限
+```java
+    public static boolean canBackgroundStart(Context context) {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.KITKAT) {
+            AppOpsManager ops = (AppOpsManager) context.getSystemService(Context.APP_OPS_SERVICE);
+            if (ops == null) {
+                return false;
+            }
+            try {
+                int op = 10021; // >= 23
+                // ops.checkOpNoThrow(op, uid, packageName)
+                Method method = ops.getClass().getMethod("checkOpNoThrow",
+                        int.class, int.class, String.class);
+                Integer result = (Integer) method.invoke(ops, op, Process.myUid(), context.getPackageName());
+                return result == AppOpsManager.MODE_ALLOWED;
+            } catch (Exception e) {
+                Log.e("xxxxx", "not support", e);
+            }
+        }
+        return false;
+    }
+```
+
 ## <a name="14">14. 在CoordinatorLayout中AppBarLayout不会随ExpandableListView滑动的问题</a>
 **原因：** CoordinatorLayout only works with RecyclerView or NestedScrollView．
 
