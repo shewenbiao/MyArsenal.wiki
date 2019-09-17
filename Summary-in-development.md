@@ -27,6 +27,7 @@
 * <a href="https://github.com/shewenbiao/MyArsenal/wiki/Google-I--O-2019">22. Google I/O 2019</a>
 * <a href="#23">23. CoordinatorLayout配合AppBarLayout和RecyclerView使用时遇到RecylerView item显示不全的问题</a>
 * <a href="#24">24. 优化android.app.RemoteServiceException: Context.startForegroundService() did not then call Service.startForeground()问题</a>
+* <a href="#25">25. java.lang.SecurityException: !@Too many alarms (500) registered from uid 10187</a>
 
 # Topic
 ## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
@@ -865,3 +866,15 @@ try {
 }
             
 ```
+## <a name="25">25.java.lang.SecurityException: !@Too many alarms (500) registered from uid 10187</a>
+
+该问题从umeng后台错误来看，只出现在三星的机型上，产生的原因是因为在取消alarm的时候使用了PendingIntent.FLAG_CANCEL_CURRENT参数
+
+如下代码所示：
+```java
+Intent cancelIntent = new Intent(context, cls);
+cancelIntent.setAction(action);
+PendingIntent cancelPendingIntent = PendingIntent.getBroadcast(context, requestCode, cancelIntent, PendingIntent.FLAG_CANCEL_CURRENT);
+cancel(context, cancelPendingIntent);
+```
+解决办法是用0替换PendingIntent.FLAG_CANCEL_CURRENT
