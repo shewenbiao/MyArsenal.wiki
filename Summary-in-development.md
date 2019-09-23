@@ -28,6 +28,7 @@
 * <a href="#23">23. CoordinatorLayout配合AppBarLayout和RecyclerView使用时遇到RecylerView item显示不全的问题</a>
 * <a href="#24">24. 优化android.app.RemoteServiceException: Context.startForegroundService() did not then call Service.startForeground()问题</a>
 * <a href="#25">25. java.lang.SecurityException: !@Too many alarms (500) registered from uid 10187</a>
+* <a href="#26">26. java.lang.RuntimeException: Using WebView from more than one process at once with the same data directory is not supported</a>
 
 # Topic
 ## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
@@ -878,3 +879,54 @@ PendingIntent cancelPendingIntent = PendingIntent.getBroadcast(context, requestC
 cancel(context, cancelPendingIntent);
 ```
 解决办法是用0替换PendingIntent.FLAG_CANCEL_CURRENT
+
+## <a name="26">26. java.lang.RuntimeException: Using WebView from more than one process at once with the same data directory is not supported</a>
+
+官方给出的说明是：**Android P 以及之后版本不支持同时从多个进程使用具有相同数据目录的WebView**．
+
+如果在多个进程中使用具有相同目录的WebView就会报以下错误：
+
+`Caused by: java.lang.RuntimeException: Using WebView from more than one process at once with the same data directory is not supported`
+
+针对这个问题，Google也给出了解决方案：在初始化的时候，需要为其它进程webView设置目录
+```java
+public void setWebViewPath(Context context) {
+        //java.lang.RuntimeException: Using WebView from more than one process at once with the same data directory is not supported
+        //android 9.0开始不支持同时使用多个进程中具有相同数据目录的WebView, 针对这个问题，谷歌也给出了解决方案：在初始化的时候，需要为其它进程webView设置目录
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            String processName = com.common.utils.Util.getCurrentProcessName(context);
+            if (!getPackageName().equals(processName)) {//判断不等于默认进程名称
+                WebView.setDataDirectorySuffix(processName);
+            }
+        }
+    }
+```
+获取应用当前进程
+```java
+public static String getCurrentProcessName(Context context) {
+        List<ActivityManager.RunningAppProcessInfo> runningAppProcesses;
+        try {
+            BufferedReader bufferedReader = new BufferedReader(new FileReader(new File("/proc/" + Process.myPid() + "/cmdline")));
+            String trim = bufferedReader.readLine().trim();
+            bufferedReader.close();
+            return trim;
+        } catch (Exception e) {
+            e.printStackTrace();
+            ActivityManager activityManager = (ActivityManager) context.getSystemService(Context.ACTIVITY_SERVICE);
+            if (activityManager == null) {
+                return "";
+            }
+            runningAppProcesses = activityManager.getRunningAppProcesses();
+            if (runningAppProcesses == null) {
+                return "";
+            }
+            int myPid = Process.myPid();
+            for (ActivityManager.RunningAppProcessInfo runningAppProcessInfo : runningAppProcesses) {
+                if (runningAppProcessInfo.pid == myPid) {
+                    return runningAppProcessInfo.processName;
+                }
+            }
+        }
+        return "";
+    }
+```
