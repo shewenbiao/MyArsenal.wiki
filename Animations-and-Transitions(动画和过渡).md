@@ -10,28 +10,29 @@ Google对动画的描述如下：
 Android包含不同的动画API，具体取决于您想要的动画类型.
 
 ## List
-* ### <a href="#1">1.Property Animation</a>
-* ### <a href="#2">2.Animate Drawable Graphics</a>
+* ### <a href="#1">1.Property Animation（属性动画）</a>
+* ### <a href="#2">2.Animate Drawable Graphics（为可绘制图形添加动画）</a>
     * <a href="#2.1">2.1 Use AnimationDrawable（帧动画）</a>
-    * <a href="#2.2">2.2 Use AnimatedVectorDrawable</a>
-* ### <a href="#3">3.Reveal or hide a view using animation</a>
-* ### <a href="#4">4.Move a View with Animation</a>
-* ### <a href="#5">5.Move views using a fling animation</a>
-* ### <a href="#6">6.Enlarge a view using a zoom animation</a>
-* ### <a href="#7">7.Animate movement using spring physics</a>
-* ### <a href="#8">8.Auto animate layout updates</a>
-* ### <a href="#9">9.Animate layout changes using a transition</a>
-* ### <a href="#10">10.Create a custom transition animation</a>
-* ### <a href="#11">11.Start an activity using an animation</a>
-* ### <a href="#12">12.Slide between fragments using ViewPager</a>
-* ### <a href="#13">13.Slide between fragments using ViewPager2</a>
+    * <a href="#2.2">2.2 Use AnimatedVectorDrawable（矢量图动画）</a>
+* ### <a href="#3">3.Reveal or hide a view using animation（使用动画显示或隐藏视图）</a>
+* ### <a href="#4">4.Move a View with Animation（使用动画移动视图）</a>
+* ### <a href="#5">5.Move views using a fling animation（使用Fling动画移动视图）</a>
+* ### <a href="#6">6.Enlarge a view using a zoom animation（使用缩放动画放大视图）</a>
+* ### <a href="#7">7.Animate movement using spring physics（运用弹簧物理学原理为图形运动添加动画）</a>
+* ### <a href="#8">8.Auto animate layout updates（自动为布局更新添加动画）</a>
+* ### <a href="#9">9.Animate layout changes using a transition（使用过渡效果为布局变化添加动画）</a>
+* ### <a href="#10">10.Create a custom transition animation（创建自定义过渡动画）</a>
+* ### <a href="#11">11.Start an activity using an animation（使用动画启动Activity）</a>
+* ### <a href="#12">12.Slide between fragments using ViewPager（利用ViewPager在Fragments之间滑动）</a>
+* ### <a href="#13">13.Slide between fragments using ViewPager2（利用ViewPager２在Fragments之间滑动）</a>
 
-## <a name="1">1.Property Animation</a>
-## <a name="2">2.Animate Drawable Graphics</a>
+## <a name="1">1.Property Animation（属性动画）</a>
 
-[原文链接](https://developer.android.google.cn/guide/topics/graphics/drawable-animation)
+[原文链接](https://developer.android.google.cn/guide/topics/graphics/prop-animation)
 
 ### <a name="2.1">2.1 Use AnimationDrawable（帧动画）</a>
+
+[原文链接](https://developer.android.google.cn/guide/topics/graphics/drawable-animation)
 
 **实现原理：**　通过加载一系列Drawable资源来创建动画。 这是一种传统的动画，它是用一系列不同的图像创建的，按顺序播放，就像一卷电影。 
 
@@ -70,7 +71,7 @@ public void onCreate(Bundle savedInstanceState) {
 ```
 **重要的是要注意**，AnimationDrawable的start（）方法不能在Activity的onCreate（）方法中调用，因为AnimationDrawable尚未完全添加到窗口。 如果您想立即播放动画而不需要交互，那么您可以在Activity中的onStart（）方法中（Android使视图在屏幕上可见时）调用它。
 
-### <a name="2.2">2.2 Use AnimatedVectorDrawable</a>
+### <a name="2.2">2.2 Use AnimatedVectorDrawable（矢量图动画）</a>
 
 矢量drawable是一种可绘制的drawable，不会出现像素化或模糊。 AnimatedVectorDrawable类（以及用于向后兼容的AnimatedVectorDrawableCompat）允许您为矢量drawable的属性设置动画，例如旋转它或更改路径数据以将其变为不同的图像。
 
@@ -140,14 +141,47 @@ The second animator in this example morphs the vector drawable's path from one s
 ```
 For more information, see the API reference for [AnimatedVectorDrawable](https://developer.android.google.cn/reference/android/graphics/drawable/AnimatedVectorDrawable.html). 
 
-## <a name="3">3.Reveal or hide a view using animation</a>
-## <a name="4">4.Move a View with Animation</a>
-## <a name="5">5.Move views using a fling animation</a>
-## <a name="6">6.Enlarge a view using a zoom animation</a>
-## <a name="7">7.Animate movement using spring physics</a>
-## <a name="8">8.Auto animate layout updates</a>
-## <a name="9">9.Animate layout changes using a transition</a>
-## <a name="10">10.Create a custom transition animation</a>
-## <a name="11">11.Start an activity using an animation</a>
-## <a name="12">12.Slide between fragments using ViewPager</a>
-## <a name="13">13.Slide between fragments using ViewPager2</a>
+## <a name="3">3.Reveal or hide a view using animation（使用动画显示或隐藏视图）</a>
+
+[原文链接](https://developer.android.google.cn/training/animation/reveal-or-hide-view)
+
+## <a name="4">4.Move a View with Animation（使用动画移动视图）</a>
+
+[原文链接](https://developer.android.google.cn/training/animation/reposition-view)
+
+## <a name="5">5.Move views using a fling animation（使用Fling动画移动视图）</a>
+
+[原文链接](https://developer.android.google.cn/guide/topics/graphics/fling-animation)
+
+## <a name="6">6.Enlarge a view using a zoom animation（使用缩放动画放大视图）</a>
+
+[原文链接](https://developer.android.google.cn/training/animation/zoom)
+
+## <a name="7">7.Animate movement using spring physics（运用弹簧物理学原理为图形运动添加动画）</a>
+
+[原文链接](https://developer.android.google.cn/guide/topics/graphics/spring-animation)
+
+## <a name="8">8.Auto animate layout updates（自动为布局更新添加动画）</a>
+
+[原文链接](https://developer.android.google.cn/training/animation/layout)
+
+## <a name="9">9.Animate layout changes using a transition（使用过渡效果为布局变化添加动画）</a>
+
+[原文链接](https://developer.android.google.cn/training/transitions)
+
+## <a name="10">10.Create a custom transition animation(创建自定义过渡动画）</a>
+
+[原文链接](https://developer.android.google.cn/training/transitions/custom-transitions)
+
+## <a name="11">11.Start an activity using an animation（使用动画启动Activity)</a>
+
+[原文链接](https://developer.android.google.cn/training/transitions/start-activity)
+
+## <a name="12">12.Slide between fragments using ViewPager（利用ViewPager在Fragments之间滑动）</a>
+
+[原文链接](https://developer.android.google.cn/training/animation/screen-slide)
+
+## <a name="13">13.Slide between fragments using ViewPager2（利用ViewPager２在Fragments之间滑动）</a>
+
+[原文链接](https://developer.android.google.cn/training/animation/screen-slide-2)
+
