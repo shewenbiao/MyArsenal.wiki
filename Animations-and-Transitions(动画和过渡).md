@@ -1,4 +1,11 @@
-动画可以添加视觉提示， 通知用户您的应用中发生了什么。 当UI更改状态时， 例如新内容加载或新操作可用时，它们尤其有用. 简单来说， 动画对应用的作用就好比＂人靠衣装，马靠鞍＂， 一个应用里如果用到了各种各样好看流畅的动画， 会提高应用的外观品质以及用户使用体验.
+Google对动画的描述如下：
+
+>  　　Animations can add visual cues that notify users about what's going on in your app. They are especially useful when the UI changes state, such as when new content loads or new actions become available. Animations also add a polished look to your app, which gives it a higher quality look and feel.
+
+简单来说，动画就两个作用：
+1. 添加视觉提示，以通知用户应用程序中发生的事情。 当UI更改状态时，例如新内容加载或某些操作可用时，它们特别有用。 
+1. 为您的应用程序增添优美的外观，从而使其具有更高质量的外观。
+
 
 Android包含不同的动画API，具体取决于您想要的动画类型.
 
