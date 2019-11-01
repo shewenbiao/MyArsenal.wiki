@@ -30,6 +30,7 @@
 * <a href="#25">25. java.lang.SecurityException: !@Too many alarms (500) registered from uid 10187</a>
 * <a href="#26">26. java.lang.RuntimeException: Using WebView from more than one process at once with the same data directory is not supported</a>
 * <a href="https://github.com/shewenbiao/MyArsenal/wiki/Android%E5%A6%82%E4%BD%95%E5%8A%A8%E6%80%81%E6%9B%B4%E6%8D%A2%E6%A1%8C%E9%9D%A2%E5%9B%BE%E6%A0%87(%E5%B7%A8%E5%9D%91)">27. 采用activity-alias方式实现动态更换桌面图标会导致在９．０手机上应用不会出现在recents列表里</a>
+* <a href="#28">28. AndroidStudio SSL peer shut down incorrectly 问题</a>
 
 # Topic
 ## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
@@ -931,3 +932,32 @@ public static String getCurrentProcessName(Context context) {
         return "";
     }
 ```
+
+## <a name="28">28. AndroidStudio SSL peer shut down incorrectly 问题</a>
+AndroidStudio 编译时如果出现 SSL peer shut down incorrectly 问题或者某些jar包下载不下来，一般是因为墙的原因导致的。这时候需要配置镜像来解决这个问题。（为了提高jar包的下载速度也可以配置）配置的方法就是在根build.gradle中添加镜像仓库，一般我们选择阿里的 http://maven.aliyun.com/nexus/content/groups/public/ 完整的如下所示:
+```java
+buildscript {
+
+    repositories {
+        google()
+        maven { url 'http://maven.aliyun.com/nexus/content/groups/public/' }
+        jcenter()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:3.2.1'
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        maven { url 'http://maven.aliyun.com/nexus/content/groups/public/' }
+        jcenter()
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}
+```
+**注意:** 要将jcenter放到最后一个，因为它就是那个下载慢，或者报错的罪魁祸首
