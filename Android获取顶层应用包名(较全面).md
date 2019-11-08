@@ -105,7 +105,7 @@ private void openUsageAccessSetting() {
 ```
 3. 该方法在某些5.0设备上(比如LG3)获取不到顶层应用包名.
 
-## android5.0上:
+## android5.0上
 ```java
 private static String getTopAppInApi21(Context context) {
         int num;
@@ -162,7 +162,7 @@ private static String getTopAppInApi21(Context context) {
 ```
 注: 该方法在某些5.0设备上获取不到顶层应用包名
 
-## 整合方法
+## 最终整合方法
 ```java
 public static String getTopAppPackageName(Context context) {
         try {
