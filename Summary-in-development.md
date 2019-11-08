@@ -31,6 +31,7 @@
 * <a href="#26">26. java.lang.RuntimeException: Using WebView from more than one process at once with the same data directory is not supported</a>
 * <a href="https://github.com/shewenbiao/MyArsenal/wiki/Android%E5%A6%82%E4%BD%95%E5%8A%A8%E6%80%81%E6%9B%B4%E6%8D%A2%E6%A1%8C%E9%9D%A2%E5%9B%BE%E6%A0%87(%E5%B7%A8%E5%9D%91)">27. 采用activity-alias方式实现动态更换桌面图标会导致在９．０手机上应用不会出现在recents列表里</a>
 * <a href="#28">28. AndroidStudio SSL peer shut down incorrectly 问题</a>
+* <a href="https://github.com/shewenbiao/MyArsenal/wiki/Android%E8%8E%B7%E5%8F%96%E9%A1%B6%E5%B1%82%E5%BA%94%E7%94%A8%E5%8C%85%E5%90%8D(%E8%BE%83%E5%85%A8%E9%9D%A2)">29. Android获取顶层应用包名(较全面)</a>
 
 # Topic
 ## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
