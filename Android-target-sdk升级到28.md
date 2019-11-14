@@ -76,7 +76,23 @@
 
 隐私政策和服务条款页面访问的是Http请求，而Android 9.0的系统上面默认所有Http的请求都被阻止了。
 
-**解决办法：**　在AnroidManifest.xml中的application显示设置`<application android:usesCleartextTraffic="true">`
+**解决办法一：**　在AnroidManifest.xml中的application标签显示设置`<application android:usesCleartextTraffic="true">`
+
+**解决办法二：** 在AnroidManifest.xml中的application标签显示设置`<application android:networkSecurityConfig="@xml/network_security_config">`
+,在xml目录下创建network_security_config.xml文件, 内容如下:
+```java
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true"/>
+
+    <!--for facebook audiences(android>=9.0)start -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">127.0.0.1</domain>
+    </domain-config>
+    <!--for facebook audiences(android>=9.0) end -->
+
+</network-security-config>
+```
 
 ### <a name="1.4">1.4 有的Lottie动画出现java.lang.IllegalArgumentException: Invalid Layer Save Flag - only ALL_SAVE_FLAGS is allowed,该错误在Lottie github项目的issue上有（https://github.com/airbnb/lottie-android/issues/802）</a>
 **解决办法：**　将Lottie版本升级到2.7.0
