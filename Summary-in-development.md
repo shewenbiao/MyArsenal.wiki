@@ -33,6 +33,7 @@
 * <a href="#28">28. AndroidStudio SSL peer shut down incorrectly 问题</a>
 * <a href="https://github.com/shewenbiao/MyArsenal/wiki/Android%E8%8E%B7%E5%8F%96%E9%A1%B6%E5%B1%82%E5%BA%94%E7%94%A8%E5%8C%85%E5%90%8D(%E8%BE%83%E5%85%A8%E9%9D%A2)">29. Android获取顶层应用包名(较全面)</a>
 * <a href="#30">30. Android模拟器安装apk报错Failure [INSTALL_FAILED_DEXOPT]</a>
+* <a href="#31">31. Vibrate crash on SamSung(android 8.1.0) mobile.</a>
 
 # Topic
 ## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
@@ -967,3 +968,22 @@ task clean(type: Delete) {
 ## <a name="30">30. Android模拟器安装apk报错Failure [INSTALL_FAILED_DEXOPT]</a>
 ### References
 https://blog.csdn.net/lhg1714538808/article/details/97886283
+
+## <a name="31">31. Vibrate crash on SamSung(android 8.1.0) mobile.</a>
+
+调用Vibrator的vibrate()方法在SamSung(android 8.1.0)上会出现空指针异常, 具体log如下所示:
+
+```java
+java.lang.NullPointerException: Attempt to read from field 'android.os.VibrationEffect com.android.server.VibratorService$Vibration.mEffect' on a null object reference
+    at android.os.Parcel.readException(Parcel.java:2035)
+    at android.os.Parcel.readException(Parcel.java:1975)
+    at android.os.IVibratorService$Stub$Proxy.vibrate(IVibratorService.java:292)
+    at android.os.SystemVibrator.vibrate(SystemVibrator.java:81)
+    at android.os.Vibrator.vibrate(Vibrator.java:191)
+    at android.os.Vibrator.vibrate(Vibrator.java:110)
+    at android.os.Vibrator.vibrate(Vibrator.java:89)
+```
+解决方法: 使用try catch
+
+### References
+https://www.badlogicgames.com/forum/viewtopic.php?f=11&t=28507
