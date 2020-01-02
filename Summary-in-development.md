@@ -824,7 +824,8 @@ Lottie版本：v2.5.4
         return false;
     }
 ```
-通过以下方法跳到start in background权限的授予页面
+通过以下方法跳到start in background权限的授予页面（**注意：** 虽然在小米上start in background和floatwindow权限是在一个页面，但不能直接通过overlay的intent去启动start in background权限页面，因为在红米手机上，通过overlay intent去启动会打开一个只有ovlay权限的页面，而不会打开既有start in background又有floatwindow权限的页面）
+
 ```java
 public static void openBackgroundSettingsInXiaomi(Context context) {
         try {
