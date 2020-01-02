@@ -824,7 +824,7 @@ Lottie版本：v2.5.4
         return false;
     }
 ```
-通过以下方法跳到start in background权限的授予页面（小米的有些机型start in background权限授予界面是单独的一个页面，有的是在应用详情页的权限页面里）
+通过以下方法跳到start in background权限的授予页面
 ```java
 public static void openBackgroundSettingsInXiaomi(Context context) {
         try {
