@@ -799,11 +799,10 @@ Lottie版本：v2.5.4
 
 可恨的是完全没有进行对用户通知，默默得就给小米手机系统增加了这么一个权限，而且居然不升级系统情况下也加了这么个权限
 
-最可恨的是开发者没有办法检查到这个权限从而建议用户手动打开．可恨可恨呐!!!
+**最近更新(2020-01-02):** 
 
-看着好多人在MIUI论坛上吐槽也算是一种安慰吧
+在小米手机上可以通过以下方法来检测是否开启了后台启动页面权限
 
-**最近更新(2019-08-29):** 在小米手机上可以通过以下方法来检测是否开启了后台启动页面权限
 ```java
     public static boolean canBackgroundStart(Context context) {
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.KITKAT) {
@@ -823,6 +822,29 @@ Lottie版本：v2.5.4
             }
         }
         return false;
+    }
+```
+通过以下方法跳到start in background权限的授予页面（小米的有些机型start in background权限授予界面是单独的一个页面，有的是在应用详情页的权限页面里）
+```java
+public static void openBackgroundSettingsInXiaomi(Context context) {
+        try {
+            Intent intent = new Intent();
+            intent.setAction("miui.intent.action.APP_PERM_EDITOR");
+            intent.addCategory(Intent.CATEGORY_DEFAULT);
+            intent.putExtra("extra_pkgname", BuildConfig.APPLICATION_ID);
+            context.startActivity(intent);
+        } catch (Exception e) {
+            try {
+                Intent intent = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + 
+                BuildConfig.APPLICATION_ID));
+                context.startActivity(intent);
+            } catch (Exception e2) {
+                Intent intent = new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                Uri uri = Uri.fromParts("package", BuildConfig.APPLICATION_ID, null);
+                intent.setData(uri);
+                context.startActivity(intent);
+            }
+        }
     }
 ```
 
