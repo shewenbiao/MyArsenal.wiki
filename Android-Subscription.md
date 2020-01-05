@@ -79,6 +79,11 @@ https://stackoverflow.com/questions/47777955/in-app-purchase-error-while-retriev
 
 https://stackoverflow.com/questions/13117081/the-item-you-requested-is-not-available-for-purchase
 
+**4.1.3 问题三：**
+
+![subscription_problem3](https://github.com/shewenbiao/MyArsenal/blob/master/IMG_0780(20200105-231207).JPG)
+
+**原因：** 用来购买的账号不是测试账号并且应用版本号高于线上版本
 
 
  
