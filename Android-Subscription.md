@@ -81,7 +81,7 @@ https://stackoverflow.com/questions/13117081/the-item-you-requested-is-not-avail
 
 **4.1.3 问题三：**
 
-![subscription_problem3](https://github.com/shewenbiao/MyArsenal/blob/master/IMG_0780(20200105-231207).JPG)
+![subscription_problem3](https://github.com/shewenbiao/MyArsenal/blob/master/subscription_problem3_2020-01-05%20%E4%B8%8B%E5%8D%8811.24.05.png)
 
 **原因：** 用来购买的账号不是测试账号并且应用版本号高于线上版本
 
