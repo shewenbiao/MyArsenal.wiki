@@ -5,7 +5,7 @@
        应用名需要注意不同语言下的翻译以及不同语言下和应用名相关的字符串翻译
 ### 3. 签名证书
 ### 4. google-service.json
-### ５. firebase配置
+### 5. firebase remote config配置
 ### 6. UI改动
 ### 7. 隐私政策和服务条款
 ### 8. 反馈邮箱
