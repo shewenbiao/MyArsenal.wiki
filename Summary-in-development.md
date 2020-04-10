@@ -34,6 +34,7 @@
 * <a href="https://github.com/shewenbiao/MyArsenal/wiki/Android%E8%8E%B7%E5%8F%96%E9%A1%B6%E5%B1%82%E5%BA%94%E7%94%A8%E5%8C%85%E5%90%8D(%E8%BE%83%E5%85%A8%E9%9D%A2)">29. Android获取顶层应用包名(较全面)</a>
 * <a href="#30">30. Android模拟器安装apk报错Failure [INSTALL_FAILED_DEXOPT]</a>
 * <a href="#31">31. Vibrate API crash on SamSung(android 8.1.0) mobile.</a>
+* <a href="https://www.cnblogs.com/yongdaimi/p/11496284.html">32. Android Studio 3.5后格式化布局代码时错乱</a>
 
 # Topic
 ## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
