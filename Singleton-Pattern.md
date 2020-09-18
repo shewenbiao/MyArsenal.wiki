@@ -1,6 +1,7 @@
 # 单例的各种写法以及双重检查的问题
 
 ## 一、懒汉式，线程不安全
+**java写法**
 ```java
 public class Singleton {  
     private static Singleton instance;  
@@ -14,9 +15,31 @@ public class Singleton {
     }  
 }  
 ```
+
+**Kotlin写法**
+```kt
+class Singleton private constructor() {
+
+    companion object {
+        private var instance: Singleton? = null
+            get() {
+                if (field == null) {
+                    field = Singleton()
+                }
+                return field
+            }
+
+        fun get(): Singleton {
+            //这里不用getInstance作为为方法名，是因为在伴生对象声明时，内部已有getInstance方法
+            return instance!!
+        }
+    }
+}
+```
 具有Lazy-Loading，但是多线程下不安全
 
 ## 二、懒汉式，线程安全
+**java写法**
 ```java
 public class Singleton {  
     private static Singleton instance;  
@@ -29,7 +52,28 @@ public class Singleton {
     }  
 }  
 ```
+**Kotlin写法**
+```kt
+class Singleton private constructor() {
+
+    companion object {
+        private var instance: Singleton? = null
+            get() {
+                if (field == null) {
+                    field = Singleton()
+                }
+                return field
+            }
+
+        @Synchronized
+        fun get(): Singleton {
+            return instance!!
+        }
+    }
+}
+```
 ## 三、饿汉式
+**java写法**
 ```java
 public class Singleton {  
     private static Singleton instance = new Singleton();  
@@ -39,6 +83,10 @@ public class Singleton {
     }  
 }  
 ```
+**Kotlin写法**
+```kt
+object Singleton
+```
 基于classloder机制避免了多线程的同步问题，让instance实例在类装载时就实例化
 
 缺点：
@@ -47,6 +95,7 @@ public class Singleton {
 2. 如果instance的创建需要依赖参数或者是配置文件，将无法使用
 
 ## 四、静态内部类
+**java写法**
 ```java
 public class Singleton {  
     private static class SingletonHolder {  
@@ -59,9 +108,23 @@ public class Singleton {
 } 
 ``` 
 
+**Kotlin写法**
+```kt
+class Singleton private constructor() {
+    companion object {
+        val instance = SingletonHolder.holder
+    }
+
+    private object SingletonHolder {
+        val holder = Singleton()
+    }
+}
+```
+
 这种方式同样利用了classloder的机制来保证初始化instance时只有一个线程，但是这种也是有Lazy-Loading的效果的，因为SingletonHolder类没有被主动使用，只有显示通过调用getInstance方法时，才会显示装载SingletonHolder类，从而实例化instance
 
 ## 五、双重检查
+**java写法**
 ```java
 public class Singleton {  
     private volatile static Singleton singleton;  
@@ -105,6 +168,18 @@ volatile可以禁止指令重排序优化。也就是说，在 volatile 变量�
     volatile写操作一定先行于volatile的读操作
 
 比如上面的例子，当singleton加上了volatile之后，new Singleton()是一个写操作，所以执行完 1-2-3 之后或者 1-3-2 之后，不存在执行到 1-3 然后取到值的情况，这样就是一个安全的单例了
+
+**Kotlin写法**
+```kt
+class Singleton private constructor() {
+
+    companion object {
+        val instance: Singleton by lazy(mode = LazyThreadSafetyMode.SYNCHRONIZED) {
+            Singleton()
+        }
+    }
+}
+```
 
 ## 六、最简单，最好的单例：枚举
 ```java
