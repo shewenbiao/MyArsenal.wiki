@@ -7,3 +7,9 @@
 1. https://www.jianshu.com/p/dd01580743e7
 1. https://blog.csdn.net/lingbulei/article/details/79452514
 1. https://blog.csdn.net/u012124438/article/details/53141113
+
+**微信保活相关文章**
+
+1. [WeChat Android client background keep-alive experience sharing](https://www.programmersought.com/article/95811234712/)
+2. [微信团队原创分享：Android版微信后台保活实战分享(进程保活篇)](http://www.52im.net/thread-210-1-1.html)
+3. [微信团队原创分享：Android版微信后台保活实战分享(网络保活篇)](http://www.52im.net/thread-209-1-1.html)
