@@ -7,11 +7,20 @@
 该文章摘录于官方文档[Android8.0行为变更](https://developer.android.google.cn/about/versions/oreo/android-8.0-changes)，以下只罗列了几个比较重要且适用于大部分项目的变更
    
 1. <a href="#11">针对所有Target API级别的应用</a> 
+    * <a href="#111">后台执行限制</a>
+    * <a href="#112">Android 后台位置限制</a>
+    * <a href="#113">应用快捷键</a>
+    * <a href="#114">提醒窗口</a>
 1. <a href="#12">针对Target API=28级别的应用</a>
+    * <a href="#121">提醒窗口</a>
+    * <a href="#122">安全性</a>
+    * <a href="#123">帐号访问和可检测性</a>
+    * <a href="#124">隐私</a>
+    * <a href="#125">权限</a>
 
 ### <a name="11">针对所有Target API级别的应用</a>
 
-**后台执行限制**
+**<a name="111">后台执行限制</a>**
 
 Android 8.0 为提高电池续航时间而引入的变更之一是，当您的应用进入已缓存状态时，如果没有活动的组件，系统将解除应用具有的所有唤醒锁。
 
@@ -26,7 +35,7 @@ Android 8.0 还对特定函数做出了以下变更：
 新的 `Context.startForegroundService()` 函数将启动一个前台服务。现在，即使应用在后台运行，系统也允许其调用 `Context.startForegroundService()`。不过，应用必须在创建服务后的五秒内调用该服务的 [startForeground()](https://developer.android.google.cn/reference/android/app/Service#startForeground(int,%20android.app.Notification)) 函数。
 如需了解详细信息，请参阅[后台执行限制](https://developer.android.google.cn/preview/features/background)。
 
-**Android 后台位置限制**
+**<a name="112">Android 后台位置限制</a>**
 
 为节约电池电量、保持良好的用户体验和确保系统健康运行，在运行 Android 8.0 的设备上使用后台应用时，降低了后台应用接收位置更新的频率。此行为变更会影响包括 Google Play 服务在内的所有接收位置更新的应用。
 
@@ -46,7 +55,7 @@ Android 8.0 还对特定函数做出了以下变更：
 
 如需了解此类变更的详细信息，请参阅[后台位置限制](https://developer.android.google.cn/preview/features/background-location-limits)。
 
-**应用快捷键**
+**<a name="113">应用快捷键</a>**
 
 Android 8.0 对应用快捷方式做出了以下变更：
 
@@ -57,7 +66,7 @@ Android 8.0 对应用快捷方式做出了以下变更：
 
 如需了解有关应用快捷方式变更的更多信息，请参阅[固定快捷方式和微件预览功能指南](https://developer.android.google.cn/preview/features/pinning-shortcuts-widgets)。
 
-**提醒窗口**
+**<a name="114">提醒窗口</a>**
 
 如果应用使用 [SYSTEM_ALERT_WINDOW](https://developer.android.google.cn/reference/android/Manifest.permission#SYSTEM_ALERT_WINDOW) 权限并且尝试使用以下窗口类型之一来在其他应用和系统窗口上方显示提醒窗口：
 
@@ -75,7 +84,7 @@ Android 8.0 对应用快捷方式做出了以下变更：
 ### <a name="12">针对Target API=26级别的应用</a>
 这些行为变更专门应用于针对 O 平台或更高平台版本的应用。针对 Android 8.0 或更高平台版本进行编译，或将 targetSdkVersion 设为 Android 8.0 或更高版本的应用开发者必须修改其应用以正确支持这些行为（如果适用）。
 
-**提醒窗口**
+**<a name="121">提醒窗口</a>**
 
 使用 [SYSTEM_ALERT_WINDOW](https://developer.android.google.cn/reference/android/Manifest.permission#SYSTEM_ALERT_WINDOW) 权限的应用无法再使用以下窗口类型来在其他应用和系统窗口上方显示提醒窗口：
 
@@ -93,13 +102,13 @@ Android 8.0 对应用快捷方式做出了以下变更：
 * 系统可以移动使用 `TYPE_APPLICATION_OVERLAY` 窗口类型的窗口或调整其大小，以改善屏幕显示效果。
 * 通过打开通知栏，用户可以访问设置来阻止应用显示使用 `TYPE_APPLICATION_OVERLAY` 窗口类型显示的提醒窗口。
 
-**安全性**
+**<a name="122">安全性</a>**
 
 如果您的应用的网络安全性配置[选择退出](https://developer.android.google.cn/training/articles/security-config#CleartextTrafficPermitted)对明文流量的支持，那么您的应用的 [WebView](https://developer.android.google.cn/reference/android/webkit/WebView) 对象无法通过 HTTP 访问网站。每个 WebView 对象必须转而使用 HTTPS。
 
 有关提升应用安全性的其他准则，请参阅面向 [Android 开发者的安全性](https://developer.android.google.cn/topic/security)。
 
-**帐号访问和可检测性**
+**<a name="123">帐号访问和可检测性</a>**
 
 除非身份验证器拥有用户帐号或用户授予访问权限，否则，应用将无法再访问用户帐号。仅拥有 [GET_ACCOUNTS](https://developer.android.google.cn/reference/android/Manifest.permission#GET_ACCOUNTS) 权限尚不足以访问用户帐号。要获得帐号访问权限，应用应使用 [AccountManager.newChooseAccountIntent()](https://developer.android.google.cn/reference/android/accounts/AccountManager#newChooseAccountIntent(android.accounts.Account,%20java.util.List%3Candroid.accounts.Account%3E,%20java.lang.String[],%20java.lang.String,%20java.lang.String,%20java.lang.String[],%20android.os.Bundle)) 或特定于身份验证器的函数。获得帐号访问权限后，应用可以调用 [AccountManager.getAccounts()](https://developer.android.google.cn/reference/android/accounts/AccountManager#getAccounts()) 来访问帐号。
 
@@ -107,7 +116,7 @@ Android 8.0 已弃用 [LOGIN_ACCOUNTS_CHANGED_ACTION](https://developer.android.
 
 有关新增 API 和增加的帐号访问和可检测性函数的信息，请参阅此文档的“新增 API”部分中的[帐号访问和可检测性](https://developer.android.google.cn/preview/api-overview#naa)。
 
-**隐私性**
+**<a name="124">隐私性</a>**
 
 以下变更影响 Android 8.0 的隐私性。
 
@@ -116,7 +125,7 @@ Android 8.0 已弃用 [LOGIN_ACCOUNTS_CHANGED_ACTION](https://developer.android.
 * Build.SERIAL 已弃用。需要知道硬件序列号的应用应改为使用新的 [Build.getSerial()](https://developer.android.google.cn/reference/android/os/Build#getSerial()) 函数，该函数要求具有 READ_PHONE_STATE 权限。
 * [LauncherApps](https://developer.android.google.cn/reference/android/content/pm/LauncherApps) API 不再允许工作资料应用获取有关主个人资料的信息。当某个用户在托管配置文件中时，LauncherApps API 的行为就像同一配置文件组的其他配置文件中未安装任何应用一样。和之前一样，尝试访问无关联的个人资料会引发 SecurityExceptions。
 
-**权限**
+**<a name="125">权限</a>**
 
 在 Android 8.0 之前，如果应用在运行时请求权限并且被授予该权限，系统会错误地将属于同一权限组并且在清单中注册的其他权限也一起授予应用。
 
