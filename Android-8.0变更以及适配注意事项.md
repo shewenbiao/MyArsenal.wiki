@@ -134,4 +134,15 @@ Android 8.0 已弃用 [LOGIN_ACCOUNTS_CHANGED_ACTION](https://developer.android.
 例如，假设某个应用在其清单中列出 [READ_EXTERNAL_STORAGE](https://developer.android.google.cn/reference/android/Manifest.permission#READ_EXTERNAL_STORAGE) 和 [WRITE_EXTERNAL_STORAGE](https://developer.android.google.cn/reference/android/Manifest.permission#WRITE_EXTERNAL_STORAGE)。应用请求 READ_EXTERNAL_STORAGE，并且用户授予了该权限。如果该应用针对的是 API 级别 24 或更低级别，系统还会同时授予 WRITE_EXTERNAL_STORAGE，因为该权限也属于同一 STORAGE 权限组并且也在清单中注册过。如果该应用针对的是 Android 8.0，则系统此时仅会授予 READ_EXTERNAL_STORAGE；不过，如果该应用后来又请求 WRITE_EXTERNAL_STORAGE，则系统会立即授予该权限，而不会提示用户。
 
 ## 二. <a name="2">targetSdkVersion升级到26适配</a>
+* Android8.0上后台Service限制
+* Android8.0上后台Broadcast限制
+* Android8.0上System Alert Window显示
+* Android8.0上Notification显示
+* Android>=7.0上文件分享
+* Android>=6.0上Runtime Permissions
+* 设置静音模式
+* 安装apk文件
+* 获取来电号码
+
+### Reference
 https://github.com/shewenbiao/MyArsenal/wiki/Summary-in-development#5
