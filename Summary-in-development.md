@@ -35,6 +35,7 @@
 * <a href="#30">30. Android模拟器安装apk报错Failure [INSTALL_FAILED_DEXOPT]</a>
 * <a href="#31">31. Vibrate API crash on SamSung(android 8.1.0) mobile.</a>
 * <a href="https://www.cnblogs.com/yongdaimi/p/11496284.html">32. Android Studio 3.5后格式化布局代码时错乱</a>
+* <a href="#33">33. RecyclerView调用 notifyDataSetChanged()后导致item上的图片闪烁</a>
 
 # Topic
 ## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
@@ -1011,3 +1012,16 @@ java.lang.NullPointerException: Attempt to read from field 'android.os.Vibration
 
 ### References
 https://www.badlogicgames.com/forum/viewtopic.php?f=11&t=28507
+
+## <a name="33">33. RecyclerView调用 notifyDataSetChanged()后导致item上的图片闪烁</a>
+RecyclerView调用 notifyDataSetChanged()刷新列表会导致item上的图片闪烁（图片重新加载导致），为了使 url 没变的 ImageView 不重新加载，我们可以用 
+
+`setHasStableIds(true);`
+
+使用这个，相当于给ImageView加了一个tag，tag不变的话，不用重新加载图片。但是加了这句话，会使得列表的数据项重复！！我们需要在我们的Adapter里面重写 getItemId就好了。
+```java
+@Override
+public long getItemId(int position) {
+    return position;
+}
+```
