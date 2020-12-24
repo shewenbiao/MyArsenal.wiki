@@ -36,6 +36,7 @@
 * <a href="#31">31. Vibrate API crash on SamSung(android 8.1.0) mobile.</a>
 * <a href="https://www.cnblogs.com/yongdaimi/p/11496284.html">32. Android Studio 3.5后格式化布局代码时错乱</a>
 * <a href="#33">33. RecyclerView调用 notifyDataSetChanged()后导致item上的图片闪烁</a>
+* <a href="#34">34. Html.fromHtml忽视\n符号问题</a>
 
 # Topic
 ## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
@@ -1024,4 +1025,10 @@ RecyclerView调用 notifyDataSetChanged()刷新列表会导致item上的图片�
 public long getItemId(int position) {
     return position;
 }
+```
+## <a name="34">34. Html.fromHtml忽视\n符号问题</a>
+解决方法：用\<br/>替换\n，然后再用Html.fromHtml处理。如下所示：
+```java
+Spanned str = Html.fromHtml(message.replace("\n","<br />"));
+textView.setText(str);
 ```
