@@ -37,6 +37,7 @@
 * <a href="https://www.cnblogs.com/yongdaimi/p/11496284.html">32. Android Studio 3.5后格式化布局代码时错乱</a>
 * <a href="#33">33. RecyclerView调用 notifyDataSetChanged()后导致item上的图片闪烁</a>
 * <a href="#34">34. Html.fromHtml忽视\n符号问题</a>
+* <a href="#35">35. 一条SMS最大字符数</a>
 
 # Topic
 ## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
@@ -1031,4 +1032,48 @@ public long getItemId(int position) {
 ```java
 Spanned str = Html.fromHtml(message.replace("\n","<br />"));
 textView.setText(str);
+```
+## <a name="35">35. 一条SMS最大字符数</a>
+```java
+android\frameworks\opt\telephony中
+
+com.android.internal.telephony.gsm.SmsMessage
+
+编码——>ENCODING_7BIT
+/** The maximum number of payload septets per message */
+public static final int MAX_USER_DATA_SEPTETS = 160;  //单条信息160个字节（ASCII码对应的纯英文字符）
+
+/**
+ * The maximum number of payload septets per message if a user data header
+ * is present.  This assumes the header only contains the
+ * CONCATENATED_8_BIT_REFERENCE element.
+ */
+public static final int MAX_USER_DATA_SEPTETS_WITH_HEADER = 153;//对于ASCII码对应的纯英文字符，长短信中每条短信的长度为153字节，7字节标记分页信息等协议
+
+对于纯英文，1字符占用1字节
+所以相当于第一条160个字符
+第二条160-7-7=146个字符（第一条信息的协议信息也占用了第二条的长度）
+第三条及以上，160-7=153个字符。
+-----------------------------------------------------------------------
+
+编码——>ENCODING_16BIT (处理包含中文等非ASSICC码字符的短信)
+/** The maximum number of payload bytes per message */
+public static final int MAX_USER_DATA_BYTES = 140;//单条信息140个字节（包含中文等非ASCII码字符的信息）
+
+
+/**
+ * The maximum number of payload bytes per message if a user data header
+ * is present.  This assumes the header only contains the
+ * CONCATENATED_8_BIT_REFERENCE element.
+ */
+public static final int MAX_USER_DATA_BYTES_WITH_HEADER = 134;//包含中文等非ASCII码字符的信息，长短信每条最大长度为140-6=134字节，6个字节用于标记分页信息
+
+对于包含中文字符的信息，1字符占用2字节，140/2=70, 134/2=67,  6/2=3
+所以相当于第一条70个字符
+第二条70-3-3=64字符（第一条信息的分页信息也占用了第二条的长度）
+第三条及以上70-3=67字符。
+ 
+参考文档： 
+长短信组织结构。UDH（user data header）
+http://wenku.baidu.com/link?url=ksdB3TkIqKdm7tASZWqmZ8BJcUDbTbVw5FDWButs8pDlEM0ZuiJ7z36Z6lQDqZBA9vI-_XE1UWBvkRzQdeCY6wfK8labQsqIkZgQAZ7sZnK
 ```
