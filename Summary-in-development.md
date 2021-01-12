@@ -38,6 +38,7 @@
 * <a href="#33">33. RecyclerView调用 notifyDataSetChanged()后导致item上的图片闪烁</a>
 * <a href="#34">34. Html.fromHtml忽视\n符号问题</a>
 * <a href="#35">35. 一条SMS最大字符数</a>
+* <a href="#36">36. RecyclerView局部刷新无效问题</a>
 
 # Topic
 ## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
@@ -1077,3 +1078,18 @@ public static final int MAX_USER_DATA_BYTES_WITH_HEADER = 134;//包含中文等�
 长短信组织结构。UDH（user data header）
 http://wenku.baidu.com/link?url=ksdB3TkIqKdm7tASZWqmZ8BJcUDbTbVw5FDWButs8pDlEM0ZuiJ7z36Z6lQDqZBA9vI-_XE1UWBvkRzQdeCY6wfK8labQsqIkZgQAZ7sZnK
 ```
+## <a name="36">36. RecyclerView局部刷新无效问题</a>
+RecyclerView 通过`adapter.notifyItemRangeChanged(int positionStart, int itemCount, @Nullable Object payload)`或者`adapter.notifyItemChanged(int position, @Nullable Object payload)`，可以实现局部刷新列表中某个条目中的一小部分ui, adapter需重写下面的方法，并在方法里实现局部刷新：
+```java
+    @Override
+    public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position, @NonNull List<Object> payloads) {
+    
+        if (payloads != null && !payloads.isEmpty()) {
+            //局部刷新, 根据payloads里的数据做相应处理
+           
+        } else {
+            super.onBindViewHolder(holder, position, payloads);
+        }
+    }
+```
+**注意**：需设置recyclerView.setItemAnimator(null);如果不将ItemAnimator设置为null，局部刷新操作虽然生效，但会同时刷新整个列表。
