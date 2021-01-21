@@ -39,6 +39,7 @@
 * <a href="#34">34. Html.fromHtml忽视\n符号问题</a>
 * <a href="#35">35. 一条SMS最大字符数</a>
 * <a href="#36">36. RecyclerView局部刷新无效问题</a>
+* <a href="#37">37. Toolbar标题与返回键之间的间距过大问题</a>
 
 # Topic
 ## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
@@ -1093,3 +1094,9 @@ RecyclerView 通过`adapter.notifyItemRangeChanged(int positionStart, int itemCo
     }
 ```
 **注意**：需设置recyclerView.setItemAnimator(null);如果不将ItemAnimator设置为null，局部刷新操作虽然生效，但会同时刷新整个列表。
+
+## <a name="37">37. Toolbar标题与返回键之间的间距过大问题</a>
+解决方式：设置属性`app:contentInsetStartWithNavigation="0dp"`
+
+### References
+https://blog.csdn.net/jingbin_/article/details/79146189
