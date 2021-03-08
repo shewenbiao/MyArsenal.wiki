@@ -1,6 +1,7 @@
 ## List
 * <a href="#1">1.Mac “'chromedriver' executable needs to be in PATH”</a>
 * <a href="#2">2.selenium.common.exceptions.WebDriverException: Message: unknown error: failed to change window state to maximized, current state is normal</a>
+* <a href="#3">3.Selenium Compound class names not permitted</a>
 
 ## <a name="1">1.Mac “'chromedriver' executable needs to be in PATH”</a>
 参考https://blog.csdn.net/tymatlab/article/details/78649727
@@ -31,3 +32,6 @@ Download the driver from
 And place it to your path.
 
 参考：https://stackoverflow.com/questions/52883098/webdriverexception-unknown-error-failed-to-change-window-state-to-maximized-c
+
+## <a name="3">3.Selenium Compound class names not permitted</a>
+参考：https://stackoverflow.com/questions/37771604/selenium-compound-class-names-not-permitted
