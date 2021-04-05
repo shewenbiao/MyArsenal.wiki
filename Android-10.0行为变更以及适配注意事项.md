@@ -39,7 +39,9 @@
 * <a href="#1112">保护 USB 设备序列号</a>
 * <a href="#1113">限制对屏幕内容的访问</a>
 
-Android官网链接：https://developer.android.google.cn/about/versions/10/behavior-changes-all
+Android官网链接：
+1. https://developer.android.google.cn/about/versions/10/behavior-changes-all
+1. https://developer.android.google.cn/about/versions/10/privacy
 
 #### <a name="111">1.Go 设备上的 SYSTEM_ALERT_WINDOW</a>
 在 Android 10（Go 版本）设备上运行的应用无法获得 SYSTEM_ALERT_WINDOW 权限。这是因为绘制叠加层窗口会使用过多的内存，这对低内存 Android 设备的性能十分有害。
@@ -109,6 +111,10 @@ Android 10 对 java.util.zip 软件包（用于处理 ZIP 文件）中的类进�
 * <a href="#122">对启用和停用 WLAN 实施了限制</a>
 * <a href="#123">一些电话 API、蓝牙 API 和 WLAN API 需要精确位置权限</a>
 
+Android官网链接：
+1. https://developer.android.google.cn/about/versions/10/behavior-changes-10
+1. https://developer.android.google.cn/about/versions/10/privacy
+
 #### <a name="121">1.外部存储访问权限范围限定为应用文件和媒体</a>
 默认情况下，对于以 Android 10 及更高版本为目标平台的应用，其访问权限范围限定为外部存储，即分区存储。此类应用可以查看外部存储设备内以下类型的文件，无需请求任何与存储相关的用户权限：
 * 特定于应用的目录中的文件（使用 [getExternalFilesDir()](https://developer.android.google.cn/reference/android/content/Context#getExternalFilesDir(java.lang.String)) 访问）。
@@ -128,6 +134,10 @@ Android 10 对 java.util.zip 软件包（用于处理 ZIP 文件）中的类进�
 ### <a name="21">1.访问外部存储</a>
 在AndroidManifest.xml的application标签下声明requestLegacyExternalStorage=true
 ### <a name="22">2.后台启动Activity</a>
+和target无关
+
 有功能涉及到后台启动Activity的话，需要申请SYSTEM_ALERT_WINDOW权限
 ### <a name="23">3.访问设备序列号和 IMEI </a>
+和target无关
+
 访问设备序列号或 IMEI 的应用, 可以使用用户可以重置的标识符（[唯一标识符的最佳做法](https://developer.android.google.cn/training/articles/user-data-ids)）
