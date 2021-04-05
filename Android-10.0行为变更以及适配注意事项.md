@@ -39,7 +39,7 @@
 * <a href="#1112">保护 USB 设备序列号</a>
 * <a href="#1113">限制对屏幕内容的访问</a>
 
-Android官网链接：
+Android官网原文链接：
 1. https://developer.android.google.cn/about/versions/10/behavior-changes-all
 1. https://developer.android.google.cn/about/versions/10/privacy
 
@@ -111,7 +111,7 @@ Android 10 对 java.util.zip 软件包（用于处理 ZIP 文件）中的类进�
 * <a href="#122">对启用和停用 WLAN 实施了限制</a>
 * <a href="#123">一些电话 API、蓝牙 API 和 WLAN API 需要精确位置权限</a>
 
-Android官网链接：
+Android官网原文链接：
 1. https://developer.android.google.cn/about/versions/10/behavior-changes-10
 1. https://developer.android.google.cn/about/versions/10/privacy
 
