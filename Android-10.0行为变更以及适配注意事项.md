@@ -134,10 +134,10 @@ Android官网原文链接：
 ### <a name="21">1.访问外部存储</a>
 在AndroidManifest.xml的application标签下声明requestLegacyExternalStorage=true
 ### <a name="22">2.后台启动Activity</a>
-和target无关
+和targetSdk版本无关
 
 有功能涉及到后台启动Activity的话，需要申请SYSTEM_ALERT_WINDOW权限
 ### <a name="23">3.访问设备序列号和 IMEI </a>
-和target无关
+和targetSdk版本无关
 
 访问设备序列号或 IMEI 的应用, 可以使用用户可以重置的标识符（[唯一标识符的最佳做法](https://developer.android.google.cn/training/articles/user-data-ids)）
