@@ -1,13 +1,13 @@
 ## 1.Cleaner项目target从26升级到28遇到的问题
 ### List
-* <a href="#1.1">1.1 在９．０上出现`java.lang.SecurityException: Permission Denial: startForeground from pid=32221, uid=10642 requires android.permission.FOREGROUND_SERVICE`</a>
+* <a href="#1.1">1.1 在9.0上出现`java.lang.SecurityException: Permission Denial: startForeground from pid=32221, uid=10642 requires android.permission.FOREGROUND_SERVICE`</a>
 * <a href="#1.2">1.2 在android 8.0上会出现java.lang.IllegalStateException: Only fullscreen opaque activities can request orientation</a>
 * <a href="#1.3">1.3 在Android 9.0上，隐私政策和服务条款页面打不开(webview显示的错误是net::ERR_CLEARTEXT_NOT_PERMITTED)</a>
 * <a href="#1.4">1.４ 有的Lottie动画出现java.lang.IllegalArgumentException: Invalid Layer Save Flag - only ALL_SAVE_FLAGS is allowed,该错误在Lottie github项目的issue上有（https://github.com/airbnb/lottie-android/issues/802）</a>
-* <a href="#1.5">1.5 在９．０上调用系统intent去卸载应用不起作用</a>
+* <a href="#1.5">1.5 在9.0上调用系统intent去卸载应用不起作用</a>
 * <a href="#1.6">1.6 Android 9.0上出现java.lang.NoClassDefFoundError: Failed resolution of: Lorg/apache/http/ProtocolVersion问题</a>
 
-### <a name="1.1">1.1 在９．０上出现`java.lang.SecurityException: Permission Denial: startForeground from pid=32221, uid=10642 requires android.permission.FOREGROUND_SERVICE`</a>
+### <a name="1.1">1.1 在9.0上出现`java.lang.SecurityException: Permission Denial: startForeground from pid=32221, uid=10642 requires android.permission.FOREGROUND_SERVICE`</a>
 
 **原因：**
 
@@ -95,11 +95,11 @@
 ```
 
 ### <a name="1.4">1.4 有的Lottie动画出现java.lang.IllegalArgumentException: Invalid Layer Save Flag - only ALL_SAVE_FLAGS is allowed,该错误在Lottie github项目的issue上有（https://github.com/airbnb/lottie-android/issues/802）</a>
-**解决办法：**　将Lottie版本升级到2.7.0
+**解决办法：**　将Lottie版本升级到2.7.0以上
 
 **项目中受到影响的地方：**　激活applocker权限后返回到列表页面后的弹框
 
-### <a name="1.5">1.5 在９．０上调用系统intent去卸载应用不起作用</a>
+### <a name="1.5">1.5 在9.0上调用系统intent去卸载应用不起作用</a>
 **解决办法：**　在AndroidManifest里添加权限`<uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />`
 
 **项目中受到影响的地方：**　应用管理页面的应用卸载
@@ -135,7 +135,7 @@ java.lang.ClassNotFoundException: Didn't find class "org.apache.http.ProtocolVer
 
 > To resolve for apps that aren't up to date, add **`<uses-library android:name="org.apache.http.legacy" android:required="false" />`** to your AndroidManifest.xml.
 ## 2.References
-１.[行为变更：以 API 级别 28+ 为目标的应用](https://developer.android.google.cn/about/versions/pie/android-9.0-changes-28)
+1.[行为变更：以 API 级别 28+ 为目标的应用](https://developer.android.google.cn/about/versions/pie/android-9.0-changes-28)
 
 2.[targetSdkVersion升级到28一些修改的地方](https://www.jianshu.com/p/6ce99e03080f)
 
