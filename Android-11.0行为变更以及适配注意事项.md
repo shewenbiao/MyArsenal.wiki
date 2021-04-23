@@ -252,3 +252,8 @@ Android 11 包含更新后的受限制非 SDK 接口列表（基于与 Android �
 一般而言，公共 SDK 接口是在 Android 框架[软件包索引](https://developer.android.google.cn/reference/packages)中记录的那些接口。非 SDK 接口的处理是 API 抽象出来的实现细节，因此这些接口可能会在不另行通知的情况下随时发生更改。
 
 为了避免发生崩溃和意外行为，应用应仅使用 SDK 中经过正式记录的类。这也意味着当您的应用通过反射等机制与类互动时，不应访问 SDK 中未列出的方法或字段。
+
+## <a name="2">targetSdkVersion升级到30适配</a>
+
+### References
+1. [Android 11 适配指北，你适配了吗？](https://mp.weixin.qq.com/s/vwbnZPAFKg1rMYUkHxpirQ)
