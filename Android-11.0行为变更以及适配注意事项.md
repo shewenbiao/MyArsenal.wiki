@@ -131,6 +131,12 @@ Android 11 包含更新后的受限制非 SDK 接口列表（基于与 Android �
 
 如需详细了解此 Android 版本中的变更，请参阅 [Android 11 中有关限制非 SDK 接口的更新](https://developer.android.google.cn/about/versions/11/non-sdk-11)。如需全面了解有关非 SDK 接口的详细信息，请参阅对[非 SDK 接口的限制](https://developer.android.google.cn/distribute/best-practices/develop/restrictions-non-sdk-interfaces)。
 
+区分 SDK 接口和非 SDK 接口
+
+一般而言，公共 SDK 接口是在 Android 框架[软件包索引](https://developer.android.google.cn/reference/packages)中记录的那些接口。非 SDK 接口的处理是 API 抽象出来的实现细节，因此这些接口可能会在不另行通知的情况下随时发生更改。
+
+为了避免发生崩溃和意外行为，应用应仅使用 SDK 中经过正式记录的类。这也意味着当您的应用通过反射等机制与类互动时，不应访问 SDK 中未列出的方法或字段。
+
 ### <a name="12">2.针对target为30+应用的行为变更</a>
 
 Android官网相关文章链接：
@@ -240,3 +246,9 @@ Android 11 包含更新后的受限制非 SDK 接口列表（基于与 Android �
 如果您不确定自己的应用是否使用了非 SDK 接口，则可以[测试该应用](https://developer.android.google.cn/distribute/best-practices/develop/restrictions-non-sdk-interfaces#test-for-non-sdk)，进行确认。如果您的应用依赖于非 SDK 接口，您应该开始计划迁移到 SDK 替代方案。然而，我们知道某些应用具有使用非 SDK 接口的有效用例。如果您无法为应用中的功能找到无需使用非 SDK 接口的替代方案，则应[请求添加新的公共 API](https://developer.android.google.cn/distribute/best-practices/develop/restrictions-non-sdk-interfaces#feature-request)。
 
 如需详细了解此 Android 版本中的变更，请参阅 [Android 11 中有关限制非 SDK 接口的更新](https://developer.android.google.cn/about/versions/11/non-sdk-11)。如需全面了解有关非 SDK 接口的详细信息，请参阅对[非 SDK 接口的限制](https://developer.android.google.cn/distribute/best-practices/develop/restrictions-non-sdk-interfaces)。
+
+区分 SDK 接口和非 SDK 接口
+
+一般而言，公共 SDK 接口是在 Android 框架[软件包索引](https://developer.android.google.cn/reference/packages)中记录的那些接口。非 SDK 接口的处理是 API 抽象出来的实现细节，因此这些接口可能会在不另行通知的情况下随时发生更改。
+
+为了避免发生崩溃和意外行为，应用应仅使用 SDK 中经过正式记录的类。这也意味着当您的应用通过反射等机制与类互动时，不应访问 SDK 中未列出的方法或字段。
