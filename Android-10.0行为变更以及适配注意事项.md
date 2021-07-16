@@ -132,7 +132,7 @@ Android官网原文链接：
 * <a href="#22">后台启动Activity</a>
 * <a href="#23">访问设备序列号和 IMEI </a>
 ### <a name="21">1.访问外部存储</a>
-在AndroidManifest.xml的application标签下声明requestLegacyExternalStorage=true
+在AndroidManifest.xml的application标签下声明`android:requestLegacyExternalStorage="true"`
 ### <a name="22">2.后台启动Activity</a>
 和targetSdk版本无关
 
