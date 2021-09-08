@@ -964,6 +964,15 @@ public static String getCurrentProcessName(Context context) {
         return "";
     }
 ```
+**注意事项**
+  
+  如果项目引入一些第三方sdk(比如google广告sdk), 那么这些第三方sdk可能会引入该WebView问题，尤其需要注意对不同进程下的WebView设置不同数据目录的操作需要放到所有sdk初始化前，这里建议放到Application attach时（attachBaseContext(Context base)方法里)。本人遇到的坑就是项目引入了Google广告sdk, 并且也对不同进程下的WebView设置不同数据目录，但统计平台上仍然有很多该问题，经排查是因为Google广告sdk初始化在对不同进程下的WebView设置不同数据目录的操作前导致。
+
+**参考：**
+1. https://stackoverflow.com/questions/62079558/fatal-exception-java-lang-runtimeexceptionusing-webview-from-more-than-one-pro
+2. https://stackoverflow.com/questions/51843546/android-pie-9-0-webview-in-multi-process
+3. https://www.codenong.com/jsf3ccc065f632/
+
 
 ## <a name="28">28. AndroidStudio SSL peer shut down incorrectly 问题</a>
 AndroidStudio 编译时如果出现 SSL peer shut down incorrectly 问题或者某些jar包下载不下来，一般是因为墙的原因导致的。这时候需要配置镜像来解决这个问题。（为了提高jar包的下载速度也可以配置）配置的方法就是在根build.gradle中添加镜像仓库，一般我们选择阿里的 http://maven.aliyun.com/nexus/content/groups/public/ 完整的如下所示:
