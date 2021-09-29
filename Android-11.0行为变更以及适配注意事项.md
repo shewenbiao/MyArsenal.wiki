@@ -256,6 +256,7 @@ Android 11 包含更新后的受限制非 SDK 接口列表（基于与 Android �
 ## <a name="2">targetSdkVersion升级到30适配</a>
 
 ### References
-1. [Android 11 适配指北，你适配了吗？](https://mp.weixin.qq.com/s/vwbnZPAFKg1rMYUkHxpirQ)
-2. [Android 10、11分区存储适配踩坑总结](https://mp.weixin.qq.com/s/l6tk2xDCWBdZgQmeOCbnfg)
-3. [Android 分区存储常见问题解答](https://mp.weixin.qq.com/s/CRF5EK_GAdqB6XZnOc7PyA)
+1. [Android 分区存储常见问题解答](https://mp.weixin.qq.com/s/CRF5EK_GAdqB6XZnOc7PyA)
+2. [Android 11 适配指北，你适配了吗？](https://mp.weixin.qq.com/s/vwbnZPAFKg1rMYUkHxpirQ)
+3. [Android 10、11分区存储适配踩坑总结](https://mp.weixin.qq.com/s/l6tk2xDCWBdZgQmeOCbnfg)
+
