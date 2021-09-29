@@ -926,44 +926,16 @@ cancel(context, cancelPendingIntent);
 ```java
 public void setWebViewPath(Context context) {
         //java.lang.RuntimeException: Using WebView from more than one process at once with the same data directory is not supported
-        //android 9.0开始不支持同时使用多个进程中具有相同数据目录的WebView, 针对这个问题，谷歌也给出了解决方案：在初始化的时候，需要为其它进程webView设置目录
+        //android 9.0开始不支持从多个进程同时使用同一数据目录的WebView, 针对这个问题，谷歌也给出了解决方案：在初始化的时候，需要为其它进程webView设置不同目录
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            String processName = com.common.utils.Util.getCurrentProcessName(context);
+            String processName = getProcessName();
             if (!getPackageName().equals(processName)) {//判断不等于默认进程名称
                 WebView.setDataDirectorySuffix(processName);
             }
         }
     }
 ```
-获取应用当前进程
-```java
-public static String getCurrentProcessName(Context context) {
-        List<ActivityManager.RunningAppProcessInfo> runningAppProcesses;
-        try {
-            BufferedReader bufferedReader = new BufferedReader(new FileReader(new File("/proc/" + Process.myPid() + "/cmdline")));
-            String trim = bufferedReader.readLine().trim();
-            bufferedReader.close();
-            return trim;
-        } catch (Exception e) {
-            e.printStackTrace();
-            ActivityManager activityManager = (ActivityManager) context.getSystemService(Context.ACTIVITY_SERVICE);
-            if (activityManager == null) {
-                return "";
-            }
-            runningAppProcesses = activityManager.getRunningAppProcesses();
-            if (runningAppProcesses == null) {
-                return "";
-            }
-            int myPid = Process.myPid();
-            for (ActivityManager.RunningAppProcessInfo runningAppProcessInfo : runningAppProcesses) {
-                if (runningAppProcessInfo.pid == myPid) {
-                    return runningAppProcessInfo.processName;
-                }
-            }
-        }
-        return "";
-    }
-```
+
 **注意事项**
   
   如果项目引入一些第三方sdk(比如google广告sdk), 那么这些第三方sdk可能会引入该WebView问题，尤其需要注意对不同进程下的WebView设置不同数据目录的操作需要放到所有sdk初始化前，这里建议放到Application attach时（attachBaseContext(Context base)方法里，因为attachBaseContext()方法调用时机早于ContentProvider onCreate()，ContentProvider onCreate()早于Application onCreate(), 而一些第三方的sdk初始化可能在ContentProvider里)。本人遇到的坑就是项目引入了Google广告sdk, 并且也对不同进程下的WebView设置不同数据目录，但统计平台上仍然有很多该问题，经排查是因为Google广告sdk初始化在对不同进程下的WebView设置不同数据目录的操作前导致。
