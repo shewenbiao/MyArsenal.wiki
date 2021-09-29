@@ -924,7 +924,7 @@ cancel(context, cancelPendingIntent);
 
 针对这个问题，Google也给出了解决方案：在初始化的时候，需要为其它进程webView设置目录
 ```java
-public void setWebViewPath(Context context) {
+public void setWebViewPath() {
         //java.lang.RuntimeException: Using WebView from more than one process at once with the same data directory is not supported
         //android 9.0开始不支持从多个进程同时使用同一数据目录的WebView, 针对这个问题，谷歌也给出了解决方案：在初始化的时候，需要为其它进程webView设置不同目录
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -936,10 +936,12 @@ public void setWebViewPath(Context context) {
     }
 ```
 
+  遗憾的是，经过上面的代码优化后，仍然还有该问题，最终尝试按掘金上的一篇文章（[有效解决WebView多进程崩溃（续）](https://juejin.cn/post/6950091477192015902)）提到的解决方案做了处理，经过一段时间观察，统计平台里没有再出现该WebView错误。
+
+
 **注意事项**
   
-  如果项目引入一些第三方sdk(比如google广告sdk), 那么这些第三方sdk可能会引入该WebView问题，尤其需要注意对不同进程下的WebView设置不同数据目录的操作需要放到所有sdk初始化前，这里建议放到Application attach时（attachBaseContext(Context base)方法里，因为attachBaseContext()方法调用时机早于ContentProvider onCreate()，ContentProvider onCreate()早于Application onCreate(), 而一些第三方的sdk初始化可能在ContentProvider里)。本人遇到的坑就是项目引入了Google广告sdk, 并且也对不同进程下的WebView设置不同数据目录，但统计平台上仍然有很多该问题，经排查是因为Google广告sdk初始化在对不同进程下的WebView设置不同数据目录的操作前导致。
-但遗憾的是，经过上面的优化后，仍然还有该问题，最终尝试按掘金上的一篇文章（[有效解决WebView多进程崩溃（续）](https://juejin.cn/post/6950091477192015902)）提到的解决方案做了处理，经过一段时间观察，统计平台里没有再出现该WebView错误。
+  如果项目引入一些第三方sdk(比如google广告sdk), 那么这些第三方sdk可能会引入该WebView问题，尤其需要注意对不同进程下的WebView设置不同数据目录的操作需要放到所有sdk初始化前，这里建议放到Application attach时（attachBaseContext(Context base)方法里，因为attachBaseContext()方法调用时机早于ContentProvider onCreate()，ContentProvider onCreate()早于Application onCreate(), 而一些第三方的sdk初始化可能在ContentProvider里)。
 
 **参考：**
 1. https://stackoverflow.com/questions/62079558/fatal-exception-java-lang-runtimeexceptionusing-webview-from-more-than-one-pro
