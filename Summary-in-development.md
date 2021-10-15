@@ -40,6 +40,7 @@
 * <a href="#35">35. 一条SMS最大字符数</a>
 * <a href="#36">36. RecyclerView局部刷新无效问题</a>
 * <a href="#37">37. Toolbar标题与返回键之间的间距过大问题</a>
+* <a href="#38">38. AndroidStudio升级到Arctic Fox 2020.3.1 版本后，git log窗口中文提交显示乱码</a>
 
 # Topic
 ## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
@@ -1084,3 +1085,8 @@ RecyclerView 通过`adapter.notifyItemRangeChanged(int positionStart, int itemCo
 
 ### References
 https://blog.csdn.net/jingbin_/article/details/79146189
+
+
+* <a name="38">38. AndroidStudio升级到Arctic Fox 2020.3.1 版本后，git log窗口中文提交显示乱码</a>
+
+解决方式：设置里 appearance 勾选 use custom font。未升级前默认是勾选的，升级后默认不勾选，所以重新勾选上即可。
