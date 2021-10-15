@@ -1087,6 +1087,7 @@ RecyclerView 通过`adapter.notifyItemRangeChanged(int positionStart, int itemCo
 https://blog.csdn.net/jingbin_/article/details/79146189
 
 
-* <a name="38">38. AndroidStudio升级到Arctic Fox 2020.3.1 版本后，git log窗口中文提交显示乱码</a>
+## <a name="38">38. AndroidStudio升级到Arctic Fox 2020.3.1 版本后，git log窗口中文提交显示乱码</a>
+![git log窗口中文乱码](https://github.com/shewenbiao/MyArsenal/blob/master/AndroidStudio%20git%20log%E7%AA%97%E5%8F%A3%E4%B8%AD%E6%96%87%E6%8F%90%E4%BA%A4%E4%B9%B1%E7%A0%81.png)
 
 解决方式：设置里 appearance 勾选 use custom font。未升级前默认是勾选的，升级后默认不勾选，所以重新勾选上即可。
