@@ -2,6 +2,8 @@
 
 For example: C:\Program Files (x86)\Android\android-sdk\platform-tools
 
+**Tips：** 如果已经全局配置adb路径，则忽略该步骤。
+
 ### Step 2: Goto command prompt or Android studio terminal
 
 windows users:  cd C:\Program Files (x86)\Android\android-sdk\platform-tools
@@ -9,6 +11,8 @@ windows users:  cd C:\Program Files (x86)\Android\android-sdk\platform-tools
 Mac Users:  cd /Users/<username>/Library/Android/sdk/platform-tools
 
 and press enter
+
+**Tips：** 如果已经全局配置adb路径，则无需进入adb所在目录。
 
 ### Step 3: Connect your device & system with same wifi.
 
