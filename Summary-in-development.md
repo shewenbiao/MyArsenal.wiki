@@ -41,6 +41,7 @@
 * <a href="#36">36. RecyclerView局部刷新无效问题</a>
 * <a href="#37">37. Toolbar标题与返回键之间的间距过大问题</a>
 * <a href="#38">38. AndroidStudio升级到Arctic Fox 2020.3.1 版本后，git log窗口中文提交显示乱码</a>
+* <a href="#39">39. java.lang.ClassNotFoundException: org.gradle.wrapper.GradleWrapperMain</a>
 
 # Topic
 ## <a name="1">1. Can NoticationManager.notify() be called from a worker thread?</a>
@@ -1091,3 +1092,10 @@ https://blog.csdn.net/jingbin_/article/details/79146189
 ![git log窗口中文乱码](https://github.com/shewenbiao/MyArsenal/blob/master/AndroidStudio%20git%20log%E7%AA%97%E5%8F%A3%E4%B8%AD%E6%96%87%E6%8F%90%E4%BA%A4%E4%B9%B1%E7%A0%81.png)
 
 解决方式：设置里 appearance 勾选 use custom font。未升级前默认是勾选的，升级后默认不勾选，所以重新勾选上即可。
+
+## <a name="39">39. java.lang.ClassNotFoundException: org.gradle.wrapper.GradleWrapperMain</a>
+使用终端 gradlew 命令就报错：
+
+`找不到或无法加载主类 org.gradle.wrapper.GradleWrapperMain `
+
+解决办法：查看项目的\gradle\wrapper目录下是否缺失gradle-wrapper.jar文件，如果是，则到别的工程拷贝一份放在该目录下，即可。
